@@ -7,7 +7,7 @@ const orgId = abs('/#organization')
 
 const person = (a) => ({
   '@type': 'Person',
-  '@id': abs(a.profile ? `${a.profile}#person` : `/artists/#${a.id}`),
+  '@id': abs(a.profile ? `${a.profile}#person` : `/about/#${a.id}`),
   name: a.name,
   ...(a.profile && { url: abs(a.profile) }),
   jobTitle: a.role,
@@ -53,7 +53,7 @@ const event = {
 const founderPage = (f) => ({
   path: profilePath(f.id),
   name: f.name,
-  parent: { name: 'Artists', path: '/artists/' },
+  parent: { name: 'About', path: '/about/' },
   title: `${f.name}, ${f.craft.split(/ and |,/)[0].toLowerCase()} | TSAA`,
   description: `${f.office} of TSAA. ${f.summary}`,
   type: 'ProfilePage',
@@ -112,15 +112,6 @@ export const pages = [
     description:
       'TSAA is a community of sculptors, painters, printmakers, photographers and designers in Telangana. See the artists, exhibitions and mentorship.',
     graph: [{ '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, inLanguage: 'en-IN', publisher: { '@id': orgId } }],
-  },
-  {
-    path: '/artists/',
-    name: 'Artists',
-    title: 'Artists and portfolios | TSAA',
-    description: 'Find TSAA sculptors and visual artists in Telangana by name, medium or place, and see their portfolios on Art Community.',
-    interactive: true,
-    type: 'CollectionPage',
-    graph: [{ '@type': 'ItemList', itemListElement: artists.map((a, i) => ({ '@type': 'ListItem', position: i + 1, item: person(a) })) }],
   },
   ...founders.map(founderPage),
   {

@@ -1,7 +1,6 @@
 import { Layout } from './components.jsx'
 import { founders, profilePath } from './founders.js'
 import About from './pages/About.jsx'
-import Artists from './pages/Artists.jsx'
 import Exhibitions from './pages/Exhibitions.jsx'
 import Founder from './pages/Founder.jsx'
 import Home from './pages/Home.jsx'
@@ -13,7 +12,6 @@ import NotFound from './pages/NotFound.jsx'
 
 const pages = {
   '/': Home,
-  '/artists/': Artists,
   '/exhibitions/': Exhibitions,
   '/museum/': Museum,
   '/media/': Media,

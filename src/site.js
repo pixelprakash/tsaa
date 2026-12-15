@@ -133,7 +133,6 @@ export const ecosystem = [
 export const nav = [
   { href: '/about/', label: 'About' },
   { href: '/exhibitions/', label: 'Exhibitions & events' },
-  { href: '/artists/', label: 'Artists' },
   { href: '/museum/', label: 'Museum' },
   { href: '/media/', label: 'Media' },
 ]

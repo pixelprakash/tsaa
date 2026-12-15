@@ -174,11 +174,6 @@ main:focus { outline: none; }
 .artists { margin-top: clamp(1.5rem, 3vw, 3rem); border-top: 1px solid var(--ink); }
 .artist { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 0.75rem 2rem; padding-block: clamp(1.25rem, 2.4vw, 2rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
 .artist-name { font-size: clamp(1.625rem, 2.8vw, 2.375rem); line-height: 1.15; }
-.directory { padding-bottom: var(--space); }
-.directory .artists { margin-top: 0.75rem; }
-.filters { display: grid; gap: 0.5rem; margin-bottom: 2.5rem; }
-.filters > label, .filters legend { font-weight: 500; }
-.filters input[type='search'] { width: 100%; max-width: 36rem; min-height: 3.25rem; padding: 0 1.25rem; border: 1px solid #6f7c76; border-radius: 99px; background: #fff; color: inherit; font: 1.0625rem var(--sans); }
 fieldset { border: 0; min-width: 0; margin-top: 1rem; }
 legend { padding: 0; margin-bottom: 0.5rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -188,7 +183,6 @@ legend { padding: 0; margin-bottom: 0.5rem; }
 .chip input:hover + span { border-color: var(--ink); }
 .chip input:checked + span { background: var(--leaf); border-color: var(--leaf); color: var(--paper); }
 .chip input:focus-visible + span { outline: 3px solid var(--gunugu); outline-offset: 3px; }
-.empty { display: grid; gap: 1.25rem; justify-items: start; padding-top: 2rem; }
 .facts { display: grid; gap: 1rem; }
 .facts dt { color: var(--mist); }
 .programmes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
@@ -240,7 +234,7 @@ legend { padding: 0; margin-bottom: 0.5rem; }
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media (forced-colors: active) { .chip input:checked + span { outline: 2px solid; } }
-@media print { .nav, .menu-button, .footer nav, .filters { display: none; } }
+@media print { .nav, .menu-button, .footer nav { display: none; } }
 
 /* Museum: one set of works, shown as a list or hung on a curved wall.
    Each slot is a 10 degree facet of a cylinder; --pos is where you stand. */

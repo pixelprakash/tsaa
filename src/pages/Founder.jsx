@@ -11,7 +11,7 @@ export default function Founder({ founder }) {
       <header className="profile-head wrap">
         <div>
           <nav className="crumbs" aria-label="Breadcrumb">
-            <a href="/artists/">Artists</a>
+            <a href="/about/">About</a>
           </nav>
           <h1>{founder.name}</h1>
           <p className="lead">{founder.office}, TSAA<br />{founder.craft}</p>
