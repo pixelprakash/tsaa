@@ -108,7 +108,7 @@ function Carousel({ photos }) {
                 <img
                   src={`/hero/${p.file}.webp`} srcSet={`/hero/${p.file}-sm.webp 800w, /hero/${p.file}.webp ${p.w}w`} sizes="100vw"
                   alt={p.alt} width={p.w} height={p.h} decoding="async"
-                  style={p.focus && { '--focus': `${p.focus}%` }}
+                  style={p.focus === undefined ? undefined : { '--focus': `${p.focus}%` }}
                   fetchPriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'}
                 />
               </span>

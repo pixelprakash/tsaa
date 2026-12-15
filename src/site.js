@@ -64,6 +64,11 @@ export const photos = [
     alt: 'Artists and organisers in a palace courtyard, holding a World Heritage Day banner for the walk from Charminar to Chowmahalla.',
   },
   {
+    file: 'art-design-2024', w: 1280, h: 854, focus: 0,
+    caption: 'Art + Design, World Heritage Day celebrations, Salar Jung Museum, 20 April 2024',
+    alt: 'Collage from the Art + Design event: the poster, its launch on stage, a talk to a full hall, a guest trying a mixed reality headset, two people sketching, and Charminar.',
+  },
+  {
     // Event name and date to be confirmed by TSAA
     file: 'gallery-group', w: 1920, h: 1280, focus: 90,
     caption: 'Artists and visitors at an exhibition',
