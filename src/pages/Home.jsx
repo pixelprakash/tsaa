@@ -15,7 +15,7 @@ export default function Home() {
             photographers, visual artists and designers.
           </p>
           <p className="actions">
-            <a className="button" href="/artists/">Explore the artists</a>
+            <a className="button" href="/artists/">Artist directory</a>
             <a className="button button-outline" href="/join/">Join the association</a>
           </p>
         </div>
