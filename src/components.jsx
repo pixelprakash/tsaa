@@ -75,6 +75,13 @@ export function ArtistRow({ artist, level: Heading = 'h3' }) {
   )
 }
 
+// Share of its cell a logo may span. Giving every logo about the same area, not the same
+// width, keeps tall, square and wide ones looking equally big. Cells are 3 by 2.
+function logoWidth({ w, h }) {
+  const ratio = w / h
+  return Math.min(0.46 * Math.sqrt(ratio), 0.84, 0.44 * ratio).toFixed(3)
+}
+
 export function Partners() {
   return (
     <section className="section wrap" aria-labelledby="ecosystem">
@@ -83,7 +90,7 @@ export function Partners() {
         {ecosystem.map((p) => (
           <li key={p.name}>
             {p.logo
-              ? <img src={`/partners/${p.logo}.webp`} alt={p.name} width={p.w} height={p.h} loading="lazy" decoding="async" />
+              ? <img src={`/partners/${p.logo}.webp`} alt={p.name} width={p.w} height={p.h} style={{ '--w': logoWidth(p) }} loading="lazy" decoding="async" />
               : <span>{p.name}</span>}
           </li>
         ))}

@@ -42,6 +42,21 @@ export default function Home() {
         </ul>
       </section>
 
+      <section className="accent nurture" aria-labelledby="mentorship">
+        <div className="wrap nurture-text">
+          <h2 id="mentorship">Nurturing emerging talents</h2>
+          <p className="lead">
+            Guidance and mentorship from senior artists. Through peer mentorship, masterclasses and shared space, they
+            help the next generation find their footing.
+          </p>
+          <p className="actions">
+            <a className="button" href="/about/#mentorship">How mentorship works</a>
+            <a className="button button-outline" href={partner.url}>Visit Art Community</a>
+          </p>
+        </div>
+        <Print name="symposium" alt="Engraving of two sculptors working on either side of a carved stone bust." width="1000" height="492" />
+      </section>
+
       <section className="dark" aria-labelledby="exhibition">
         <div className="wrap exhibition">
           <Print name="monsoon" alt="Engraving of a gallery hung with paintings, with a bronze sculpture on a plinth." width="1000" height="771" />
@@ -71,22 +86,6 @@ export default function Home() {
       </section>
 
       <Partners />
-
-      <section className="accent" aria-labelledby="mentorship">
-        <div className="wrap split">
-          <h2 id="mentorship">Emerging artists learn from senior ones</h2>
-          <div>
-            <p className="lead">
-              Through peer mentorship, masterclasses and shared space, experienced artists help the next generation find
-              their footing.
-            </p>
-            <p className="actions">
-              <a className="button" href="/about/#mentorship">How mentorship works</a>
-              <a className="button button-outline" href={partner.url}>Visit Art Community</a>
-            </p>
-          </div>
-        </div>
-      </section>
     </>
   )
 }
