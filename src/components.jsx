@@ -1,0 +1,78 @@
+import { nav, partner, site } from './site.js'
+
+export function Layout({ path, children }) {
+  return (
+    <>
+      <a className="skip" href="#main">Skip to main content</a>
+      <header className="header wrap">
+        <a className="wordmark" href="/" aria-label="TSAA, Telangana Sculptors and Artists Association, home">
+          <img src="/images/logo.webp" alt="" width="360" height="144" />
+          <span className="wordmark-full">Telangana Sculptors<br />and Artists Association</span>
+        </a>
+        <nav className="nav" aria-label="Main">
+          <NavLinks path={path} />
+        </nav>
+        <a className="button button-small" href="/join/" aria-current={path === '/join/' ? 'page' : undefined}>Join TSAA</a>
+        <button className="menu-button" type="button" popoverTarget="menu">Menu</button>
+        <nav className="menu" id="menu" popover="auto" aria-label="Mobile">
+          <button className="menu-button" type="button" popoverTarget="menu" popoverTargetAction="hide">Close</button>
+          <NavLinks path={path} />
+          <a href="/join/">Join TSAA</a>
+        </nav>
+      </header>
+      <main id="main" tabIndex={-1}>{children}</main>
+      <footer className="footer">
+        <div className="wrap footer-grid">
+          <p className="footer-name">{site.name}</p>
+          <nav aria-label="Footer">
+            <NavLinks path={path} />
+            <a href="/join/">Join TSAA</a>
+            {site.socials.map((s) => <a key={s.url} href={s.url}>{s.name}</a>)}
+          </nav>
+          <p className="footer-note">
+            Founded in {site.founded}. Artist portfolios are hosted by our partner, <a href={partner.url}>Art Community</a>.
+          </p>
+        </div>
+      </footer>
+    </>
+  )
+}
+
+function NavLinks({ path }) {
+  return nav.map(({ href, label }) => (
+    <a key={href} href={href} aria-current={href === path ? 'page' : undefined}>{label}</a>
+  ))
+}
+
+export function PageHead({ title, children }) {
+  return (
+    <div className="page-head wrap">
+      <h1>{title}</h1>
+      <p className="lead">{children}</p>
+    </div>
+  )
+}
+
+export function ArtistRow({ artist, level: Heading = 'h3' }) {
+  return (
+    <li className="artist" id={artist.id}>
+      <Heading className="artist-name">{artist.name}</Heading>
+      <div>
+        <p>{artist.role}</p>
+        <p className="quiet">{artist.place}</p>
+      </div>
+      <div>
+        {artist.bio && <p>{artist.bio}</p>}
+        {artist.portfolio && (
+          <a className="link" href={artist.portfolio}>
+            View portfolio<span className="sr-only"> of {artist.name}</span> on Art Community
+          </a>
+        )}
+      </div>
+    </li>
+  )
+}
+
+export function Print({ name, alt, width, height }) {
+  return <img src={`/images/${name}.webp`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+}

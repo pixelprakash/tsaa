@@ -1,0 +1,197 @@
+import { artistCount, show, titleOf, works } from './museum.js'
+import { artists, exhibition, partner, programmes, site } from './site.js'
+
+const abs = (path) => new URL(path, site.url).href
+const orgId = abs('/#organization')
+
+const person = (a) => ({
+  '@type': 'Person',
+  '@id': abs(`/artists/#${a.id}`),
+  name: a.name,
+  jobTitle: a.role,
+  ...(a.portfolio && { sameAs: [a.portfolio] }),
+})
+
+const organization = {
+  '@type': 'Organization',
+  '@id': orgId,
+  name: site.name,
+  alternateName: site.short,
+  url: abs('/'),
+  logo: abs('/logo.png'),
+  description: site.description,
+  foundingDate: site.founded,
+  areaServed: { '@type': 'State', name: 'Telangana' },
+  founder: artists.filter((a) => a.role.includes('co-founder')).map(person),
+  ...(site.email && { email: site.email }),
+  ...(site.socials.length && { sameAs: site.socials.map((s) => s.url) }),
+}
+
+const event = {
+  '@type': 'ExhibitionEvent',
+  name: exhibition.name,
+  startDate: exhibition.start,
+  description: `Theme: ${exhibition.theme}.`,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: exhibition.venue,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Madhapur',
+      addressLocality: 'Hyderabad',
+      addressRegion: 'Telangana',
+      addressCountry: 'IN',
+    },
+  },
+  organizer: { '@id': orgId },
+  image: abs('/og.png'),
+}
+
+const groupShow = {
+  '@type': 'ExhibitionEvent',
+  '@id': abs('/museum/#show'),
+  name: `${show.name}: ${show.event}`,
+  startDate: show.start,
+  endDate: show.end,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Museum',
+    name: show.venue,
+    address: { '@type': 'PostalAddress', addressLocality: show.city, addressRegion: 'Telangana', addressCountry: 'IN' },
+  },
+  organizer: { '@id': orgId },
+  image: abs(`/museum/${works[0].id}.webp`),
+  workFeatured: works.map((w) => ({
+    '@type': 'VisualArtwork',
+    '@id': abs(`/museum/#${w.id}`),
+    name: w.title ?? `Work by ${w.artist} (title not given)`,
+    creator: { '@type': 'Person', name: w.artist },
+    ...(w.medium && { artMedium: w.medium }),
+    ...(w.size && { size: w.size }),
+    image: abs(`/museum/${w.id}.webp`),
+  })),
+}
+
+// interactive: ship React to the browser. Other pages are plain HTML and CSS.
+export const pages = [
+  {
+    path: '/',
+    name: 'Home',
+    title: 'TSAA | Telangana Sculptors and Artists Association',
+    description:
+      'TSAA is a community of sculptors, painters, printmakers, photographers and designers in Telangana. See the artists, exhibitions and mentorship.',
+    graph: [{ '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, inLanguage: 'en-IN', publisher: { '@id': orgId } }],
+  },
+  {
+    path: '/artists/',
+    name: 'Artists',
+    title: 'Artists and portfolios | TSAA',
+    description: 'Find TSAA sculptors and visual artists in Telangana by name, medium or place, and see their portfolios on Art Community.',
+    interactive: true,
+    type: 'CollectionPage',
+    graph: [{ '@type': 'ItemList', itemListElement: artists.map((a, i) => ({ '@type': 'ListItem', position: i + 1, item: person(a) })) }],
+  },
+  {
+    path: '/museum/',
+    name: 'Museum',
+    title: 'Online museum: Heritage Horizons | TSAA',
+    description: `Walk along ${works.length} paintings, prints, photographs and sculptures by ${artistCount} artists from the TSAA show at Salar Jung Museum, Hyderabad, April 2024.`,
+    interactive: true,
+    type: 'CollectionPage',
+    graph: [groupShow],
+  },
+  {
+    path: '/exhibitions/',
+    name: 'Exhibitions',
+    title: 'Exhibitions and workshops in Hyderabad | TSAA',
+    description: 'The annual TSAA Monsoon Art Exhibition in Hyderabad, plus sculpture camps, heritage walks, printmaking workshops and open calls.',
+    graph: [event],
+  },
+  {
+    path: '/about/',
+    name: 'About',
+    title: 'About, mentorship and co-founders | TSAA',
+    description: 'What the Telangana Sculptors and Artists Association works towards, how its mentorship runs, and the artists who founded it in 2017.',
+    type: 'AboutPage',
+  },
+  {
+    path: '/join/',
+    name: 'Join',
+    title: 'Join the association | TSAA',
+    description: 'TSAA welcomes sculptors, painters, printmakers, photographers, visual artists and designers working in Telangana.',
+  },
+]
+
+export const notFound = { path: '/404/', title: 'Page not found | TSAA', description: 'This page does not exist.', noindex: true }
+
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+export function head(page) {
+  const tags = [`<title>${esc(page.title)}</title>`, `<meta name="description" content="${esc(page.description)}" />`]
+  if (page.noindex) return [...tags, '<meta name="robots" content="noindex" />'].join('\n    ')
+
+  const url = abs(page.path)
+  const graph = [
+    organization,
+    { '@type': page.type ?? 'WebPage', '@id': url, url, name: page.title, description: page.description, inLanguage: 'en-IN', about: { '@id': orgId } },
+    ...(page.graph ?? []),
+  ]
+  if (page.path !== '/') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+        { '@type': 'ListItem', position: 2, name: page.name, item: url },
+      ],
+    })
+  }
+  const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+  return [
+    ...tags,
+    `<link rel="canonical" href="${url}" />`,
+    `<link rel="alternate" type="text/markdown" href="${page.path}index.md" />`,
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:locale" content="en_IN" />',
+    `<meta property="og:site_name" content="${esc(site.name)}" />`,
+    `<meta property="og:title" content="${esc(page.title)}" />`,
+    `<meta property="og:description" content="${esc(page.description)}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:image" content="${abs('/og.png')}" />`,
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta property="og:image:alt" content="TSAA, with an engraving of sculptors carving stone" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<script type="application/ld+json">${jsonLd}</script>`,
+  ].join('\n    ')
+}
+
+export const sitemap = () =>
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
+    .map((p) => `  <url><loc>${abs(p.path)}</loc></url>`)
+    .join('\n')}\n</urlset>\n`
+
+export const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`
+
+export const llms = () => `# ${site.name} (${site.short})
+
+> ${site.description}
+
+Every page is also available as Markdown at the links below.
+
+## Pages
+
+${pages.map((p) => `- [${p.name}](${abs(`${p.path}index.md`)}): ${p.description}`).join('\n')}
+
+## Works in the online museum
+
+${works.map((w) => `- ${[titleOf(w), w.artist, w.medium, w.size].filter(Boolean).join(', ')}`).join('\n')}
+
+## Programmes
+
+${programmes.map((p) => `- ${p.name}: ${p.text}`).join('\n')}
+
+## Related
+
+- [${partner.name}](${partner.url}): partner directory that hosts artist portfolios
+`

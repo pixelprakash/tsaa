@@ -1,13 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>tsaa</title>
+    <meta name="theme-color" content="#f9f8f6" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/tiro-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!--head-->
+    <title>TSAA</title>
+    <!--/head-->
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Close the phone menu after a tap, including links to a section of the same page
+      document.addEventListener('click', (e) => e.target.closest('#menu a')?.closest('#menu').hidePopover())
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
