@@ -1,6 +1,6 @@
 import { founders, profilePath } from './founders.js'
 import { artistCount, show, titleOf, works } from './museum.js'
-import { artists, ecosystem, exhibition, partner, programmes, site } from './site.js'
+import { artists, ecosystem, exhibition, interviews, partner, photos, programmes, reel, site } from './site.js'
 
 const abs = (path) => new URL(path, site.url).href
 const orgId = abs('/#organization')
@@ -138,6 +138,21 @@ export const pages = [
     title: 'Exhibitions and workshops in Hyderabad | TSAA',
     description: 'The annual TSAA Monsoon Art Exhibition in Hyderabad, plus sculpture camps, heritage walks, printmaking workshops and open calls.',
     graph: [event],
+  },
+  {
+    path: '/media/',
+    name: 'Media',
+    title: 'Photos, news and videos | TSAA',
+    description: 'Photos from TSAA exhibitions, heritage walks and events in Hyderabad, video interviews with artists from across India, and news coverage.',
+    type: 'CollectionPage',
+    graph: [
+      ...photos.map((p) => ({ '@type': 'ImageObject', contentUrl: abs(`/hero/${p.file}.webp`), caption: p.caption, description: p.alt, width: p.w, height: p.h })),
+      ...interviews.map((v) => ({
+        '@type': 'VideoObject', name: `Voice of Indian Art: ${v.name}`, description: `Interview with ${v.name}, ${v.medium.toLowerCase()}, ${v.place}, filmed at India Art Festival 2026.`,
+        thumbnailUrl: abs(`/interviews/${v.id}.webp`), uploadDate: v.date, url: reel(v.id), embedUrl: `${reel(v.id)}embed/`,
+        publisher: { '@type': 'Organization', name: partner.name, url: partner.url },
+      })),
+    ],
   },
   {
     path: '/about/',

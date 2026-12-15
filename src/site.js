@@ -22,8 +22,91 @@ export const site = {
 export const partner = {
   name: 'Art Community',
   url: 'https://artcommunity.in/',
+  instagram: 'https://www.instagram.com/art_community_india/',
   onboarding: 'https://artcommunity.in/onboarding-form',
 }
+
+// Photos for the home page hero and the Media page, in order. For each one, put `<file>.webp` (up to 1920 px
+// wide) and `<file>-sm.webp` (800 px wide) in public/hero.
+// `focus` (0 top, 100 bottom) sets which part stays in view when the hero crops a tall photo.
+// `clip` marks a short silent video and gives its length in seconds: add <file>.mp4 and
+// <file>-sm.mp4 beside the still.
+// `mediaOnly` keeps an item on the Media page but out of the hero.
+export const photos = [
+  {
+    file: 'telangana-art-show', w: 1920, h: 1442, focus: 85,
+    caption: 'Telangana Art Group Show 2024, State Art Gallery, Hyderabad',
+    alt: 'Artists and guests, some wearing silk shawls, holding up the show’s booklet around a lit brass lamp in front of a TSAA banner.',
+  },
+  {
+    mediaOnly: true, file: 'charminar-group', w: 1440, h: 1080, focus: 80, clip: 4.5,
+    caption: 'Hyderabad Heritage Walk at Charminar, 14 April 2024',
+    alt: 'A large group of walkers, school students and artists on steps beneath a tall arch, holding a World Heritage Day 2024 banner.',
+  },
+  {
+    mediaOnly: true, file: 'world-heritage-day-2024', w: 1280, h: 853,
+    caption: 'World Heritage Day programme, Salar Jung Museum, April 2024',
+    alt: 'Guests and organisers standing in a row on stage in front of a banner with partner logos, with bouquets on the table.',
+  },
+  {
+    mediaOnly: true, file: 'heritage-walk-artists', w: 1440, h: 1080, focus: 75, clip: 4.4,
+    caption: 'Gathering for the Hyderabad Heritage Walk, Charminar, April 2024',
+    alt: 'Walkers standing together beside a carved stone wall and lattice window, with a minaret and the city behind them.',
+  },
+  {
+    file: 'museum-day-2024', w: 1920, h: 860,
+    caption: 'International Museum Day 2024, Salar Jung Museum',
+    alt: 'Artists and guests on stage beside an International Museum Day 2024 banner, with those in the front row holding certificates.',
+  },
+  {
+    file: 'heritage-walk-2024', w: 1280, h: 853,
+    caption: 'Hyderabad Heritage Walk, Charminar to Chowmahalla, 14 April 2024',
+    alt: 'Artists and organisers in a palace courtyard, holding a World Heritage Day banner for the walk from Charminar to Chowmahalla.',
+  },
+  {
+    // Event name and date to be confirmed by TSAA
+    file: 'gallery-group', w: 1920, h: 1280, focus: 90,
+    caption: 'Artists and visitors at an exhibition',
+    alt: 'A large group smiling for a photo in an exhibition hall, some standing and some sitting on the floor, with framed pictures on the walls behind them.',
+  },
+]
+
+// "Voice of Indian Art" interviews on Art Community's Instagram, newest first. `id` is the
+// last part of the reel's address; its cover goes in public/interviews/<id>.webp.
+export const interviews = [
+  { id: 'DgUXwfDIXC5', name: 'Kishore Korasala', medium: 'Painting', place: 'Hyderabad', date: '2026-11-29' },
+  { id: 'DaDMhl9BBbt', name: 'Anita Raj', medium: 'Painting', place: 'Rajasthan', date: '2026-06-26' },
+  { id: 'DZTpmtRBYvO', name: 'Sujith Kumar', medium: 'Painting', place: 'Karnataka', date: '2026-06-07' },
+  { id: 'DZPNa-9h7h0', name: 'Gautam Patole', medium: 'Painting', place: 'Mumbai', date: '2026-06-06' },
+  { id: 'DY6XiNyBIIJ', name: 'Pankaj Bawdekar', medium: 'Painting', place: 'Mumbai', date: '2026-05-28' },
+  { id: 'DYoYhMTBbtX', name: 'Praveena Parepalli', medium: 'Painting', place: 'Mumbai', date: '2026-05-21' },
+  { id: 'DYW1aBpBeh8', name: 'Ramdas Lobhi', medium: 'Painting', place: 'Maharashtra', date: '2026-05-15' },
+  { id: 'DYHUDh_hzVf', name: 'Ajit', medium: 'Painting', place: 'Chennai', date: '2026-05-09' },
+  { id: 'DX1pfrZBMJ0', name: 'M. Narayan', medium: 'Painting', place: 'Maharashtra', date: '2026-05-02' },
+  { id: 'DX0qLrmBx76', name: 'Chaitanya Latha', medium: 'Painting', place: 'Hyderabad', date: '2026-05-01' },
+  { id: 'DXqR4DsASL0', name: 'Shankar Paamarthy', medium: 'Cartoons', place: 'Hyderabad', date: '2026-04-27' },
+  { id: 'DXleE10Eb_o', name: 'Arshiya Chawla', medium: 'Painting', place: 'New Delhi', date: '2026-04-25' },
+]
+export const reel = (id) => `https://www.instagram.com/reel/${id}/`
+
+export const press = [
+  {
+    title: 'This Hyderabad exhibition celebrated Basava through 30 years of art',
+    source: 'The Siasat Daily',
+    date: '2026-07-30',
+    day: '30 July 2026',
+    url: 'https://www.siasat.com/this-hyderabad-exhibition-celebrated-basava-through-30-years-of-art-3516140/',
+  },
+  {
+    title: 'Welcoming the India Art Festival to Hyderabad: A Celebration of Artistic Diversity',
+    source: 'Colour Canvas, New Delhi',
+    date: '2024-06-16',
+    day: '16 to 30 June 2024',
+    text: 'Ganesh (Gannu), vice president of TSAA, writes about the first India Art Festival in Hyderabad.',
+    url: '/press/colour-canvas-2024.webp',
+    clipping: { src: '/press/colour-canvas-2024-sm.webp', w: 2000, h: 1391, alt: 'Newspaper page with the article, a portrait of its author and two photos from the festival opening.' },
+  },
+]
 
 // Logos are from the cover of the 2024 Heritage Horizons booklet, except the State
 // Gallery's and Telangana Tourism's, from stategalleryofart.telangana.gov.in,
@@ -47,6 +130,7 @@ export const nav = [
   { href: '/artists/', label: 'Artists' },
   { href: '/museum/', label: 'Museum' },
   { href: '/exhibitions/', label: 'Exhibitions' },
+  { href: '/media/', label: 'Media' },
   { href: '/about/#mentorship', label: 'Mentorship' },
 ]
 
