@@ -1,6 +1,8 @@
 // All site content lives here. Pages, structured data, sitemap and llms.txt
 // are generated from it, so edit a fact once and it changes everywhere.
 
+import { founders, profilePath } from './founders.js'
+
 export const site = {
   url: 'https://tsaa.org',
   name: 'Telangana Sculptors and Artists Association',
@@ -41,13 +43,14 @@ export const disciplines = [
   { id: 'visual-arts', name: 'Visual arts and design', te: 'దృశ్య కళలు' },
 ]
 
+// Artists with a profile in founders.js link to it.
 export const artists = [
   {
-    id: 'baswaraj',
-    name: 'Baswaraj',
-    role: 'Sculptor and co-founder',
+    id: 'hothi-baswaraj',
+    name: 'Dr. Hothi Baswaraj',
+    role: 'Sculptor, painter and co-founder',
     place: 'Hyderabad',
-    disciplines: ['sculpture'],
+    disciplines: ['sculpture', 'painting'],
   },
   {
     id: 'kota-partha-saradhi',
@@ -62,10 +65,12 @@ export const artists = [
     role: 'Sculptor, researcher and co-founder',
     place: 'Hyderabad',
     disciplines: ['sculpture', 'printmaking'],
-    bio: 'Also known as Gannu. Works in wood, bronze, fibre, stone and mixed media.',
     portfolio: 'https://artcommunity.in/artist-directory/gannu',
   },
-]
+].map((a) => {
+  const profile = founders.find((f) => f.id === a.id)
+  return { ...a, bio: a.bio ?? profile?.summary, profile: profile && profilePath(a.id) }
+})
 
 export const exhibition = {
   name: '10th Annual TSAA Monsoon Art Exhibition and Sculptors Camp',

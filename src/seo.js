@@ -1,3 +1,4 @@
+import { founders, profilePath } from './founders.js'
 import { artistCount, show, titleOf, works } from './museum.js'
 import { artists, exhibition, partner, programmes, site } from './site.js'
 
@@ -6,8 +7,9 @@ const orgId = abs('/#organization')
 
 const person = (a) => ({
   '@type': 'Person',
-  '@id': abs(`/artists/#${a.id}`),
+  '@id': abs(a.profile ? `${a.profile}#person` : `/artists/#${a.id}`),
   name: a.name,
+  ...(a.profile && { url: abs(a.profile) }),
   jobTitle: a.role,
   ...(a.portfolio && { sameAs: [a.portfolio] }),
 })
@@ -47,6 +49,34 @@ const event = {
   organizer: { '@id': orgId },
   image: abs('/og.png'),
 }
+
+const founderPage = (f) => ({
+  path: profilePath(f.id),
+  name: f.name,
+  parent: { name: 'Artists', path: '/artists/' },
+  title: `${f.name}, ${f.craft.split(/ and |,/)[0].toLowerCase()} | TSAA`,
+  description: `${f.office} of TSAA. ${f.summary}`,
+  type: 'ProfilePage',
+  image: `/founders/${f.id}.webp`,
+  entity: abs(`${profilePath(f.id)}#person`),
+  graph: [
+    {
+      '@type': 'Person',
+      '@id': abs(`${profilePath(f.id)}#person`),
+      name: f.name,
+      ...(f.alternateName && { alternateName: f.alternateName }),
+      url: abs(profilePath(f.id)),
+      image: abs(`/founders/${f.id}.webp`),
+      jobTitle: f.craft.split(', also')[0],
+      description: f.summary,
+      ...(f.born && { birthDate: f.born }),
+      memberOf: { '@id': orgId },
+      alumniOf: f.alumniOf.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+      award: f.sections.filter((s) => s.awards).flatMap((s) => s.records.map(([year, text]) => `${text} (${year})`)),
+      ...(f.sameAs.length && { sameAs: f.sameAs }),
+    },
+  ],
+})
 
 const groupShow = {
   '@type': 'ExhibitionEvent',
@@ -92,6 +122,7 @@ export const pages = [
     type: 'CollectionPage',
     graph: [{ '@type': 'ItemList', itemListElement: artists.map((a, i) => ({ '@type': 'ListItem', position: i + 1, item: person(a) })) }],
   },
+  ...founders.map(founderPage),
   {
     path: '/museum/',
     name: 'Museum',
@@ -134,16 +165,17 @@ export function head(page) {
   const url = abs(page.path)
   const graph = [
     organization,
-    { '@type': page.type ?? 'WebPage', '@id': url, url, name: page.title, description: page.description, inLanguage: 'en-IN', about: { '@id': orgId } },
+    { '@type': page.type ?? 'WebPage', '@id': url, url, name: page.title, description: page.description, inLanguage: 'en-IN', [page.entity ? 'mainEntity' : 'about']: { '@id': page.entity ?? orgId } },
     ...(page.graph ?? []),
   ]
   if (page.path !== '/') {
     graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-        { '@type': 'ListItem', position: 2, name: page.name, item: url },
-      ],
+        { name: 'Home', item: abs('/') },
+        page.parent && { name: page.parent.name, item: abs(page.parent.path) },
+        { name: page.name, item: url },
+      ].filter(Boolean).map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
     })
   }
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
@@ -157,10 +189,8 @@ export function head(page) {
     `<meta property="og:title" content="${esc(page.title)}" />`,
     `<meta property="og:description" content="${esc(page.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${abs('/og.png')}" />`,
-    '<meta property="og:image:width" content="1200" />',
-    '<meta property="og:image:height" content="630" />',
-    '<meta property="og:image:alt" content="TSAA, with an engraving of sculptors carving stone" />',
+    `<meta property="og:image" content="${abs(page.image ?? '/og.png')}" />`,
+    `<meta property="og:image:alt" content="${esc(page.image ? page.name : 'TSAA, with an engraving of sculptors carving stone')}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     `<script type="application/ld+json">${jsonLd}</script>`,
   ].join('\n    ')

@@ -46,7 +46,8 @@ function markdown(html) {
       .replace(/<h([1-4])[^>]*>/g, (_, n) => `\n\n${'#'.repeat(n)} `)
       .replace(/<dt>([\s\S]*?)<\/dt>/g, '\n\n$1: ')
       .replace(/<span class="telugu"[^>]*>([\s\S]*?)<\/span>/g, ' ($1)')
-      .replace(/<li[^>]*><span>/g, '\n- ')
+      .replace(/<span class="year">([^<]*)<\/span>/g, '$1')
+      .replace(/<li[^>]*>(?=<span|\d)/g, '\n- ')
       .replace(/<br\/?>/g, '\n')
       .replace(/<\/?(p|div|li|ul|section|h[1-4]|dl)\b[^>]*>/g, '\n\n')
       .replace(/<[^>]+>/g, ''),

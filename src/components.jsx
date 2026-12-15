@@ -56,7 +56,9 @@ export function PageHead({ title, children }) {
 export function ArtistRow({ artist, level: Heading = 'h3' }) {
   return (
     <li className="artist" id={artist.id}>
-      <Heading className="artist-name">{artist.name}</Heading>
+      <Heading className="artist-name">
+        {artist.profile ? <a href={artist.profile}>{artist.name}</a> : artist.name}
+      </Heading>
       <div>
         <p>{artist.role}</p>
         <p className="quiet">{artist.place}</p>
