@@ -1,6 +1,6 @@
-import { ArtistRow, Partners, Print } from '../components.jsx'
+import { Partners, Print } from '../components.jsx'
 import { artistCount, show, works } from '../museum.js'
-import { artists, disciplines, exhibition, isPast, partner } from '../site.js'
+import { disciplines, exhibition, isPast, partner, photos } from '../site.js'
 
 const strip = ['cultural-fusion', 'bull', 'beauty-of-traditional', 'temple'].map((id) => works.find((w) => w.id === id))
 
@@ -9,24 +9,17 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
-          <h1 id="hero-title">Unveiling Creativity: A Celebration of Telangana’s Artistic Spirit</h1>
+          <h1 id="hero-title"><Words>Unveiling Creativity: A Celebration of Telangana’s Artistic Spirit</Words></h1>
           <p className="lead">
             The Telangana Sculptors and Artists Association (TSAA) is a community of sculptors, painters, printmakers,
             photographers, visual artists and designers.
           </p>
           <p className="actions">
-            <a className="button" href="/artists/">Artist directory</a>
+            <a className="button button-light" href="/artists/">Artist directory</a>
             <a className="button button-outline" href="/join/">Join the association</a>
           </p>
         </div>
-        <picture className="hero-print">
-          <source media="(max-width: 800px)" srcSet="/images/sculptor-sm.webp" />
-          <img
-            src="/images/sculptor.webp"
-            alt="Engraving of two sculptors carving stone figures in an open-air workshop."
-            width="1200" height="1011" fetchPriority="high"
-          />
-        </picture>
+        <Carousel photos={photos.filter((p) => !p.mediaOnly)} />
       </section>
 
       <section className="section wrap statement">
@@ -77,13 +70,6 @@ export default function Home() {
         <a className="link" href="/museum/">Enter the museum</a>
       </section>
 
-      <section className="section wrap flush" aria-labelledby="founders">
-        <h2 id="founders">Founded by artists</h2>
-        <ul className="artists">
-          {artists.map((a) => <ArtistRow key={a.id} artist={a} />)}
-        </ul>
-      </section>
-
       <Partners />
 
       <section className="accent" aria-labelledby="mentorship">
@@ -102,5 +88,54 @@ export default function Home() {
         </div>
       </section>
     </>
+  )
+}
+
+// Each word rises in turn when the page opens
+function Words({ children }) {
+  return children.split(' ').flatMap((word, i) => [i ? ' ' : '', <span key={i} style={{ '--i': i }}>{word}</span>])
+}
+
+// Scrolls by itself. The script in index.html moves it along and runs the buttons.
+function Carousel({ photos }) {
+  return (
+    <div className="carousel" role="group" aria-roledescription="carousel" aria-label="Photos from TSAA events">
+      <ul tabIndex="0" aria-label="Photos">
+        {photos.map((p, i) => (
+          <li key={p.file} data-photo={i} data-clip={p.clip && p.file} className={i === 0 ? 'now' : undefined}>
+            <figure>
+              <span className="frame">
+                <img
+                  src={`/hero/${p.file}.webp`} srcSet={`/hero/${p.file}-sm.webp 800w, /hero/${p.file}.webp ${p.w}w`} sizes="100vw"
+                  alt={p.alt} width={p.w} height={p.h} decoding="async"
+                  style={p.focus && { '--focus': `${p.focus}%` }}
+                  fetchPriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'}
+                />
+              </span>
+              <figcaption>{p.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <div className="carousel-progress js-only" aria-hidden="true">
+        {photos.map((p, i) => <span key={p.file} className={i === 0 ? 'now' : undefined} style={p.clip && { '--hold': `${p.clip}s` }} />)}
+      </div>
+      <div className="carousel-buttons js-only">
+        <button type="button" data-slide="-1" aria-label="Previous photo"><Icon d="M15 5l-7 7 7 7" /></button>
+        <button type="button" data-slide="0" aria-label="Pause slideshow">
+          <Icon className="pause" d="M9 6v12M15 6v12" />
+          <Icon className="play" d="M8 5.5v13l10-6.5z" />
+        </button>
+        <button type="button" data-slide="1" aria-label="Next photo"><Icon d="M9 5l7 7-7 7" /></button>
+      </div>
+    </div>
+  )
+}
+
+function Icon({ d, className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.75" />
+    </svg>
   )
 }
