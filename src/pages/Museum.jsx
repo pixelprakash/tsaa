@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createGallery } from '../gallery.js'
 import { artistCount, show, titleOf, works } from '../museum.js'
+import Viewer, { Arrow } from '../Viewer.jsx'
 
 const LAST = works.length // stop 0 is the introduction, then one stop per work
 const BLANK = [-3, -2, -1, LAST + 1, LAST + 2, LAST + 3] // bare wall at either end
@@ -7,22 +9,14 @@ const BLANK = [-3, -2, -1, LAST + 1, LAST + 2, LAST + 3] // bare wall at either 
 // Runs before first paint so the page doesn't flash from list to gallery.
 const pickView = `document.documentElement.dataset.view=matchMedia('(prefers-reduced-motion: reduce)').matches?'list':'gallery'`
 
-// Lingers on each work instead of sliding past at a constant speed.
-const dwell = (x) => {
-  const whole = Math.floor(x)
-  const f = x - whole
-  return whole + (f < 0.5 ? 4 * f ** 3 : 1 - 4 * (1 - f) ** 3)
-}
-
 export default function Museum() {
   const [view, setView] = useState('list')
   const [stop, setStop] = useState(0)
   const [open, setOpen] = useState(null)
   const track = useRef(null)
   const wall = useRef(null)
-  const dialog = useRef(null)
+  const gallery = useRef(null)
   const dragged = useRef(false)
-  const goal = useRef({ stop: 0, at: 0 })
 
   const changeView = useCallback((next) => {
     document.documentElement.dataset.view = next
@@ -37,105 +31,58 @@ export default function Museum() {
     setView(document.documentElement.dataset.view)
   }, [])
 
-  const stepHeight = () => (track.current.offsetHeight - window.innerHeight) / LAST
-  const trackTop = () => track.current.getBoundingClientRect().top + window.scrollY
-
-  const walkTo = useCallback((index, behavior = 'smooth') => {
-    const i = Math.max(0, Math.min(LAST, index))
-    goal.current = { stop: i, at: performance.now() }
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.scrollTo({ top: trackTop() + i * stepHeight(), behavior: reduce ? 'instant' : behavior })
-  }, [])
-
-  // Quick repeated presses count from where the last one was heading.
-  const step = useCallback((move) => {
-    const { stop: heading, at } = goal.current
-    walkTo((performance.now() - at < 900 ? heading : stop) + move)
-  }, [stop, walkTo])
-
-  // Page scroll position decides where you stand along the wall.
   useEffect(() => {
     if (view !== 'gallery') return
-    const slots = [...wall.current.querySelectorAll('.slot')]
-    let current = null
-    let frame = 0
-    const tick = () => {
-      frame = 0
-      const x = Math.max(0, Math.min(LAST, (window.scrollY - trackTop()) / stepHeight()))
-      const target = dwell(x)
-      current = current === null ? target : current + (target - current) * 0.16
-      if (Math.abs(target - current) < 0.001) current = target
-      wall.current.style.setProperty('--pos', current)
-      slots.forEach((slot) => {
-        slot.toggleAttribute('data-far', Math.abs(slot.style.getPropertyValue('--i') - current) > 3.6)
-      })
-      setStop(Math.round(current))
-      if (current !== target) frame = requestAnimationFrame(tick)
-    }
-    const request = () => { frame ||= requestAnimationFrame(tick) }
-    tick()
-    window.addEventListener('scroll', request, { passive: true })
-    window.addEventListener('resize', request)
+    gallery.current = createGallery({ track: track.current, wall: wall.current, last: LAST, onStop: setStop })
     return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', request)
-      window.removeEventListener('resize', request)
+      gallery.current.destroy()
+      gallery.current = null
     }
   }, [view])
 
   useEffect(() => {
-    if (view !== 'gallery') return
+    if (view !== 'gallery' || open !== null) return
     const onKey = (e) => {
-      if (dialog.current.open || e.altKey || e.metaKey || e.ctrlKey || e.target.type === 'radio') return
+      if (e.altKey || e.metaKey || e.ctrlKey || e.target.type === 'radio') return
       const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
       if (!move) return
       e.preventDefault()
-      step(move)
+      gallery.current.step(move)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [view, step])
+  }, [view, open])
 
   const startDrag = (e) => {
     dragged.current = false
-    if (view !== 'gallery' || e.button !== 0) return
-    let x = e.clientX
-    const slotWidth = wall.current.querySelector('.slot').offsetWidth
-    const move = (m) => {
-      if (Math.abs(m.clientX - e.clientX) > 6) dragged.current = true
-      if (!dragged.current) return
-      window.scrollBy({ top: ((x - m.clientX) / slotWidth) * stepHeight(), behavior: 'instant' })
-      x = m.clientX
-    }
-    const end = () => {
-      window.removeEventListener('pointermove', move)
-      window.removeEventListener('pointerup', end)
-      window.removeEventListener('pointercancel', end)
-      if (dragged.current) {
-        walkTo(Math.round((window.scrollY - trackTop()) / stepHeight()))
-      }
-    }
-    window.addEventListener('pointermove', move)
-    window.addEventListener('pointerup', end)
-    window.addEventListener('pointercancel', end)
+    if (e.button !== 0 || e.target.closest('button')) return
+    gallery.current?.drag(e, (active) => {
+      // Cleared just after release, so the click that ends a drag opens nothing.
+      if (active) dragged.current = true
+      else setTimeout(() => { dragged.current = false })
+    })
   }
 
   const look = (e, index) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return
     e.preventDefault()
-    if (dragged.current) return
-    setOpen(index)
-    dialog.current.showModal()
+    if (!dragged.current) setOpen(index)
   }
 
-  const turnTo = (index) => {
-    setOpen(index)
-    dialog.current.scrollTop = 0
-    if (view === 'gallery') walkTo(index + 1, 'instant')
-  }
+  const thumbOf = useCallback((index) => wall.current.querySelector(`#${works[index].id} img`), [])
+
+  // Keep the page behind in step, so closing returns to the work last seen.
+  const follow = useCallback((index) => {
+    if (gallery.current) gallery.current.jumpTo(index + 1)
+    else thumbOf(index).scrollIntoView({ block: 'center', behavior: 'instant' })
+  }, [thumbOf])
+
+  const leave = useCallback((index) => {
+    setOpen(null)
+    thumbOf(index).closest('a').focus({ preventScroll: true })
+  }, [thumbOf])
 
   const here = works[stop - 1]
-  const shown = open === null ? null : works[open]
 
   return (
     <div className="museum">
@@ -153,7 +100,7 @@ export default function Museum() {
       <div className="track" ref={track}>
         <div className="stage" onPointerDown={startDrag}>
           <div className="wall" ref={wall}>
-{BLANK.map((i) => <div className="slot blank" aria-hidden="true" key={i} style={{ '--i': i }} />)}
+            {BLANK.map((i) => <div className="slot blank" aria-hidden="true" key={i} style={{ '--i': i }} />)}
             <div className="slot intro" style={{ '--i': 0 }}>
               <h1>{show.name}</h1>
               <p className="lead">{show.subtitle}</p>
@@ -169,7 +116,8 @@ export default function Museum() {
                     className="work-image" href={`/museum/${work.id}.webp`} draggable="false" aria-haspopup="dialog"
                     aria-label={`Look closer at ${work.title ?? 'the work'} by ${work.artist}`}
                     onClick={(e) => look(e, i)}
-                    onFocus={(e) => view === 'gallery' && e.target.matches(':focus-visible') && !dialog.current.open && walkTo(i + 1)}
+                    onPointerEnter={() => { new Image().src = `/museum/${work.id}.webp` }}
+                    onFocus={(e) => view === 'gallery' && open === null && e.target.matches(':focus-visible') && gallery.current?.glideTo(i + 1)}
                   >
                     <img
                       src={`/museum/${work.id}-sm.webp`} alt={work.alt} width={work.w} height={work.h}
@@ -189,14 +137,14 @@ export default function Museum() {
           </div>
           <div className="guide">
             <p aria-hidden="true">
-              <span className="guide-title">{here ? titleOf(here) : show.name}</span>
+              <span className="guide-title" key={stop}>{here ? titleOf(here) : show.name}</span>
               <span>{here ? `${here.artist}, ${stop} of ${LAST}` : 'Scroll or drag to walk along the wall'}</span>
             </p>
             <div className="guide-buttons">
-              <button type="button" aria-label="Previous work" disabled={stop === 0} onClick={() => step(-1)}>
+              <button type="button" aria-label="Previous work" aria-disabled={stop === 0} onClick={() => gallery.current.step(-1)}>
                 <Arrow flip />
               </button>
-              <button type="button" aria-label="Next work" disabled={stop === LAST} onClick={() => step(1)}>
+              <button type="button" aria-label="Next work" aria-disabled={stop === LAST} onClick={() => gallery.current.step(1)}>
                 <Arrow />
               </button>
             </div>
@@ -208,31 +156,7 @@ export default function Museum() {
         Details are from the TSAA booklet “{show.name}: {show.subtitle}”. Where it gives no title, we say so.
       </p>
 
-      <dialog
-        className="closer" ref={dialog} aria-labelledby="closer-title" onClose={() => setOpen(null)}
-        onClick={(e) => e.target === dialog.current && dialog.current.close()}
-      >
-        {shown && (
-          <div className="closer-grid">
-            <div className="closer-image">
-              <img key={shown.id} src={`/museum/${shown.id}.webp`} alt={shown.alt} width={shown.w} height={shown.h} />
-            </div>
-            <div className="closer-text">
-              <button className="menu-button" type="button" onClick={() => dialog.current.close()}>Close</button>
-              <h2 id="closer-title" aria-live="polite">{titleOf(shown)}</h2>
-              <p className="lead">{shown.artist}<br /><span className="quiet">{shown.role}</span></p>
-              <Facts work={shown} />
-              <p>{shown.bio}</p>
-              {shown.note && <p className="quiet">{shown.note}</p>}
-              <p className="quiet">Booklet page {shown.page}</p>
-              <p className="actions">
-                <button className="button button-outline" type="button" disabled={open === 0} onClick={() => turnTo(open - 1)}>Previous</button>
-                <button className="button button-outline" type="button" disabled={open === works.length - 1} onClick={() => turnTo(open + 1)}>Next</button>
-              </p>
-            </div>
-          </div>
-        )}
-      </dialog>
+      {open !== null && <Viewer start={open} thumbOf={thumbOf} onTurn={follow} onClosed={leave} />}
     </div>
   )
 }
@@ -240,12 +164,4 @@ export default function Museum() {
 function Facts({ work }) {
   const facts = [work.medium, work.size].filter(Boolean).join(', ')
   return facts && <p className="quiet">{facts}</p>
-}
-
-function Arrow({ flip }) {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style={flip && { transform: 'scaleX(-1)' }}>
-      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.75" />
-    </svg>
-  )
 }
