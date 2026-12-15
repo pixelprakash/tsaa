@@ -151,7 +151,6 @@ export default function Viewer({ start, thumbOf, onTurn, onClosed }) {
           {facts && <p className="quiet">{facts}</p>}
           <p>{work.bio}</p>
           {work.note && <p className="quiet">{work.note}</p>}
-          <p className="quiet">Booklet page {work.page}</p>
         </div>
       </div>
       <div className="closer-bar" data-fade="120">
