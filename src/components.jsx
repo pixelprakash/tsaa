@@ -1,4 +1,4 @@
-import { nav, partner, site } from './site.js'
+import { ecosystem, nav, partner, site } from './site.js'
 
 export function Layout({ path, children }) {
   return (
@@ -72,6 +72,23 @@ export function ArtistRow({ artist, level: Heading = 'h3' }) {
         )}
       </div>
     </li>
+  )
+}
+
+export function Partners() {
+  return (
+    <section className="section wrap" aria-labelledby="ecosystem">
+      <h2 id="ecosystem">Ecosystem partners</h2>
+      <ul className="partners">
+        {ecosystem.map((p) => (
+          <li key={p.name}>
+            {p.logo
+              ? <img src={`/partners/${p.logo}.webp`} alt={p.name} width={p.w} height={p.h} loading="lazy" decoding="async" />
+              : <span>{p.name}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

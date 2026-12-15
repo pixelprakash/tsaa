@@ -41,6 +41,7 @@ function markdown(html) {
       .replace(/<div class="guide">[\s\S]*?<\/p>/g, '')
       .replace(/<a class="work-image"[^>]*href="([^"]+)"[^>]*>\s*<img[^>]*alt="([^"]*)"[^>]*>\s*<\/a>/g, '\n\n![$2]($1)\n\n')
       .replace(/<!--.*?-->/g, '')
+      .replace(/<li><img src="\/partners\/[^>]*alt="([^"]*)"[^>]*>/g, '<li><span>$1</span>')
       .replace(/<img[^>]*>/g, '')
       .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (_, href, text) => `[${text.replace(/<[^>]+>/g, '')}](${href}) `)
       .replace(/<h([1-4])[^>]*>/g, (_, n) => `\n\n${'#'.repeat(n)} `)

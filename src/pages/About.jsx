@@ -1,4 +1,4 @@
-import { ArtistRow, PageHead } from '../components.jsx'
+import { ArtistRow, PageHead, Partners } from '../components.jsx'
 import { artists, mentorship, objectives, partner } from '../site.js'
 
 export default function About() {
@@ -33,6 +33,7 @@ export default function About() {
           <a className="link" href={partner.url}>Visit artcommunity.in</a>
         </div>
       </section>
+      <Partners />
     </>
   )
 }

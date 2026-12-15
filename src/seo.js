@@ -1,6 +1,6 @@
 import { founders, profilePath } from './founders.js'
 import { artistCount, show, titleOf, works } from './museum.js'
-import { artists, exhibition, partner, programmes, site } from './site.js'
+import { artists, ecosystem, exhibition, partner, programmes, site } from './site.js'
 
 const abs = (path) => new URL(path, site.url).href
 const orgId = abs('/#organization')
@@ -224,4 +224,5 @@ ${programmes.map((p) => `- ${p.name}: ${p.text}`).join('\n')}
 ## Related
 
 - [${partner.name}](${partner.url}): partner directory that hosts artist portfolios
+- Ecosystem partners: ${ecosystem.map((p) => p.name).join('; ')}
 `

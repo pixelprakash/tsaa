@@ -1,4 +1,4 @@
-import { ArtistRow, Print } from '../components.jsx'
+import { ArtistRow, Partners, Print } from '../components.jsx'
 import { artistCount, show, works } from '../museum.js'
 import { artists, disciplines, exhibition, isPast, partner } from '../site.js'
 
@@ -83,6 +83,8 @@ export default function Home() {
           {artists.map((a) => <ArtistRow key={a.id} artist={a} />)}
         </ul>
       </section>
+
+      <Partners />
 
       <section className="accent" aria-labelledby="mentorship">
         <div className="wrap split">

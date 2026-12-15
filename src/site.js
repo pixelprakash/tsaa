@@ -25,6 +25,23 @@ export const partner = {
   onboarding: 'https://artcommunity.in/onboarding-form',
 }
 
+// Logos are from the cover of the 2024 Heritage Horizons booklet, except the State
+// Gallery's and Telangana Tourism's, from stategalleryofart.telangana.gov.in,
+// IIT Hyderabad's, from iith.ac.in, and Mindi Productions' and Creativee Community's, supplied as files.
+// An entry without a logo is shown by name; add `logo`, `w` and `h` once there is a file.
+export const ecosystem = [
+  { name: 'Salar Jung Museum, Hyderabad', logo: 'salar-jung-museum', w: 299, h: 300 },
+  { name: 'Chitramayee State Gallery of Art, Telangana', logo: 'state-gallery-of-art', w: 600, h: 286 },
+  { name: 'Telangana Tourism', logo: 'telangana-tourism', w: 449, h: 300 },
+  { name: 'Department of Language and Culture, Telangana' },
+  { name: 'ICOMOS India, Council on Monuments and Sites', logo: 'icomos-india', w: 600, h: 193 },
+  { name: 'Deccan Heritage Academy Trust', logo: 'deccan-heritage-academy-trust', w: 226, h: 300 },
+  { name: 'Indian Institute of Technology Hyderabad', logo: 'iit-hyderabad', w: 640, h: 190 },
+  { name: 'JBR Architecture College, Hyderabad', logo: 'jbr-architecture-college', w: 600, h: 100 },
+  { name: 'Mindi Productions', logo: 'mindi-productions', w: 453, h: 229 },
+  { name: 'Creativee Community', logo: 'creativee-community', w: 506, h: 182 },
+]
+
 export const nav = [
   { href: '/about/', label: 'About' },
   { href: '/artists/', label: 'Artists' },
