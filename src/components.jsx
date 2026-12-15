@@ -12,12 +12,12 @@ export function Layout({ path, children }) {
         <nav className="nav" aria-label="Main">
           <NavLinks path={path} />
         </nav>
-        <a className="button button-small" href="/join/" aria-current={path === '/join/' ? 'page' : undefined}>Join TSAA</a>
+        <a className="button button-small" href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}>Contact</a>
         <button className="menu-button" type="button" popoverTarget="menu">Menu</button>
         <nav className="menu" id="menu" popover="auto" aria-label="Mobile">
           <button className="menu-button" type="button" popoverTarget="menu" popoverTargetAction="hide">Close</button>
           <NavLinks path={path} />
-          <a href="/join/">Join TSAA</a>
+          <a href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}>Contact</a>
         </nav>
       </header>
       <main id="main" tabIndex={-1}>{children}</main>
@@ -26,6 +26,7 @@ export function Layout({ path, children }) {
           <p className="footer-name">{site.name}</p>
           <nav aria-label="Footer">
             <NavLinks path={path} />
+            <a href="/contact/">Contact</a>
             <a href="/join/">Join TSAA</a>
             {site.socials.map((s) => <a key={s.url} href={s.url}>{s.name}</a>)}
           </nav>

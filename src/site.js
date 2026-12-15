@@ -10,7 +10,7 @@ export const site = {
   founded: '2017',
   description:
     'A community of sculptors, painters, printmakers, photographers, visual artists and designers in Telangana, founded in 2017.',
-  email: 'tsaa.artists@gmail.com',
+  email: 'contact@tsaa.org.in',
   socials: [
     { name: 'Instagram', url: 'https://www.instagram.com/telanganasculptorsandartists/' },
     { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61557418710208' },
@@ -132,11 +132,10 @@ export const ecosystem = [
 
 export const nav = [
   { href: '/about/', label: 'About' },
+  { href: '/exhibitions/', label: 'Exhibitions & events' },
   { href: '/artists/', label: 'Artists' },
   { href: '/museum/', label: 'Museum' },
-  { href: '/exhibitions/', label: 'Exhibitions' },
   { href: '/media/', label: 'Media' },
-  { href: '/about/#mentorship', label: 'Mentorship' },
 ]
 
 // Telugu names use a subsetted font (public/fonts/tiro-telugu.woff2).

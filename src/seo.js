@@ -162,6 +162,13 @@ export const pages = [
     type: 'AboutPage',
   },
   {
+    path: '/contact/',
+    name: 'Contact',
+    title: 'Contact us | TSAA',
+    description: 'Email the Telangana Sculptors and Artists Association about exhibitions, events, partnerships or membership, or follow us on social media.',
+    type: 'ContactPage',
+  },
+  {
     path: '/join/',
     name: 'Join',
     title: 'Join the association | TSAA',
