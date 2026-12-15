@@ -244,4 +244,4 @@ export const works = [
 ]
 
 export const artistCount = new Set(works.map((w) => w.artist)).size
-export const titleOf = (work) => work.title ?? 'Title not given'
+export const titleOf = (work) => work.title ?? 'Untitled'

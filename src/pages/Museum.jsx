@@ -114,7 +114,7 @@ export default function Museum() {
                 <li className="slot work" key={work.id} id={work.id} style={{ '--i': i + 1 }} data-far={i > 2 ? '' : undefined}>
                   <a
                     className="work-image" href={`/museum/${work.id}.webp`} draggable="false" aria-haspopup="dialog"
-                    aria-label={`Look closer at ${work.title ?? 'the work'} by ${work.artist}`}
+                    aria-label={`Look closer at ${titleOf(work)} by ${work.artist}`}
                     onClick={(e) => look(e, i)}
                     onPointerEnter={() => { new Image().src = `/museum/${work.id}.webp` }}
                     onFocus={(e) => view === 'gallery' && open === null && e.target.matches(':focus-visible') && gallery.current?.glideTo(i + 1)}
@@ -153,7 +153,7 @@ export default function Museum() {
       </div>
 
       <p className="source wrap">
-        Details are from the TSAA booklet “{show.name}: {show.subtitle}”. Where it gives no title, we say so.
+        Details are from the TSAA booklet “{show.name}: {show.subtitle}”. Works it lists without a title are shown as Untitled.
       </p>
 
       {open !== null && <Viewer start={open} thumbOf={thumbOf} onTurn={follow} onClosed={leave} />}

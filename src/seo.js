@@ -95,7 +95,7 @@ const groupShow = {
   workFeatured: works.map((w) => ({
     '@type': 'VisualArtwork',
     '@id': abs(`/museum/#${w.id}`),
-    name: w.title ?? `Work by ${w.artist} (title not given)`,
+    name: w.title ?? `Untitled, by ${w.artist}`,
     creator: { '@type': 'Person', name: w.artist },
     ...(w.medium && { artMedium: w.medium }),
     ...(w.size && { size: w.size }),
