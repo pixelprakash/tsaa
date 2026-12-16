@@ -2,10 +2,12 @@ import { Out } from '../components.jsx'
 import { founders, profilePath } from '../founders.js'
 import { lang, t, to } from '../i18n.js'
 import { titleOf, works } from '../museum.js'
+import { press } from '../site.js'
 
 export default function Founder({ founder }) {
   const shown = works.filter((w) => w.artist === founder.museumName)
   const others = founders.filter((f) => f !== founder)
+  const news = press.filter((a) => a.about === founder.id)
   const { portrait } = founder
 
   return (
@@ -51,6 +53,21 @@ export default function Founder({ founder }) {
       </section>
 
       <div className="wrap records">
+        {news.length > 0 && (
+          <section className="split" aria-labelledby="news">
+            <h2 id="news">{t('In the news')}</h2>
+            <ul className="press">
+              {news.map((a) => (
+                <li key={a.url}>
+                  <h3>{a.title}</h3>
+                  <p className="quiet">{a.source}, <time dateTime={a.date}>{t(a.day)}</time></p>
+                  {a.photo && <img className="press-photo" src={a.photo.src} alt={t(a.photo.alt)} width={a.photo.w} height={a.photo.h} loading="lazy" decoding="async" />}
+                  <Out className="link" href={a.url}>{t('Read the Article')}<span className="sr-only">: {a.title}</span></Out>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {founder.sections.map((s) => (
           <section key={s.title} className="split" aria-label={t(s.title)}>
             <h2>{t(s.title)}</h2>

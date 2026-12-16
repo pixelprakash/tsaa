@@ -102,6 +102,7 @@ export default function Media() {
               <h3>{a.title}</h3>
               <p className="quiet">{a.source}, <time dateTime={a.date}>{t(a.day)}</time></p>
               {a.text && <p>{t(a.text)}</p>}
+              {a.photo && <img className="press-photo" src={a.photo.src} alt={t(a.photo.alt)} width={a.photo.w} height={a.photo.h} loading="lazy" decoding="async" />}
               {a.clipping && <img className="clipping" src={a.clipping.src} alt={t(a.clipping.alt)} width={a.clipping.w} height={a.clipping.h} loading="lazy" decoding="async" />}
               <Out className="link" href={a.url}>{t('Read the Article')}<span className="sr-only">: {a.title}</span></Out>
             </li>

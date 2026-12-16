@@ -476,4 +476,9 @@ export default [
   ["Eminent art historian", "ప్రముఖ కళా చరిత్రకారులు", "प्रख्यात कला इतिहासकार"],
   ["Required", "తప్పనిసరి", "आवश्यक"],
   ["Powered by <a>InnoMission</a>", "సాంకేతిక సహకారం: <a>InnoMission</a>", "तकनीकी सहयोग: <a>InnoMission</a>"],
+  ["Visitors in a gallery stand behind a row of brightly painted sculptures of figures in tall green headdresses.", "గ్యాలరీలో ఎత్తైన ఆకుపచ్చ తలపాగాలతో, ప్రకాశవంతమైన రంగులతో ఉన్న శిల్పాల వరుస వెనుక నిలబడిన సందర్శకులు.", "गैलरी में ऊँचे हरे मुकुट वाली, चटख रंगों से रंगी मूर्तियों की क़तार के पीछे खड़े दर्शक।"],
+  ["1 to 15 May 2025", "1 నుంచి 15 మే 2025", "1 से 15 मई 2025"],
+  ["Ganesh Kumar Malthurkar (Gannu), vice president of TSAA, writes about Whispering Rocks: The Deccan Legacy, which brought together 26 artists at Forestrek Park, Hyderabad.", "హైదరాబాద్ Forestrek Parkలో 26 మంది కళాకారులను ఒకచోట చేర్చిన “Whispering Rocks: The Deccan Legacy” గురించి TSAA ఉపాధ్యక్షులు Ganesh Kumar Malthurkar (Gannu) రాసిన వ్యాసం.", "हैदराबाद के Forestrek Park में 26 कलाकारों को साथ लाने वाली “Whispering Rocks: The Deccan Legacy” पर TSAA के उपाध्यक्ष Ganesh Kumar Malthurkar (Gannu) का लेख।"],
+  ["Newspaper page with the article, a portrait of its author and photos of decorated rocks and visitors at the park.", "వ్యాసం, రచయిత చిత్రం, పార్కులో అలంకరించిన రాళ్లు, సందర్శకుల ఫోటోలు ఉన్న వార్తాపత్రిక పేజీ.", "समाचार पत्र का पृष्ठ, जिसमें लेख, लेखक का चित्र और पार्क में सजी चट्टानों व दर्शकों की तस्वीरें हैं।"],
+  ["Read the article", "కథనం చదవండి", "लेख पढ़ें"],
 ]

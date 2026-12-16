@@ -109,6 +109,7 @@ export const conversations = [
 export const video = (id) => `https://www.youtube.com/watch?v=${id}`
 export const videoEmbed = (id) => `https://www.youtube-nocookie.com/embed/${id}`
 
+// `about` is the id of a co-founder whose profile also shows the article
 export const press = [
   {
     title: 'This Hyderabad exhibition celebrated Basava through 30 years of art',
@@ -116,6 +117,17 @@ export const press = [
     date: '2026-07-30',
     day: '30 July 2026',
     url: 'https://www.siasat.com/this-hyderabad-exhibition-celebrated-basava-through-30-years-of-art-3516140/',
+    about: 'hothi-baswaraj',
+    photo: { src: '/press/basava-exhibition-2026.webp', w: 1280, h: 720, alt: 'Visitors in a gallery stand behind a row of brightly painted sculptures of figures in tall green headdresses.' },
+  },
+  {
+    title: 'Whispering Rocks: When Art, Ecology, and Culture Speak as One',
+    source: 'Colour Canvas, New Delhi',
+    date: '2025-05-01',
+    day: '1 to 15 May 2025',
+    text: 'Ganesh Kumar Malthurkar (Gannu), vice president of TSAA, writes about Whispering Rocks: The Deccan Legacy, which brought together 26 artists at Forestrek Park, Hyderabad.',
+    url: '/press/colour-canvas-2025.webp',
+    clipping: { src: '/press/colour-canvas-2025.webp', w: 1264, h: 1140, alt: 'Newspaper page with the article, a portrait of its author and photos of decorated rocks and visitors at the park.' },
   },
   {
     title: 'Welcoming the India Art Festival to Hyderabad: A Celebration of Artistic Diversity',
