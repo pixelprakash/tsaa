@@ -643,7 +643,6 @@ main:has([name="media"][value="news"]:checked) [data-media]:not([data-media="new
 
 /* The two ways to join, on the contact page */
 #join { scroll-margin-top: 2rem; }
-.split > .join-ways { gap: 3rem; }
 .accent .qr figcaption { color: var(--ink); }
 .join-ways > div { display: grid; gap: 1rem; justify-items: start; }
 
@@ -796,8 +795,9 @@ img.clipping { margin-top: 1.25rem; border: 1px solid var(--line); }
 .split > div > :is(.button, .topics) { margin-top: 0.5rem; }
 .join-ways > div > .button { margin-top: 0.25rem; }
 .join-ways .qr { margin-top: 0.75rem; }
-.split > .join-ways { gap: 3.5rem; }
-.join-ways > div + div { width: 100%; padding-top: 3.5rem; border-top: 1px solid var(--ink); }
+.join-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2.5rem, 7vw, 7.5rem); margin-top: var(--rest); }
+.join-ways > div { align-content: start; padding-top: 1.75rem; border-top: 1px solid var(--ink); }
+@media (max-width: 800px) { .join-ways { grid-template-columns: minmax(0, 1fr); } }
 .contact-links li:first-child a { padding-top: 0.25rem; }
 
 /* On the home page the engraving is as tall as the words beside it */
@@ -873,3 +873,8 @@ p { line-height: 1.65; }
   .calendar-cards li > :not(img) { margin-inline: 1rem; }
   .calendar-cards li:not(.calendar-wide) .button { padding-inline: 0.8125rem; }
 }
+/* Phone and email on a co-founder's profile */
+.profile-contact { display: flex; flex-wrap: wrap; gap: 1.25rem clamp(2rem, 4vw, 3.5rem); margin: 0; }
+.profile-contact dt { font-size: 0.9375rem; color: var(--slate); }
+.profile-contact dd { margin: 0; }
+.profile-contact a { display: inline-block; padding-block: 0.375rem; font-size: 1.125rem; overflow-wrap: anywhere; }

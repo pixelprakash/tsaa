@@ -44,20 +44,15 @@ export default function Contact() {
         </form>
       </section>
       <section className="accent" aria-labelledby="join">
-        <div className="wrap split">
-          <div>
+        <div className="wrap">
+          <div className="split">
             <h2 id="join">{t('Become Part of TSAA')}</h2>
-            <Lead text={[
-              'TSAA welcomes artists and creative practitioners who believe in the power of art to connect people, celebrate culture and inspire society.',
-              'If you are a sculptor, painter, printmaker, photographer, visual artist or designer working in Telangana, we invite you to connect with the association and become part of a growing artistic community.',
-              'Join us in sharing ideas, discovering opportunities, participating in creative initiatives and contributing to the cultural life of the state.',
-            ]} />
-            <button className="button" type="button" data-topic={t('Artist Membership')}>{t('Enquire About Membership')}</button>
+            <div><Lead text={['Connect with a growing community of artists and creative practitioners across Telangana. Share ideas, participate in exhibitions and initiatives, discover opportunities and contribute to the state’s artistic and cultural landscape.']} /></div>
           </div>
           <div className="join-ways">
             <div>
               <h3>{t('Stay Connected. Stay Inspired.')}</h3>
-              <p>{t('Connect with fellow artists through the TSAA WhatsApp community. Stay informed about association updates, exhibitions, events, creative opportunities and conversations within the artistic community.')}</p>
+              <p>{t('Join the TSAA WhatsApp community for association updates, exhibitions, events and creative opportunities.')}</p>
               <Out className="button" href={site.whatsapp}>{t('Join the TSAA WhatsApp Group')}</Out>
               <figure className="qr">
                 <img src="/images/whatsapp-group.webp" alt={t('QR code for the TSAA WhatsApp group')} width="604" height="604" loading="lazy" decoding="async" />
@@ -66,8 +61,7 @@ export default function Contact() {
             </div>
             <div>
               <h3>{t('Give Your Art a Digital Presence')}</h3>
-              <p>{t('Your artistic journey deserves to be seen and discovered.')}</p>
-              <p>{t('Through our partner, Art Community, artists can create digital portfolios to showcase their artworks, creative practice and professional journey. Build your online presence and connect with audiences beyond physical exhibitions.')}</p>
+              <p>{t('Showcase your artworks and creative journey through Art Community, TSAA’s digital platform partner. Create your portfolio, build your online presence and connect with wider audiences.')}</p>
               <Out className="button" href={partner.onboarding}>{t('Create Your Artist Portfolio')}</Out>
             </div>
           </div>
@@ -88,7 +82,7 @@ export default function Contact() {
         <h2 id="email">{t('Write to Us')}</h2>
         <div>
           <p className="lead contact-email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          <p>{t(site.name)}<br />{t('Founded in 2017.')}</p>
+          <p>{t(site.name)}<br />{t('Hyderabad, Telangana, India')}</p>
         </div>
       </section>
       <section className="section wrap split flush" aria-labelledby="social">

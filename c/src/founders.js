@@ -9,6 +9,8 @@
 export const founders = [
   {
     id: 'kota-partha-saradhi',
+    phone: '+91 98496 37088',
+    email: 'kotaps@gmail.com',
     name: 'Kota Partha Saradhi',
     museumName: 'Partha Saradhi Kota',
     office: 'Co-founder and President',
@@ -41,6 +43,8 @@ export const founders = [
   },
   {
     id: 'hothi-baswaraj',
+    phone: '+91 99516 69922',
+    email: 'hbraj.nkl@gmail.com',
     name: 'Dr. Hothi Baswaraj',
     museumName: 'Dr. Hothi Baswaraj',
     office: 'Co-founder and General Secretary',
@@ -129,6 +133,8 @@ export const founders = [
   },
   {
     id: 'ganesh-kumar-malthurkar',
+    phone: '+91 99129 33546',
+    email: 'artandganesh@gmail.com',
     name: 'Ganesh Kumar Malthurkar',
     alternateName: 'Gannu',
     museumName: 'Ganesh Kumar Malthurkar (? Gannu)',

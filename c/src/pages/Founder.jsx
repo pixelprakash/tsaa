@@ -21,6 +21,12 @@ export default function Founder({ founder }) {
           <h1>{founder.name}{founder.signature && <> <span className="signature">{founder.signature}</span></>}</h1>
           <p className="lead">{founder.tagline ? t(founder.tagline) : <>{t(founder.office)}, TSAA<br />{t(founder.craft)}</>}</p>
           {founder.website && <p><Out className="button" href={founder.website}>{t('Professional website')}</Out></p>}
+          {founder.phone && (
+            <dl className="profile-contact">
+              <div><dt>{t('Phone')}</dt><dd><a href={`tel:${founder.phone.replaceAll(' ', '')}`}>{founder.phone}</a></dd></div>
+              <div><dt>{t('Email')}</dt><dd><a href={`mailto:${founder.email}`}>{founder.email}</a></dd></div>
+            </dl>
+          )}
         </div>
         <img src={`/founders/${founder.id}.webp`} alt={t(portrait.alt)} width={portrait.w} height={portrait.h} fetchPriority="high" />
       </header>
