@@ -44,7 +44,7 @@ export default function Exhibitions() {
       ]} />
       <Feature id="talks" photo="art-design-2024" title="Conversations That Expand Creative Thinking" link="View Talks & Discussions" href="/media/#conversations" text={[
         'Art grows through dialogue. Conversations between artists, designers, historians, educators and cultural practitioners open up new ways of understanding creative practice and its role in society.',
-        'TSAA’s discussions and art talks provide opportunities to explore artistic processes, cultural heritage, contemporary challenges and emerging creative technologies.',
+        'TSAA’s discussions and art talks provide opportunities to explore artistic processes, cultural heritage, contemporary challenges and emerging creative technologies such as augmented reality (AR) and virtual reality (VR). Art + Design, held at Salar Jung Museum for World Heritage Day, included demonstrations of AR and VR art.',
         'These platforms encourage critical thinking, knowledge sharing and meaningful connections across disciplines.',
       ]} />
       <section className="section wrap flush" aria-labelledby="programmes">

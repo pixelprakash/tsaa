@@ -304,7 +304,7 @@ export const calendar = [
   },
   {
     name: 'Art Talks & Panel Discussions',
-    text: 'Creating opportunities for artists, designers, scholars and cultural practitioners to exchange perspectives on contemporary art, heritage and creative practice.',
+    text: 'Creating opportunities for artists, designers, scholars and cultural practitioners to exchange perspectives on contemporary art, heritage and creative practice, with demonstrations of AR and VR art at Art + Design.',
     image: '/calendar/panel.webp', w: 440, h: 282,
     alt: 'A speaker at a lectern beside a seated panel on stage, seen from the audience.',
     link: 'Explore Conversations', href: '/exhibitions/#talks',
