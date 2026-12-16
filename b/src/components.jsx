@@ -38,19 +38,19 @@ export function Layout({ path: address, children }) {
       <a className="skip" href="#main">{t('Skip to main content')}</a>
       <Bar path={path} />
       <header className="header wrap">
-        <a className="wordmark" href={to('/b/')} aria-label={t('TSAA, Telangana Sculptors and Artists Association, home')}>
+        <a className="wordmark" href={to('/')} aria-label={t('TSAA, Telangana Sculptors and Artists Association, home')}>
           <img src="/images/logo.webp" alt="" width="360" height="144" />
           <span className="wordmark-full">{first}<br />{second}</span>
         </a>
         <nav className="nav" aria-label={t('Main')}>
           <NavLinks path={path} />
         </nav>
-        <a className="button button-small" href={to('/b/contact/')} aria-current={path === '/b/contact/' ? 'page' : undefined}>{t('Contact')}</a>
+        <a className="button button-small" href={to('/contact/')} aria-current={path === '/contact/' ? 'page' : undefined}>{t('Contact')}</a>
         <button className="menu-button" type="button" popoverTarget="menu">{t('Menu')}</button>
         <nav className="menu" id="menu" popover="auto" aria-label={t('Mobile')}>
           <button className="menu-button" type="button" popoverTarget="menu" popoverTargetAction="hide">{t('Close')}</button>
           <NavLinks path={path} />
-          <a href={to('/b/contact/')} aria-current={path === '/b/contact/' ? 'page' : undefined}>{t('Contact')}</a>
+          <a href={to('/contact/')} aria-current={path === '/contact/' ? 'page' : undefined}>{t('Contact')}</a>
         </nav>
       </header>
       <main id="main" tabIndex={-1}>{children}</main>
@@ -59,8 +59,8 @@ export function Layout({ path: address, children }) {
           <p className="footer-name">{t(site.name)}</p>
           <nav aria-label={t('Footer')}>
             <NavLinks path={path} />
-            <a href={to('/b/contact/')}>{t('Contact')}</a>
-            <a href={to('/b/contact/#join')}>{t('Join TSAA')}</a>
+            <a href={to('/contact/')}>{t('Contact')}</a>
+            <a href={to('/contact/#join')}>{t('Join TSAA')}</a>
             {site.socials.map((s) => <Social key={s.url} {...s} />)}
           </nav>
           <p className="footer-note">

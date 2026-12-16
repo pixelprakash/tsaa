@@ -13,7 +13,7 @@ export default function Founder({ founder }) {
       <header className="profile-head wrap">
         <div>
           <nav className="crumbs" aria-label={t('Breadcrumb')}>
-            <a href={to('/b/about/')}>{t('About')}</a>
+            <a href={to('/about/')}>{t('About')}</a>
           </nav>
           <h1>{founder.name}</h1>
           <p className="lead">{t(founder.office)}, TSAA<br />{t(founder.craft)}</p>
@@ -47,7 +47,7 @@ export default function Founder({ founder }) {
           ))}
         </ul>
         {shown.some((w) => w.id.startsWith('gannu')) && <p className="quiet">{t(shown[0].note)}</p>}
-        <a className="link" href={to('/b/museum/')}>{t('Enter the TSAA Gallery')}</a>
+        <a className="link" href={to('/museum/')}>{t('Enter the TSAA Gallery')}</a>
       </section>
 
       <div className="wrap records">

@@ -8,7 +8,7 @@ const redirects = JSON.parse(readFileSync('vercel.json', 'utf8')).redirects.map(
   from: new RegExp(`^${source.replace(/:(\w+)(\([^)]*\))?/g, (_, name, pattern) => `(?<${name}>${pattern ?? '[^/]+'})`)}$`),
   destination,
 }))
-if (redirects.some((r) => r.from.test('/')) === showVersionA) throw new Error('versions.js and vercel.json disagree about version A. See versions.js.')
+if (redirects.some((r) => r.from.test('/b/')) === showVersionA) throw new Error('versions.js and vercel.json disagree about version A. See versions.js.')
 
 const redirect = (req, res, next) => {
   const path = req.url.split('?')[0]
@@ -18,6 +18,8 @@ const redirect = (req, res, next) => {
   res.writeHead(307, { Location: match.destination.replace(/:(\w+)/g, (_, name) => groups[name]) }).end()
 }
 
+const pageOfB = showVersionA ? /^\/b(\/[^.?]*)?(\?.*)?$/ : /^\/(?!@)[^.?]*(\?.*)?$/
+
 // Two versions of the site: A is index.html and src/, B is b/index.html and b/src/.
 const versions = {
   name: 'versions',
@@ -25,11 +27,12 @@ const versions = {
   configurePreviewServer(server) {
     server.middlewares.use(redirect)
   },
-  // The dev server has no page files, so point every B page at B's index.html
+  // The dev server has no page files, so point every B page at B's index.html. Addresses
+  // with a dot are source files, including the ones in b/
   configureServer(server) {
-    server.middlewares.use(redirect)
+    server.middlewares.use((req, res, next) => (req.url.split('?')[0].includes('.') ? next() : redirect(req, res, next)))
     server.middlewares.use((req, res, next) => {
-      if (/^\/b(\/[^.]*)?(\?.*)?$/.test(req.url)) req.url = '/b/index.html'
+      if (pageOfB.test(req.url)) req.url = '/b/index.html'
       next()
     })
   },

@@ -1,58 +1,83 @@
 {
   "redirects": [
     {
-      "source": "/",
-      "destination": "/b/",
-      "permanent": false
-    },
-    {
-      "source": "/artists/:id",
-      "destination": "/b/artists/:id/",
-      "permanent": false
-    },
-    {
-      "source": "/artists/:id/",
-      "destination": "/b/artists/:id/",
-      "permanent": false
-    },
-    {
-      "source": "/:page(museum|exhibitions|media|about|contact)",
-      "destination": "/b/:page/",
-      "permanent": false
-    },
-    {
-      "source": "/:page(museum|exhibitions|media|about|contact)/",
-      "destination": "/b/:page/",
-      "permanent": false
-    },
-    {
       "source": "/join",
-      "destination": "/b/contact/#join",
+      "destination": "/contact/#join",
       "permanent": false
     },
     {
       "source": "/join/",
-      "destination": "/b/contact/#join",
+      "destination": "/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/:lang(te|hi)/join",
+      "destination": "/:lang/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/:lang(te|hi)/join/",
+      "destination": "/:lang/contact/#join",
       "permanent": false
     },
     {
       "source": "/b/join",
-      "destination": "/b/contact/#join",
+      "destination": "/contact/#join",
       "permanent": false
     },
     {
       "source": "/b/join/",
-      "destination": "/b/contact/#join",
+      "destination": "/contact/#join",
       "permanent": false
     },
     {
       "source": "/b/:lang(te|hi)/join",
-      "destination": "/b/:lang/contact/#join",
+      "destination": "/:lang/contact/#join",
       "permanent": false
     },
     {
       "source": "/b/:lang(te|hi)/join/",
-      "destination": "/b/:lang/contact/#join",
+      "destination": "/:lang/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/b",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/b/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/b/:one",
+      "destination": "/:one",
+      "permanent": false
+    },
+    {
+      "source": "/b/:one/",
+      "destination": "/:one/",
+      "permanent": false
+    },
+    {
+      "source": "/b/:one/:two",
+      "destination": "/:one/:two",
+      "permanent": false
+    },
+    {
+      "source": "/b/:one/:two/",
+      "destination": "/:one/:two/",
+      "permanent": false
+    },
+    {
+      "source": "/b/:one/:two/:three",
+      "destination": "/:one/:two/:three",
+      "permanent": false
+    },
+    {
+      "source": "/b/:one/:two/:three/",
+      "destination": "/:one/:two/:three/",
       "permanent": false
     }
   ]

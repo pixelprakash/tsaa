@@ -4,13 +4,15 @@ import { artistCount, show, works } from './museum.js'
 import { artists, conversations, interviews, partner, photos, reel, site, video, videoEmbed } from './site.js'
 
 const abs = (path) => new URL(path, site.url).href
+// An English page, whichever language is being built
+const english = (path) => abs(to(path, 'en'))
 const orgId = abs('/#organization')
 
 const person = (a) => ({
   '@type': 'Person',
-  '@id': abs(a.profile ? `${a.profile}#person` : `/b/about/#${a.id}`),
+  '@id': english(a.profile ? `${a.profile}#person` : `/about/#${a.id}`),
   name: a.name,
-  ...(a.profile && { url: abs(a.profile) }),
+  ...(a.profile && { url: english(a.profile) }),
   jobTitle: a.role,
   ...(a.portfolio && { sameAs: [a.portfolio] }),
 })
@@ -33,7 +35,7 @@ const organization = {
 const founderPage = (f) => ({
   path: to(profilePath(f.id)),
   name: f.name,
-  parent: { name: 'About', path: '/b/about/' },
+  parent: { name: 'About', path: '/about/' },
   title: t(`{name}, ${f.craft.split(/ and |,/)[0].toLowerCase()} | TSAA`, f),
   description: t('{office} of TSAA. {summary}', { office: t(f.office), summary: t(f.summary) }),
   type: 'ProfilePage',
@@ -60,7 +62,7 @@ const founderPage = (f) => ({
 
 const groupShow = {
   '@type': 'ExhibitionEvent',
-  '@id': abs('/b/museum/#show'),
+  '@id': english('/museum/#show'),
   name: `${show.name}: ${show.event}`,
   startDate: show.start,
   endDate: show.end,
@@ -74,7 +76,7 @@ const groupShow = {
   image: abs(`/museum/${works[0].id}.webp`),
   workFeatured: works.map((w) => ({
     '@type': 'VisualArtwork',
-    '@id': abs(`/b/museum/#${w.id}`),
+    '@id': english(`/museum/#${w.id}`),
     name: w.title ?? `Untitled, by ${w.artist}`,
     creator: { '@type': 'Person', name: w.artist },
     ...(w.medium && { artMedium: w.medium }),
@@ -86,7 +88,7 @@ const groupShow = {
 // interactive: ship React to the browser. Other pages are plain HTML and CSS.
 export const makePages = () => [
   {
-    path: to('/b/'),
+    path: to('/'),
     name: 'Home',
     title: t('TSAA | Telangana Sculptors and Artists Association'),
     description: t('TSAA is a community of sculptors, painters, printmakers, photographers and designers in Telangana. See the artists, exhibitions and mentorship.'),
@@ -94,7 +96,7 @@ export const makePages = () => [
   },
   ...founders.map(founderPage),
   {
-    path: to('/b/museum/'),
+    path: to('/museum/'),
     name: 'TSAA Gallery',
     title: t('TSAA Gallery: Heritage Horizons'),
     description: t('Walk along {works} paintings, prints, photographs and sculptures by {artists} artists from the TSAA show at Salar Jung Museum, Hyderabad.', { works: works.length, artists: artistCount }),
@@ -103,13 +105,13 @@ export const makePages = () => [
     graph: [groupShow],
   },
   {
-    path: to('/b/exhibitions/'),
+    path: to('/exhibitions/'),
     name: 'Exhibitions',
     title: t('Exhibitions and workshops in Hyderabad | TSAA'),
     description: t('The annual TSAA art exhibition in Hyderabad, plus an artist residency at Hampi, art camps, heritage walks and collaborative programmes.'),
   },
   {
-    path: to('/b/media/'),
+    path: to('/media/'),
     name: 'Media',
     title: t('Photos, news and videos | TSAA'),
     description: t('Photos from TSAA exhibitions, heritage walks and events in Hyderabad, video interviews with artists from across India, and news coverage.'),
@@ -129,14 +131,14 @@ export const makePages = () => [
     ],
   },
   {
-    path: to('/b/about/'),
+    path: to('/about/'),
     name: 'About',
     title: t('About, mentorship and co-founders | TSAA'),
     description: t('What the Telangana Sculptors and Artists Association works towards, how its mentorship runs, and the artists who founded it in 2017.'),
     type: 'AboutPage',
   },
   {
-    path: to('/b/contact/'),
+    path: to('/contact/'),
     name: 'Contact',
     title: t('Contact and join us | TSAA'),
     description: t('Write to the Telangana Sculptors and Artists Association, join as an artist or designer, meet members on WhatsApp, or follow us on social media.'),
@@ -156,7 +158,7 @@ export function head(page) {
     { '@type': page.type ?? 'WebPage', '@id': url, url, name: page.title, description: page.description, inLanguage: 'en-IN', [page.entity ? 'mainEntity' : 'about']: { '@id': page.entity ?? orgId } },
     ...(page.graph ?? []),
   ]
-  if (plain(page.path) !== '/b/') {
+  if (plain(page.path) !== '/') {
     graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: [

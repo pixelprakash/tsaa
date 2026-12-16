@@ -15,7 +15,7 @@ export default function Home() {
           <p className="lead">{t('The Telangana Sculptors and Artists Association (TSAA) is a community of sculptors, painters, printmakers, photographers, visual artists and designers.')}</p>
           <p className="actions">
             <Out className="button button-light" href={partner.url}>{t('Artist directory')}</Out>
-            <a className="button button-outline" href={to('/b/contact/#join')}>{t('Join the association')}</a>
+            <a className="button button-outline" href={to('/contact/#join')}>{t('Join the association')}</a>
           </p>
         </div>
         <Carousel photos={photos.filter((p) => !p.mediaOnly)} />
@@ -24,7 +24,7 @@ export default function Home() {
       <section className="section wrap statement" aria-labelledby="vision">
         <h2 id="vision"><Phrases>{t('Celebrating Art. Empowering Artists. Inspiring Generations.')}</Phrases></h2>
         <p className="lead">{t('Established in 2017, the Telangana Sculptors and Artists Association (TSAA) envisions a thriving artistic community where creativity flourishes, artists are recognised and empowered, and art becomes a meaningful part of society. Rooted in Telangana’s rich cultural identity, we strive to nurture creative voices, celebrate artistic diversity, and inspire future generations through the enduring power of art.')}</p>
-        <a className="link" href={to('/b/about/')}>{t('About the association')}</a>
+        <a className="link" href={to('/about/')}>{t('About the association')}</a>
       </section>
 
       <Calendar>
@@ -32,7 +32,7 @@ export default function Home() {
           <img src="/calendar/sketching.webp" alt={t('Two people standing side by side, drawing in sketchbooks.')} width="294" height="236" loading="lazy" decoding="async" />
           <h3>{t('Public participation and creative communities')}</h3>
           <p>{t('Workshops, art camps and interactive art, such as the interactive canvas at Art + Design.')}</p>
-          <a className="button button-small button-light" href={to('/b/contact/')}>{t('Get involved')}</a>
+          <a className="button button-small button-light" href={to('/contact/')}>{t('Get involved')}</a>
         </li>
       </Calendar>
 
@@ -70,12 +70,12 @@ export default function Home() {
             <ul className="topics">
               {topics.map(([id, name, text]) => (
                 <li key={id}>
-                  <h3><a href={to(`/b/contact/#${id}`)}>{t(name)}</a></h3>
+                  <h3><a href={to(`/contact/#${id}`)}>{t(name)}</a></h3>
                   <p>{t(text)}</p>
                 </li>
               ))}
             </ul>
-            <a className="button button-light" href={to('/b/contact/')}>{t('Contact us')}</a>
+            <a className="button button-light" href={to('/contact/')}>{t('Contact us')}</a>
           </div>
         </div>
       </section>
@@ -90,7 +90,7 @@ export default function Home() {
         <p className="lead">
           {t('300+ artists benefited through TSAA art exhibitions and curated shows')}
         </p>
-        <a className="link" href={to('/b/museum/')}>{t('Enter the TSAA Gallery')}</a>
+        <a className="link" href={to('/museum/')}>{t('Enter the TSAA Gallery')}</a>
       </section>
 
       <section className="section wrap flush" aria-labelledby="interviews">
@@ -100,7 +100,7 @@ export default function Home() {
         </p>
         <Interviews items={interviews.slice(0, 4)} />
         <Player />
-        <a className="link" href={to('/b/media/#interviews')}>{t('Watch all the interviews')}</a>
+        <a className="link" href={to('/media/#interviews')}>{t('Watch all the interviews')}</a>
       </section>
 
       <section className="voices" aria-labelledby="voices">

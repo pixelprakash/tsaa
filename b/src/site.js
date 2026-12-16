@@ -181,10 +181,10 @@ export const ecosystem = [
 ]
 
 export const nav = [
-  { href: '/b/about/', label: 'About' },
-  { href: '/b/exhibitions/', label: 'Exhibitions & events' },
-  { href: '/b/museum/', label: 'TSAA Gallery' },
-  { href: '/b/media/', label: 'Media' },
+  { href: '/about/', label: 'About' },
+  { href: '/exhibitions/', label: 'Exhibitions & events' },
+  { href: '/museum/', label: 'TSAA Gallery' },
+  { href: '/media/', label: 'Media' },
 ]
 
 // Telugu names use a subsetted font (public/fonts/tiro-telugu.woff2).
@@ -271,28 +271,28 @@ export const calendar = [
     text: 'The TSAA Annual Art Exhibition and Sculptors Camp, held every year in Hyderabad.',
     image: '/calendar/annual.webp', w: 720, h: 463,
     alt: 'Artists and guests, some wearing silk shawls, holding up the show’s booklet around a lit brass lamp in front of a TSAA banner.',
-    link: 'View annual show', href: '/b/exhibitions/#exhibition',
+    link: 'View annual show', href: '/exhibitions/#exhibition',
   },
   {
     name: 'Curated shows at Salar Jung Museum',
     text: 'Our Art Group Show brought 31 artists to the museum.',
     image: '/calendar/curated.webp', w: 720, h: 463,
     alt: 'Artists and guests on stage beside an International Museum Day 2024 banner, with those in the front row holding certificates.',
-    link: 'Explore the works', href: '/b/museum/',
+    link: 'Explore the works', href: '/museum/',
   },
   {
     name: 'Heritage walks',
     text: 'Walks with artists through historic places, such as Charminar to Chowmahalla.',
     image: '/calendar/walk.webp', w: 720, h: 462,
     alt: 'A large group of walkers, school students and artists on steps beneath a tall arch, holding a World Heritage Day 2024 banner.',
-    link: 'See the walks', href: '/b/media/#photos',
+    link: 'See the walks', href: '/media/#photos',
   },
   {
     name: 'Panel discussions and art talks',
     text: 'Artists and designers on heritage, with demonstrations of AR and VR art, at Art + Design.',
     image: '/calendar/panel.webp', w: 440, h: 282,
     alt: 'A speaker at a lectern beside a seated panel on stage, seen from the audience.',
-    link: 'See event photos', href: '/b/media/',
+    link: 'See event photos', href: '/media/',
   },
 ]
 
@@ -314,7 +314,7 @@ export const voices = [
 ]
 
 // What people can write to us about: boxes on the home page and beside the contact form, and choices in the
-// form's dropdown. The first value is the box's address, as in /b/contact/#art-camps.
+// form's dropdown. The first value is the box's address, as in /contact/#art-camps.
 export const topics = [
   ['hampi-residency', 'Artist residency at Hampi', 'Ask about dates, who can apply and what the residency offers.'],
   ['annual-art-show', 'TSAA annual art show', 'Ask about showing your work, visiting or supporting the show.'],

@@ -312,7 +312,7 @@
           mark(0, true)
         }
       }
-      // The boxes on the home page lead to an address such as /b/contact/#art-camps: pick that topic in the form
+      // The boxes on the home page lead to an address such as /contact/#art-camps: pick that topic in the form
       const pickTopic = () => {
         const topic = document.getElementById(location.hash.slice(1))?.querySelector('[data-topic]')
         if (topic) choose(topic, 'instant')

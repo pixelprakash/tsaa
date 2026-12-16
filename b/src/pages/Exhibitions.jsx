@@ -30,7 +30,7 @@ export default function Exhibitions() {
               <Print name={topicPrints[id][0]} alt={t(topicPrints[id][1])} width="1000" height="495" />
               <h3>{t(name)}</h3>
               <p>{t(text)}</p>
-              <a className="button button-small" href={to(`/b/contact/#${id}`)}>{t('Contact us')}<span className="sr-only">: {t(name)}</span></a>
+              <a className="button button-small" href={to(`/contact/#${id}`)}>{t('Contact us')}<span className="sr-only">: {t(name)}</span></a>
             </li>
           ))}
         </ul>

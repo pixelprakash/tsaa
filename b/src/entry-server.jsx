@@ -4,7 +4,7 @@ import { setLang } from './i18n.js'
 import { makePages } from './seo.js'
 import translations from './translations.js'
 
-export { languages, missing } from './i18n.js'
+export { langOf, languages, missing, to } from './i18n.js'
 export { head, llms, robots, notFound, sitemap } from './seo.js'
 
 // Switches language, then lists that language's pages

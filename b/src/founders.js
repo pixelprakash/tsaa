@@ -219,4 +219,4 @@ export const founders = [
   },
 ]
 
-export const profilePath = (id) => `/b/artists/${id}/`
+export const profilePath = (id) => `/artists/${id}/`

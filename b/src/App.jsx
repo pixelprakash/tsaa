@@ -11,12 +11,12 @@ import Museum from './pages/Museum.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 const pages = {
-  '/b/': Home,
-  '/b/exhibitions/': Exhibitions,
-  '/b/museum/': Museum,
-  '/b/media/': Media,
-  '/b/about/': About,
-  '/b/contact/': Contact,
+  '/': Home,
+  '/exhibitions/': Exhibitions,
+  '/museum/': Museum,
+  '/media/': Media,
+  '/about/': About,
+  '/contact/': Contact,
 }
 
 export default function App({ path: address }) {

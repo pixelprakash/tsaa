@@ -89,15 +89,15 @@ if (showVersionA) {
 
 const pagesInB = []
 for (const { code, html: tag } of b.languages) {
-  const home = code === 'en' ? '/b/' : `/b/${code}/`
+  const home = b.to('/', code)
   const template = { ...templateB, template: templateB.template.replace('<html lang="en-IN">', `<html lang="${tag}">`) }
   for (const page of b.pagesIn(code)) {
     const body = b.render(page)
     // Links must stay in version B and in the same language. Only the language switcher crosses over.
     const stray = [...body.matchAll(/<a [^>]*?href="(\/[^"]*)"[^>]*>/g)]
       .filter(([tag, href]) => !tag.includes('hrefLang') && !tag.includes('hreflang') && /\/(#.*)?$/.test(href))
-      .find(([, href]) => !href.startsWith(home))
-    if (stray) throw new Error(`${page.path} links to ${stray[1]}, which is not under ${home}`)
+      .find(([, href]) => !href.startsWith(home) || b.langOf(href) !== code)
+    if (stray) throw new Error(`${page.path} links to ${stray[1]}, which is outside ${home} or in another language`)
     await write(`${page.path}index.html`, html(template, page, body, b.head({ ...page, noindex: showVersionA })))
     if (!showVersionA && code === 'en') await write(`${page.path}index.md`, `${markdown(body)}\n`)
     pagesInB.push(page)
@@ -113,6 +113,8 @@ if (showVersionA) {
   await write('llms.txt', a.llms())
   await write('robots.txt', a.robots())
 } else {
+  // Vite leaves B's empty template here; its pages are at the top level
+  await rm(join(dist, 'b'), { recursive: true })
   const english = b.pagesIn('en')
   await write('404.html', html(templateB, b.notFound, b.render(b.notFound), b.head(b.notFound)))
   await write('sitemap.xml', b.sitemap(pagesInB))

@@ -1,3 +1,5 @@
+import { showVersionA } from '../../versions.js'
+
 // Languages of version B. Page text is written in English in the components and data files;
 // translations.js holds the Telugu and Hindi for each piece. The build stops if one is missing.
 export const languages = [
@@ -25,8 +27,10 @@ export function t(text, values) {
   return values ? found.replace(/\{(\w+)\}/g, (_, key) => values[key]) : found
 }
 
-// English pages are at /b/…, the others at /b/te/… and /b/hi/…
-const prefix = (code) => (code === 'en' ? '/b/' : `/b/${code}/`)
-export const to = (href, code = lang) => href.replace(/^\/b\//, prefix(code))
-export const langOf = (path) => path.match(/^\/b\/(te|hi)\//)?.[1] ?? 'en'
-export const plain = (path) => path.replace(/^\/b\/(te|hi)\//, '/b/')
+// Links are written as /about/. English pages are served there, the others at /te/about/ and
+// /hi/about/. While version A is shown it has those addresses, and all of these start with /b.
+const base = showVersionA ? '/b' : ''
+const start = new RegExp(`^${base}/(?:(te|hi)/)?`)
+export const to = (href, code = lang) => href.replace(/^\//, code === 'en' ? `${base}/` : `${base}/${code}/`)
+export const langOf = (path) => path.match(start)?.[1] ?? 'en'
+export const plain = (path) => path.replace(start, '/')
