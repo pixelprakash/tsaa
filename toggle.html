@@ -1,27 +1,28 @@
-<!-- Switches between version A (a/) and version B (b/). Added to every page by vite.config.js. -->
+<!-- Switches between versions A (a/), B (b/) and C (c/). Added to every page by vite.config.js. -->
 <nav class="ab" aria-label="Site version">
   <a href="/" data-version="a" aria-label="Version A">A</a>
   <a href="/b/" data-version="b" aria-label="Version B">B</a>
+  <a href="/c/" data-version="c" aria-label="Version C">C</a>
 </nav>
 <style>
-  .ab { position: fixed; z-index: 50; right: env(safe-area-inset-right, 0); top: 50%; translate: 0 -50%; display: grid; gap: 2px; padding: 3px; border: 1px solid #6f7c76; border-right: 0; border-radius: 1.5rem 0 0 1.5rem; background: #fff; box-shadow: 0 2px 12px rgb(0 0 0 / 0.2); }
+  .ab { position: fixed; z-index: 50; right: env(safe-area-inset-right, 0); top: 45%; translate: 0 -50%; display: grid; gap: 2px; padding: 3px; border: 1px solid #6f7c76; border-right: 0; border-radius: 1.5rem 0 0 1.5rem; background: #fff; box-shadow: 0 2px 12px rgb(0 0 0 / 0.2); }
   .ab a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99px; color: #0b3b2e; font: 600 0.9375rem system-ui, sans-serif; text-decoration: none; }
   .ab a:hover { background: #eef2ef; }
   .ab a[aria-current] { background: #0b3b2e; color: #fff; }
   .ab a:focus-visible { outline: 3px solid #a3125c; outline-offset: 2px; }
-  @media (max-width: 800px) { .ab { top: 66%; } }
+  @media (max-width: 800px) { .ab { top: auto; bottom: 5.5rem; translate: none; } }
   @media print { .ab { display: none; } }
 </style>
 <script>
-  // Open the same page, at the same place, in the other version
+  // Open the same page, at the same place, in another version
   {
     const path = location.pathname
-    const inB = /^\/b(\/|$)/.test(path)
-    const page = inB ? path.slice(2) || '/' : path
+    const now = path.match(/^\/([bc])(\/|$)/)?.[1] ?? 'a'
+    const page = now === 'a' ? path : path.slice(2) || '/'
     for (const a of document.querySelectorAll('.ab a')) {
-      const b = a.dataset.version === 'b'
-      a.href = b ? `/b${page}` : page
-      if (b === inB) a.setAttribute('aria-current', 'true')
+      const { version } = a.dataset
+      a.href = version === 'a' ? page : `/${version}${page}`
+      if (version === now) a.setAttribute('aria-current', 'true')
       a.addEventListener('click', () => sessionStorage.setItem('ab-scroll', scrollY))
     }
     const y = sessionStorage.getItem('ab-scroll')

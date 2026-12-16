@@ -1,11 +1,11 @@
 // Runs after the client and server builds. Writes one HTML file per page of each version,
 // plus sitemap.xml, robots.txt, llms.txt and a Markdown file for each English page. These
-// come from version A. Version B has HTML only and is hidden from search engines, since it
-// covers the same ground.
+// come from version A. The others have HTML only and are hidden from search engines, since
+// they cover the same ground.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { showVersionB } from '../versions.js'
+import { extraVersions } from '../versions.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
@@ -76,7 +76,7 @@ function html({ template, scripts }, page, body, head) {
 async function writeVersion(folder, isMain) {
   const site = await load(`${folder}/entry-server.js`)
   const blank = await loadTemplate(`${folder}/index.html`)
-  // Vite leaves the empty template here. For B, its home page then takes its place.
+  // Vite leaves the empty template here. For B and C, the home page then takes its place.
   await rm(join(dist, folder), { recursive: true })
   const all = []
   for (const { code, html: tag } of site.languages) {
@@ -87,7 +87,7 @@ async function writeVersion(folder, isMain) {
       // Links must stay in the same version and language. Only the language switcher crosses over.
       const stray = [...body.matchAll(/<a [^>]*?href="(\/[^"]*)"[^>]*>/g)]
         .filter(([tag, href]) => !tag.includes('hrefLang') && !tag.includes('hreflang') && /\/(#.*)?$/.test(href))
-        .find(([, href]) => !href.startsWith(home) || site.langOf(href) !== code || (isMain && href.startsWith('/b/')))
+        .find(([, href]) => !href.startsWith(home) || site.langOf(href) !== code || (isMain && extraVersions.some((v) => href.startsWith(`/${v}/`))))
       if (stray) throw new Error(`${page.path} links to ${stray[1]}, which is in another version or language`)
       await write(`${page.path}index.html`, html(template, page, body, site.head({ ...page, noindex: !isMain })))
       if (isMain && code === 'en') await write(`${page.path}index.md`, `${markdown(body)}\n`)
@@ -109,6 +109,6 @@ async function writeVersion(folder, isMain) {
 }
 
 await writeVersion('a', true)
-if (showVersionB) await writeVersion('b', false)
+for (const folder of extraVersions) await writeVersion(folder, false)
 await rm(join(root, 'dist-ssr'), { recursive: true })
 for (const file of usedCss) await rm(join(dist, file), { force: true })

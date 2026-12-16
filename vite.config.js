@@ -1,14 +1,16 @@
 import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { showVersionB } from './versions.js'
+import { extraVersions } from './versions.js'
 
 // The redirects vercel.json makes on the live site, for the dev and preview servers
 const redirects = JSON.parse(readFileSync('vercel.json', 'utf8')).redirects.map(({ source, destination }) => ({
   from: new RegExp(`^${source.replace(/:(\w+)(\([^)]*\))?/g, (_, name, pattern) => `(?<${name}>${pattern ?? '[^/]+'})`)}$`),
   destination,
 }))
-if (redirects.some((r) => r.from.test('/b/')) === showVersionB) throw new Error('versions.js and vercel.json disagree about version B. See versions.js.')
+for (const v of ['b', 'c']) {
+  if (redirects.some((r) => r.from.test(`/${v}/`)) === extraVersions.includes(v)) throw new Error(`versions.js and vercel.json disagree about version ${v.toUpperCase()}. See versions.js.`)
+}
 
 const redirect = (req, res, next) => {
   const path = req.url.split('?')[0]
@@ -19,21 +21,22 @@ const redirect = (req, res, next) => {
 }
 
 const isPage = /^\/(?!@)[^.?]*(\?.*)?$/
-const inB = /^\/b(\/|\?|$)/
+// The folder of the version an address belongs to
+const folderOf = (url) => extraVersions.find((v) => new RegExp(`^/${v}(/|\\?|$)`).test(url)) ?? 'a'
 
-// Two versions of the site, A in a/ and B in b/. See versions.js.
+// The versions of the site, each in its own folder. See versions.js.
 const versions = {
   name: 'versions',
-  transformIndexHtml: (html) => showVersionB ? html.replace('</body>', () => `${readFileSync('toggle.html', 'utf8')}  </body>`) : html,
+  transformIndexHtml: (html) => extraVersions.length ? html.replace('</body>', () => `${readFileSync('toggle.html', 'utf8')}  </body>`) : html,
   configurePreviewServer(server) {
     server.middlewares.use(redirect)
   },
   // The dev server has no page files, so point every page at its version's index.html.
-  // Addresses with a dot are source files, including the ones in a/ and b/
+  // Addresses with a dot are source files, including the ones in a/, b/ and c/
   configureServer(server) {
     server.middlewares.use((req, res, next) => (req.url.split('?')[0].includes('.') ? next() : redirect(req, res, next)))
     server.middlewares.use((req, res, next) => {
-      if (isPage.test(req.url)) req.url = inB.test(req.url) ? '/b/index.html' : '/a/index.html'
+      if (isPage.test(req.url)) req.url = `/${folderOf(req.url)}/index.html`
       next()
     })
   },
@@ -42,5 +45,5 @@ const versions = {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), versions],
-  build: { rollupOptions: { input: { a: 'a/index.html', ...(showVersionB && { b: 'b/index.html' }) } } },
+  build: { rollupOptions: { input: Object.fromEntries(['a', ...extraVersions].map((v) => [v, `${v}/index.html`])) } },
 })

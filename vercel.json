@@ -39,6 +39,26 @@
       "source": "/b/:lang(te|hi)/join/",
       "destination": "/b/:lang/contact/#join",
       "permanent": false
+    },
+    {
+      "source": "/c/join",
+      "destination": "/c/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/c/join/",
+      "destination": "/c/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/c/:lang(te|hi)/join",
+      "destination": "/c/:lang/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/c/:lang(te|hi)/join/",
+      "destination": "/c/:lang/contact/#join",
+      "permanent": false
     }
   ]
 }

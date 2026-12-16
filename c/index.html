@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/tiro-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!--head-->
+    <title>TSAA</title>
+    <!--/head-->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Close the phone menu after a tap, including links to a section of the same page
+      document.addEventListener('click', (e) => e.target.closest('#menu a')?.closest('#menu').hidePopover())
+
+      // Interviews play in a pop-up; Instagram or YouTube loads only once someone presses play
+      document.addEventListener('click', (e) => {
+        const player = document.getElementById('player')
+        const link = e.target.closest('[data-embed]')
+        if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+          e.preventDefault()
+          const frame = document.createElement('iframe')
+          frame.src = link.dataset.embed
+          frame.title = link.textContent
+          frame.referrerPolicy = 'strict-origin-when-cross-origin'
+          frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+          player.querySelector('iframe')?.remove()
+          player.toggleAttribute('data-wide', 'wide' in link.dataset)
+          player.querySelectorAll('.link').forEach((a) => (a.href = link.href))
+          player.append(frame)
+          player.showModal()
+          player.onclose = () => frame.remove()
+        } else if (e.target === player || e.target.closest('[data-close-player]')) player.close()
+      })
+
+      // Media filter: the styles do the hiding; this goes back to the top of the list
+      document.addEventListener('change', (e) => {
+        const bar = e.target.closest('.media-filter')
+        if (!bar) return
+        e.target.closest('.chip').scrollIntoView({ block: 'nearest', inline: 'center' })
+        const top = bar.previousElementSibling.getBoundingClientRect().bottom + scrollY
+        if (scrollY > top) scrollTo({ top, behavior: 'instant' })
+      })
+
+      // A box beside the contact form picks its topic in the dropdown
+      const choose = (topic, behavior) => {
+        const kind = document.querySelector('[data-kind]')
+        kind.value = topic.dataset.topic
+        kind.focus({ preventScroll: true })
+        kind.scrollIntoView({ block: 'center', behavior })
+      }
+      document.addEventListener('click', (e) => {
+        const topic = e.target.closest('[data-topic]')
+        if (topic) choose(topic)
+      })
+
+      // The contact form opens the visitor's email app with their answers filled in; nothing is sent from here
+      document.addEventListener('submit', (e) => {
+        const form = e.target.closest('[data-contact]')
+        if (!form) return
+        e.preventDefault()
+        const answers = [...new FormData(form)].filter(([, v]) => v.trim()).map(([k, v]) => `${k}:${v.includes('\n') ? '\n' : ' '}${v.trim()}`)
+        location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(`${form.dataset.contact}: ${form.querySelector('[data-kind]').value}`)}&body=${encodeURIComponent(answers.join('\n').replace(/\r?\n/g, '\r\n'))}`
+        const status = form.querySelector('[role=status]')
+        status.textContent = status.dataset.sent
+      })
+
+      // Reads the page aloud with the device's own voices. Each sentence lights up as it is read.
+      {
+        const speech = window.speechSynthesis
+        const $ = (q) => document.querySelector(q)
+        // Browsers don't say whether a voice is male or female, so go by its name
+        const women = /female|geeta|chitra|vani|lekha|kiyara|swara|shruti|neerja|aarti|ananya|kavya|kalpana|heera|veena|tara|isha|samantha|karen|moira|serena|kate|zira|hazel|susan|libby|sonia|aria|jenny|google (हिन्दी|us english)/i
+        const men = /\bmale|rishi|aman|neel|hemant|ravi|madhur|mohan|prabhat|arjun|rehaan|kunal|daniel|oliver|arthur|alex\b|david|mark|george|ryan|guy/i
+        const sexOf = (v) => (women.test(v.name) ? 'female' : men.test(v.name) ? 'male' : 'any')
+        let parts = [], at = 0, turn = 0, voices = {}, lit, saying, late, ends
+
+        // The clearest voice of each kind in the page's language; Indian English before other English
+        const findVoices = () => {
+          const page = document.documentElement.lang
+          const score = (v) => (v.lang.replace('_', '-') === page ? 8 : 0) + (/natural|premium|neural/i.test(v.name) ? 4 : /enhanced|google/i.test(v.name) ? 2 : 0)
+          voices = {}
+          const mine = speech.getVoices().filter((v) => v.lang.toLowerCase().startsWith(page.slice(0, 2)))
+          // Keep to one accent, so that male and female match
+          const local = mine.filter((v) => v.lang.replace('_', '-') === page)
+          for (const v of (local.length ? local : mine).sort((a, b) => score(b) - score(a))) voices[sexOf(v)] ??= v
+          return mine.length
+        }
+        const ready = async () => {
+          for (let i = 0; i < 15 && !findVoices(); i++) await new Promise((r) => setTimeout(r, 100))
+        }
+
+        // Long passages are split into sentences; some voices stop after about 15 seconds
+        const sentences = (text) => {
+          if (text.length < 160 || !Intl.Segmenter) return [text]
+          const out = ['']
+          for (const { segment } of new Intl.Segmenter(document.documentElement.lang, { granularity: 'sentence' }).segment(text)) {
+            if (out.at(-1).length + segment.length > 180 && out.at(-1).length > 12) out.push('')
+            out[out.length - 1] += segment
+          }
+          return out
+        }
+        const blocks = 'h1, h2, h3, p, dt, dd, li, figcaption'
+        const collect = () => [...document.querySelectorAll(`main :is(${blocks})`)].flatMap((el) => {
+          if (el.querySelector(blocks) || el.closest('.carousel, .actions, .crumbs, dialog, [aria-hidden="true"]') || !el.getClientRects().length) return []
+          const copy = el.cloneNode(true)
+          copy.querySelectorAll('svg, .sr-only').forEach((n) => n.remove())
+          copy.querySelectorAll('br').forEach((n) => n.replaceWith(', '))
+          const text = (copy.textContent.trim() || el.querySelector('img')?.alt || '').replace(/\s+/g, ' ').replace(/\bDr\./g, 'Dr')
+          return /[\p{L}\p{N}]/u.test(text) ? sentences(text).map((words) => ({ el, words })) : []
+        })
+
+        const light = (el) => {
+          if (el === lit) return
+          lit?.classList.remove('reading')
+          el?.classList.add('reading')
+          lit = el
+          if (!el) return
+          const { top, bottom } = el.getBoundingClientRect()
+          const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+          if (top < 80 || bottom > innerHeight - 110) scrollTo({ top: scrollY + top - innerHeight * 0.3, behavior: calm ? 'instant' : 'smooth' })
+        }
+        const show = (playing) => {
+          const button = $('.reader-play')
+          $('#reader').toggleAttribute('data-playing', playing)
+          button.setAttribute('aria-label', playing ? button.dataset.pause : button.dataset.play)
+        }
+        const pause = () => { turn++; clearTimeout(late); speech?.cancel(); show(false) }
+        const stop = () => { pause(); light(null); at = 0; $('#reader').hidden = true; $('[data-listen]').focus() }
+        // `turn` makes the endings of cancelled sentences count for nothing
+        const speak = () => {
+          const mine = ++turn
+          clearTimeout(late)
+          speech.cancel()
+          const next = () => {
+            if (mine !== turn) return
+            if (at >= parts.length) return stop()
+            const { el, words } = parts[at]
+            light(el)
+            saying = new SpeechSynthesisUtterance(words)
+            saying.voice = voices[$('#reader input:checked')?.value] ?? voices.any
+            saying.lang = document.documentElement.lang
+            saying.rate = 0.95
+            let over = false
+            const done = (stuck) => {
+              if (over || mine !== turn) return
+              over = true
+              clearTimeout(late)
+              if (stuck) speech.cancel()
+              at++
+              setTimeout(next, 60)
+            }
+            // Some Macs never report that a sentence has ended. Until one has, allow extra time; on a
+            // device that never does, go by the length of the words. Long numbers and initials take longer.
+            const count = (pattern) => words.match(pattern)?.length ?? 0
+            const length = 700 + words.length * 88 + count(/[A-Z](?=[A-Z])|\d/g) * 190 + count(/[,;:.।]/g) * 160 + (/@/.test(words) ? words.length * 110 : 0)
+            const limit = ends === true ? length * 4 + 8000 : ends === false ? length : length * 1.5 + 1500
+            saying.onstart = () => { if (mine === turn) late = setTimeout(() => { ends ??= false; done(true) }, limit) }
+            saying.onend = () => { if (mine === turn && !over) ends = true; done() }
+            saying.onerror = () => { if (mine === turn && !over) pause() }
+            speech.speak(saying)
+          }
+          show(true)
+          next()
+        }
+        const start = async () => {
+          const box = $('#reader')
+          const note = $('.reader-note')
+          box.hidden = false
+          note.textContent = ''
+          if (speech) await ready()
+          const kinds = ['female', 'male'].filter((k) => voices[k])
+          box.querySelector('fieldset').hidden = !kinds.length
+          $('.reader-play').hidden = !kinds.length && !voices.any
+          if (!kinds.length && !voices.any) return (note.textContent = box.dataset.none)
+          if (kinds.length < 2) note.textContent = box.dataset.one
+          let wanted
+          try { wanted = localStorage.getItem('voice') } catch { /* storage is off */ }
+          box.querySelectorAll('input').forEach((i) => {
+            i.disabled = !kinds.includes(i.value)
+            i.checked = i.value === (kinds.includes(wanted) ? wanted : kinds[0])
+          })
+          // The museum's written descriptions are in its list view
+          const list = $('.view-switch input[value="list"]')
+          if (list && !list.checked) { list.click(); await new Promise((r) => setTimeout(r, 300)) }
+          parts = collect()
+          at = 0
+          speak()
+          $('.reader-play').focus({ preventScroll: true })
+        }
+
+        document.addEventListener('click', (e) => {
+          const action = e.target.closest('[data-reader]')?.dataset.reader
+          if (e.target.closest('[data-listen]')) start()
+          else if (action === 'stop') stop()
+          else if (action === 'play') $('#reader').hasAttribute('data-playing') ? pause() : speak()
+        })
+        document.addEventListener('change', (e) => {
+          if (!e.target.closest('#reader')) return
+          try { localStorage.setItem('voice', e.target.value) } catch { /* storage is off */ }
+          if ($('#reader').hasAttribute('data-playing')) speak()
+        })
+        addEventListener('pagehide', () => speech?.cancel())
+      }
+
+      // Home page photos. The yellow progress line is the clock: when it fills, the next photo
+      // comes. CSS holds it while the slideshow is paused or used from the keyboard.
+      const slideshow = () => {
+        const calm = matchMedia('(prefers-reduced-motion: reduce)')
+        const box = document.querySelector('.carousel')
+        if (box) {
+          const list = box.querySelector('ul')
+          const bars = box.querySelectorAll('.carousel-progress span')
+          const toggle = box.querySelector('[data-slide="0"]')
+          const at = () => Math.round(list.scrollLeft / list.clientWidth)
+          // Clips load only when their turn is next, and not at all for people who asked for
+          // less motion or less data. They see the still instead.
+          const film = (li) => {
+            if (!li.dataset.clip || calm.matches || navigator.connection?.saveData) return
+            let video = li.querySelector('video')
+            if (!video) {
+              video = document.createElement('video')
+              Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'auto' })
+              video.setAttribute('aria-hidden', 'true')
+              video.src = `/hero/${li.dataset.clip}${list.clientWidth > 800 ? '' : '-sm'}.mp4`
+              video.onplaying = () => video.classList.add('playing')
+              li.querySelector('.frame').append(video)
+            }
+            return video
+          }
+          const play = () => {
+            for (const li of list.children) {
+              if (li.className && !box.hasAttribute('data-paused')) film(li)?.play().catch(() => {})
+              else li.querySelector('video')?.pause()
+            }
+          }
+          const pause = (on) => {
+            box.toggleAttribute('data-paused', on)
+            toggle.setAttribute('aria-label', on ? toggle.dataset.play : toggle.dataset.pause)
+            play()
+          }
+          const mark = (i, again) => {
+            const bar = bars[list.children[i].dataset.photo]
+            if (bar.className && !again) return
+            bars.forEach((b) => (b.className = ''))
+            void bar.offsetWidth // starts the line from empty
+            bar.className = 'now'
+            const photo = list.children[i]
+            photo.className = 'now'
+            // The last photo keeps its place until it has slid out of view
+            setTimeout(() => [...list.children].forEach((li) => li !== list.children[at()] && (li.className = '')) || play(), 700)
+            const next = list.children[i + 1]
+            if (next) {
+              next.querySelector('img').loading = 'eager'
+              // Never compete with the opening photo
+              if (document.readyState === 'complete') film(next)
+              else addEventListener('load', () => film(next), { once: true })
+            }
+            play()
+          }
+          // Quicker than the browser's own smooth scrolling. A touch or wheel takes over at once.
+          let frame
+          const stop = () => { cancelAnimationFrame(frame); list.style.scrollSnapType = '' }
+          const glide = (from, to) => {
+            stop()
+            if (calm.matches) return list.scrollTo({ left: to, behavior: 'instant' })
+            list.style.scrollSnapType = 'none'
+            const start = performance.now()
+            const step = (now) => {
+              const t = Math.min(1, Math.max(0, (now - start) / 420))
+              list.scrollLeft = from + (to - from) * (1 - (1 - t) ** 4)
+              if (t < 1) frame = requestAnimationFrame(step)
+              else stop()
+            }
+            frame = requestAnimationFrame(step)
+          }
+          list.addEventListener('pointerdown', stop)
+          list.addEventListener('wheel', stop, { passive: true })
+          const slide = (move) => {
+            const width = list.clientWidth
+            const count = list.children.length
+            let i = at()
+            if (count < 2) return
+            // At either end, bring the photo from the other end round so it never rewinds
+            if (i + move >= count) { list.append(list.firstElementChild); i-- }
+            if (i + move < 0) { list.prepend(list.lastElementChild); i++ }
+            list.scrollTo({ left: i * width, behavior: 'instant' })
+            glide(i * width, (i + move) * width)
+            mark(i + move)
+          }
+          box.addEventListener('animationend', (e) => {
+            if (e.animationName !== 'fill') return
+            if (box.getBoundingClientRect().bottom > 80) slide(1)
+            else mark(at(), true)
+          })
+          box.addEventListener('click', (e) => {
+            const move = Number(e.target.closest('[data-slide]')?.dataset.slide ?? NaN)
+            if (move) slide(move)
+            else if (move === 0) pause(!box.hasAttribute('data-paused'))
+          })
+          let settled
+          list.addEventListener('scroll', () => {
+            clearTimeout(settled)
+            settled = setTimeout(() => mark(at()), 150)
+          })
+          pause(calm.matches)
+          mark(0, true)
+        }
+      }
+      // The boxes on the home page lead to an address such as /contact/#art-camps: pick that topic in the form
+      const pickTopic = () => {
+        const topic = document.getElementById(location.hash.slice(1))?.querySelector('[data-topic]')
+        if (topic) choose(topic, 'instant')
+      }
+      // After the browser has gone to the box itself, which would take the focus away
+      addEventListener('load', () => setTimeout(pickTopic, 50))
+      addEventListener('hashchange', pickTopic)
+
+      // With `npm run dev` the page is drawn after this runs, so wait for it
+      if (document.querySelector('main')) slideshow()
+      else new MutationObserver((_, seen) => {
+        if (document.querySelector('main')) { seen.disconnect(); slideshow() }
+      }).observe(document.getElementById('root'), { childList: true })
+    </script>
+    <script type="module" src="/c/src/main.jsx"></script>
+  </body>
+</html>
