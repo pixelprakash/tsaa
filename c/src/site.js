@@ -244,33 +244,30 @@ export const disciplines = [
 // Artists with a profile in founders.js link to it.
 export const artists = [
   {
-    id: 'hothi-baswaraj',
-    name: 'Dr. Hothi Baswaraj',
-    role: 'Sculptor, painter and co-founder',
-    place: 'Hyderabad',
-    bio: 'Dr. Hothi Baswaraj is a contemporary sculptor and painter from Telangana. His artistic practice engages with sculpture, painting and the expressive possibilities of form and material. His work includes monumental public sculptures and distinctive approaches to sculptural making.',
-    disciplines: ['sculpture', 'painting'],
-  },
-  {
     id: 'kota-partha-saradhi',
     name: 'Kota Partha Saradhi',
     role: 'Sculptor and co-founder',
     place: 'Telangana',
-    bio: 'Kota Partha Saradhi is a sculptor with over 25 years of experience. His artistic practice explores themes of humanity, identity and cultural heritage. His works include “Yodha” and the series “Our Tribes”, which engage with human resilience and indigenous traditions.',
     disciplines: ['sculpture'],
+  },
+  {
+    id: 'hothi-baswaraj',
+    name: 'Dr. Hothi Baswaraj',
+    role: 'Sculptor, painter and co-founder',
+    place: 'Hyderabad',
+    disciplines: ['sculpture', 'painting'],
   },
   {
     id: 'ganesh-kumar-malthurkar',
     name: 'Ganesh Kumar Malthurkar',
-    role: 'Sculptor, designer, researcher and co-founder',
+    role: 'Sculptor, researcher and co-founder',
     place: 'Hyderabad',
-    bio: 'Ganesh Kumar Malthurkar is a sculptor, designer and researcher whose practice explores the relationship between material, form and creative expression. Working with wood, steel, bronze and iron, his work brings together artistic practice, design thinking and research. He is currently a PhD Scholar in Art and Design Education at the Department of Design, IIT Hyderabad.',
     disciplines: ['sculpture', 'printmaking'],
     portfolio: 'https://artcommunity.in/artist-directory/gannu',
   },
 ].map((a) => {
   const profile = founders.find((f) => f.id === a.id)
-  return { ...a, bio: a.bio ?? profile?.summary, profile: profile && profilePath(a.id) }
+  return { ...a, bio: profile?.summary, profile: profile && profilePath(a.id) }
 })
 
 export const exhibition = {
@@ -286,22 +283,6 @@ export const topicPrints = {
   volunteer: ['gallery', 'Engraving of a group looking at paintings in a gallery.'],
   collaborate: ['printmaking', 'Engraving of two hands working on a print laid flat on a table.'],
 }
-
-export const mentorship = [
-  {
-    name: 'Peer-to-Peer Mentorship',
-    text: 'A space for artists to share work in progress, exchange feedback, discuss creative challenges and learn from one another’s experiences.',
-  },
-  {
-    name: 'Masterclasses & Knowledge Exchange',
-    text: 'Opportunities to engage with experienced artists and practitioners through demonstrations, discussions and focused learning sessions on artistic techniques, materials and professional practice.',
-  },
-  // Grants and studio space are left out until TSAA confirms it offers them
-  {
-    name: 'Encouraging Emerging Artists',
-    text: 'Creating greater visibility for new and emerging artists and exploring opportunities for access to creative spaces, guidance and platforms to present their work.',
-  },
-]
 
 export const objectives = [
   { name: 'Empowering Artists' },

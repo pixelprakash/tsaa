@@ -1,6 +1,6 @@
 import { ArtistRow, Lead, Out, Partners } from '../components.jsx'
 import { t, to } from '../i18n.js'
-import { artists, mentorship, objectives, partner } from '../site.js'
+import { artists, objectives, partner } from '../site.js'
 
 export default function About() {
   return (
@@ -13,19 +13,8 @@ export default function About() {
         <h2 id="vision">{t('What we work towards')}</h2>
         <Terms items={objectives} />
       </section>
-      <section className="accent" id="mentorship" aria-labelledby="mentorship-title">
-        <div className="wrap">
-          <h2 id="mentorship-title">{t('Learning Through Experience. Growing Through Exchange.')}</h2>
-          <Lead text={[
-            'Artistic growth is a continuous journey shaped by practice, observation, experimentation and the exchange of knowledge. TSAA recognises the value of bringing artists at different stages of their journeys together.',
-            'Through mentorship-oriented interactions, learning opportunities and professional exchange, the association aims to encourage emerging practitioners and strengthen connections within the artistic community.',
-          ]} />
-          <Terms items={mentorship} />
-        </div>
-      </section>
-      <section className="section wrap" aria-labelledby="founders">
+      <section className="section wrap flush" aria-labelledby="founders">
         <h2 id="founders">{t('The People Behind the Vision')}</h2>
-        <Lead text={['TSAA emerged from a shared belief in the value of collective action for the arts. Its co-founders brought together their artistic experience, professional perspectives and commitment to building a stronger platform for artists in Telangana.']} />
         <ul className="artists">
           {artists.map((a) => <ArtistRow key={a.id} artist={a} />)}
         </ul>
@@ -57,7 +46,6 @@ function Terms({ items }) {
       {items.map((i) => (
         <li key={i.name}>
           <h3>{t(i.name)}</h3>
-          {i.text && <p>{t(i.text)}</p>}
         </li>
       ))}
     </ul>

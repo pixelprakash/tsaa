@@ -8,6 +8,38 @@
 
 export const founders = [
   {
+    id: 'kota-partha-saradhi',
+    name: 'Kota Partha Saradhi',
+    museumName: 'Partha Saradhi Kota',
+    office: 'Co-founder and President',
+    voice: 'Art must connect with people and nature. By creating platforms for artists to share their stories, processes, and ideas, we can strengthen public awareness and appreciation of Indian art.',
+    craft: 'Sculptor',
+    portrait: { w: 480, h: 609, alt: 'Portrait of Kota Partha Saradhi with his sculpture Yodha behind him.' },
+    summary: 'Sculptor with 25 years of experience, known for “Yodha” and the series “Our Tribes”.',
+    about: [
+      'Kota Partha Saradhi is a sculptor with 25 years of experience.',
+      'His work “Yodha” portrays humanity as warriors, reflecting life’s battles and the resilience to overcome them. His series “Our Tribes” celebrates the traditions and heritage of indigenous communities.',
+    ],
+    sections: [
+      {
+        title: 'Education',
+        records: [
+          ['', 'MFA in Creative Sculpture, University of Mysore'],
+          ['', 'BFA in Sculpture, JNTU'],
+        ],
+      },
+      {
+        title: 'With TSAA',
+        records: [
+          ['2024', 'Art Group Show, Salar Jung Museum, Hyderabad'],
+          ['2024', 'Panel on storytelling in arts, design and heritage, Art + Design, Salar Jung Museum'],
+        ],
+      },
+    ],
+    alumniOf: ['JNTU', 'University of Mysore'],
+    sameAs: [],
+  },
+  {
     id: 'hothi-baswaraj',
     name: 'Dr. Hothi Baswaraj',
     museumName: 'Dr. Hothi Baswaraj',
@@ -93,38 +125,6 @@ export const founders = [
     ],
     born: '1979-06-19',
     alumniOf: ['JNTU College of Fine Arts, Hyderabad'],
-    sameAs: [],
-  },
-  {
-    id: 'kota-partha-saradhi',
-    name: 'Kota Partha Saradhi',
-    museumName: 'Partha Saradhi Kota',
-    office: 'Co-founder and President',
-    voice: 'Art must connect with people and nature. By creating platforms for artists to share their stories, processes, and ideas, we can strengthen public awareness and appreciation of Indian art.',
-    craft: 'Sculptor',
-    portrait: { w: 480, h: 609, alt: 'Portrait of Kota Partha Saradhi with his sculpture Yodha behind him.' },
-    summary: 'Sculptor with 25 years of experience, known for “Yodha” and the series “Our Tribes”.',
-    about: [
-      'Kota Partha Saradhi is a sculptor with 25 years of experience.',
-      'His work “Yodha” portrays humanity as warriors, reflecting life’s battles and the resilience to overcome them. His series “Our Tribes” celebrates the traditions and heritage of indigenous communities.',
-    ],
-    sections: [
-      {
-        title: 'Education',
-        records: [
-          ['', 'MFA in Creative Sculpture, University of Mysore'],
-          ['', 'BFA in Sculpture, JNTU'],
-        ],
-      },
-      {
-        title: 'With TSAA',
-        records: [
-          ['2024', 'Art Group Show, Salar Jung Museum, Hyderabad'],
-          ['2024', 'Panel on storytelling in arts, design and heritage, Art + Design, Salar Jung Museum'],
-        ],
-      },
-    ],
-    alumniOf: ['JNTU', 'University of Mysore'],
     sameAs: [],
   },
   {

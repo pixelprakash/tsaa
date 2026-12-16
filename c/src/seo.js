@@ -91,7 +91,7 @@ export const makePages = () => [
     path: to('/'),
     name: 'Home',
     title: t('TSAA | Telangana Sculptors and Artists Association'),
-    description: t('TSAA is a community of sculptors, painters, printmakers, photographers and designers in Telangana. See the artists, exhibitions and mentorship.'),
+    description: t('TSAA is a community of sculptors, painters, printmakers, photographers and designers in Telangana. See the artists and exhibitions.'),
     graph: [{ '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, inLanguage: 'en-IN', publisher: { '@id': orgId } }],
   },
   ...founders.map(founderPage),
@@ -133,8 +133,8 @@ export const makePages = () => [
   {
     path: to('/about/'),
     name: 'About',
-    title: t('About, mentorship and co-founders | TSAA'),
-    description: t('What the Telangana Sculptors and Artists Association works towards, how its mentorship runs, and the artists who founded it in 2017.'),
+    title: t('About and co-founders | TSAA'),
+    description: t('What the Telangana Sculptors and Artists Association works towards, and the artists who founded it in 2017.'),
     type: 'AboutPage',
   },
   {
