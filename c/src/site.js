@@ -267,7 +267,7 @@ export const artists = [
   },
 ].map((a) => {
   const profile = founders.find((f) => f.id === a.id)
-  return { ...a, bio: profile?.summary, profile: profile && profilePath(a.id) }
+  return { ...a, office: profile?.office.replace('Co-founder and ', ''), bio: profile?.summary, profile: profile && profilePath(a.id) }
 })
 
 export const exhibition = {

@@ -580,4 +580,7 @@ export default [
   ["Building Collaboration", "పరస్పర సహకారాన్ని పెంపొందించడం", "आपसी सहयोग का निर्माण"],
   ["Promoting Art Appreciation and Awareness", "కళాభిరుచిని, కళా అవగాహనను పెంచడం", "कला की समझ और जागरूकता बढ़ाना"],
   ["Celebrating Cultural Heritage and Continuity", "సాంస్కృతిక వారసత్వాన్ని, దాని కొనసాగింపును వేడుకగా జరుపుకోవడం", "सांस्कृतिक विरासत और उसकी निरंतरता का उत्सव"],
+  ["President", "అధ్యక్షులు", "अध्यक्ष"],
+  ["General Secretary", "ప్రధాన కార్యదర్శి", "महासचिव"],
+  ["Vice President", "ఉపాధ్యక్షులు", "उपाध्यक्ष"],
 ]

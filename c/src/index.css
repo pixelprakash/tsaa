@@ -713,3 +713,4 @@ img.clipping { margin-top: 1.25rem; border: 1px solid var(--line); }
 :is(html:lang(te), html:lang(hi)) .vision { letter-spacing: 0; line-height: 1.5; }
 /* Five aims: three, then two */
 @media (min-width: 801px) { .terms:has(li:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.artist-office { font-weight: 600; }

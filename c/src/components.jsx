@@ -104,6 +104,7 @@ export function ArtistRow({ artist, level: Heading = 'h3' }) {
         {artist.profile ? <a href={to(artist.profile)}>{artist.name}</a> : artist.name}
       </Heading>
       <div>
+        {artist.office && <p className="artist-office">{t(artist.office)}, TSAA</p>}
         <p>{t(artist.role)}</p>
         <p className="quiet">{t(artist.place)}</p>
       </div>
