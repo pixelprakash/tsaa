@@ -2,7 +2,14 @@ import { Out, PageHead } from '../components.jsx'
 import { t, to } from '../i18n.js'
 import { site } from '../site.js'
 
-const queries = ['Membership', 'Exhibitions and events', 'Workshops and mentorship', 'Partnerships', 'Press and media', 'Something else']
+// Boxes beside the form. Each is also a choice in its dropdown, and picks it when pressed.
+const topics = [
+  ['Artist residency at Hampi', 'Ask about dates, who can apply and what the residency offers.'],
+  ['TSAA annual art show', 'Ask about showing your work, visiting or supporting the show.'],
+  ['Art camps', 'Ask about taking part in a camp, or hosting one with us.'],
+  ['Volunteer with TSAA', 'Offer your time at our exhibitions, walks and workshops.'],
+  ['Collaborative programmes', 'Plan an exhibition, workshop or walk with us, as an institution or a group.'],
+]
 
 export default function Contact() {
   return (
@@ -14,6 +21,14 @@ export default function Contact() {
         <div>
           <h2 id="form">{t('Send us a message')}</h2>
           <p>{t('This opens your email app with your details filled in. Press send there to reach us.')}</p>
+          <ul className="topics">
+            {topics.map(([name, text]) => (
+              <li key={name}>
+                <h3><button type="button" data-topic={t(name)}>{t(name)}</button></h3>
+                <p>{t(text)}</p>
+              </li>
+            ))}
+          </ul>
         </div>
         {/* The script in index.html turns the answers into an email */}
         <form className="form" action={`mailto:${site.email}`} method="post" encType="text/plain" data-contact={t('Message from the TSAA website')}>
@@ -25,7 +40,8 @@ export default function Contact() {
             <label htmlFor="kind">{t('What is your query about?')}</label>
             <select id="kind" name={t('Query')} data-kind="" defaultValue="" required>
               <option value="" disabled>{t('Choose one')}</option>
-              {queries.map((q) => <option key={q}>{t(q)}</option>)}
+              {topics.map(([name]) => <option key={name}>{t(name)}</option>)}
+              <option>{t('Others')}</option>
             </select>
           </div>
           <Field id="message" label={t('Message')} rows="6" required />
