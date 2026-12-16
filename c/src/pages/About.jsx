@@ -1,4 +1,4 @@
-import { ArtistRow, Lead, Out, Partners } from '../components.jsx'
+import { ArtistRow, Out, Partners } from '../components.jsx'
 import { t, to } from '../i18n.js'
 import { artists, objectives, partner } from '../site.js'
 
@@ -20,19 +20,14 @@ export default function About() {
         </ul>
       </section>
       <section className="section wrap split flush" aria-labelledby="partners">
-        <h2 id="partners">{t('Extending Artist Visibility Beyond Boundaries')}</h2>
+        <h2 id="partners">{t('Our partner, Art Community')}</h2>
         <div>
-          <Lead text={[
-            'TSAA believes that artists deserve greater visibility and opportunities to connect with wider audiences.',
-            'Art Community is a digital artist directory that helps artists present their portfolios, showcase their work and become discoverable by art enthusiasts, institutions and creative communities across India.',
-            'Through this association with Art Community, TSAA artists can take their creative presence beyond physical exhibitions and build a digital portfolio of their artistic journey.',
-          ]} />
-          <Out className="button" href={partner.url}>{t('Explore Art Community')}</Out>
+          <p className="lead">{t('Art Community is a directory of artists from across India. It hosts the portfolios of TSAA artists.')}</p>
+          <Out className="link" href={partner.url}>{t('Visit artcommunity.in')}</Out>
         </div>
       </section>
       <Partners title="A Shared Ecosystem for Art and Culture" text={[
         'The artistic landscape grows through connections between artists, cultural institutions, museums, galleries, educational organisations and heritage initiatives.',
-        'TSAA values these connections as opportunities for knowledge exchange, creative collaboration and wider public engagement. Through institutional interactions and creative partnerships, the association seeks to contribute to a more connected and dynamic cultural ecosystem.',
       ]}>
         <a className="button" href={to('/contact/')}>{t('Connect with TSAA')}</a>
       </Partners>

@@ -46,7 +46,7 @@ export const founders = [
     office: 'Co-founder and General Secretary',
     craft: 'Sculptor, painter and creative artist',
     portrait: { w: 884, h: 1068, alt: 'Portrait of Dr. Hothi Baswaraj in a yellow kurta and patterned scarf.' },
-    summary: 'Contemporary sculptor and painter from Telangana, known for monumental public statues and blindfolded sculpting.',
+    summary: 'Contemporary sculptor and painter from Telangana, known for monumental public statues.',
     about: [
       'Dr. Hothi Baswaraj, born on 19 June 1979, is a contemporary sculptor and painter from Telangana. He is known for monumental public statues and for sculpting blindfolded.',
       'He has made statues of national leaders, saints, social reformers and tribal heroes, and large-scale sculptures for tribal museums across Telangana and Andhra Pradesh. He has taken part in 11 art camps and 40 national group exhibitions, and holds 16 state and national honours.',
