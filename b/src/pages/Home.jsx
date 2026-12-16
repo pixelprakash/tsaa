@@ -21,8 +21,9 @@ export default function Home() {
         <Carousel photos={photos.filter((p) => !p.mediaOnly)} />
       </section>
 
-      <section className="section wrap statement">
-        <p>{t('Since 2017, TSAA has been a place for artists to meet, exchange ideas and carry Telangana’s cultural heritage forward.')}</p>
+      <section className="section wrap statement" aria-labelledby="vision">
+        <h2 id="vision"><Phrases>{t('Celebrating Art. Empowering Artists. Inspiring Generations.')}</Phrases></h2>
+        <p className="lead">{t('Established in 2017, the Telangana Sculptors and Artists Association (TSAA) envisions a thriving artistic community where creativity flourishes, artists are recognised and empowered, and art becomes a meaningful part of society. Rooted in Telangana’s rich cultural identity, we strive to nurture creative voices, celebrate artistic diversity, and inspire future generations through the enduring power of art.')}</p>
         <a className="link" href={to('/b/about/')}>{t('About the association')}</a>
       </section>
 
@@ -106,7 +107,7 @@ export default function Home() {
         <a className="link" href={to('/b/museum/')}>{t('Enter the TSAA Gallery')}</a>
       </section>
 
-      <section className="section wrap" aria-labelledby="interviews">
+      <section className="section wrap flush" aria-labelledby="interviews">
         <h2 id="interviews">{t('Voice of Indian Art')}</h2>
         <p className="lead interviews-intro">
           <Rich text="Interviews with artists from across India, filmed at India Art Festival 2026 by our partner, <a>Art Community</a>." links={[partner.instagram]} />
@@ -125,7 +126,7 @@ export default function Home() {
                 <figure>
                   <h3>{t(v.kind)}</h3>
                   {v.about ? <p className="voice-about">{t(v.about)}</p> : <blockquote><p>“{t(v.quote)}”</p></blockquote>}
-                  <figcaption><strong>{v.tsaa ? <a href={to(profilePath(v.id))}>{v.name}</a> : v.name}</strong><br />{t(v.role)}{v.tsaa && ', TSAA'}</figcaption>
+                  <figcaption><strong><VoiceName {...v} /></strong><br />{t(v.role)}{v.tsaa && ', TSAA'}</figcaption>
                 </figure>
               </li>
             ))}
@@ -141,6 +142,17 @@ export default function Home() {
 // Each word rises in turn when the page opens
 function Words({ children }) {
   return children.split(' ').flatMap((word, i) => [i ? ' ' : '', <span key={i} style={{ '--i': i }}>{word}</span>])
+}
+
+// Co-founders lead to their profile here, others to their own site if they have one
+function VoiceName({ id, name, tsaa, url }) {
+  if (tsaa) return <a href={to(profilePath(id))}>{name}</a>
+  return url ? <Out href={url}>{name}</Out> : name
+}
+
+// Keeps each short sentence of a heading on one line where it fits
+function Phrases({ children }) {
+  return children.match(/[^.।]+[.।]/g).flatMap((phrase, i) => [i ? ' ' : '', <span key={i}>{phrase.trim()}</span>])
 }
 
 // Scrolls by itself. The script in index.html moves it along and runs the buttons.

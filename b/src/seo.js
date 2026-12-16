@@ -74,7 +74,7 @@ const founderPage = (f) => ({
       memberOf: { '@id': orgId },
       alumniOf: f.alumniOf.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
       award: f.sections.filter((s) => s.awards).flatMap((s) => s.records.map(([year, text]) => `${text} (${year})`)),
-      ...(f.sameAs.length && { sameAs: f.sameAs }),
+      ...((f.website || f.sameAs.length) && { sameAs: [f.website, ...f.sameAs].filter(Boolean) }),
     },
   ],
 })

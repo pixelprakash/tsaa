@@ -120,7 +120,7 @@ function logoWidth({ w, h }) {
 export function Partners() {
   return (
     <section className="section wrap" aria-labelledby="ecosystem">
-      <h2 id="ecosystem">{t('Ecosystem partners')}</h2>
+      <h2 id="ecosystem">{t('Ecosystem')}</h2>
       <ul className="partners">
         {ecosystem.map((p) => (
           <li key={p.name}>

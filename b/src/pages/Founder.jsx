@@ -17,6 +17,7 @@ export default function Founder({ founder }) {
           </nav>
           <h1>{founder.name}</h1>
           <p className="lead">{t(founder.office)}, TSAA<br />{t(founder.craft)}</p>
+          {founder.website && <p><Out className="button" href={founder.website}>{t('Professional website')}</Out></p>}
         </div>
         <img src={`/founders/${founder.id}.webp`} alt={t(portrait.alt)} width={portrait.w} height={portrait.h} fetchPriority="high" />
       </header>

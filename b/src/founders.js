@@ -214,6 +214,7 @@ export const founders = [
       },
     ],
     alumniOf: ['JNTU, Hyderabad', 'Madras University', 'Madurai Kamaraj University', 'Osmania University'],
+    website: 'https://www.ganeshmalthurkar.com/',
     sameAs: ['https://artcommunity.in/artist-directory/gannu'],
   },
 ]

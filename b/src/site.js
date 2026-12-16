@@ -164,16 +164,18 @@ export const musiWalk = {
 
 // Logos are from the cover of the 2024 Heritage Horizons booklet, except the State
 // Gallery's and Telangana Tourism's, from stategalleryofart.telangana.gov.in,
-// IIT Hyderabad's, from iith.ac.in, and Mindi Productions' and Creativee Community's, supplied as files.
+// IIT Hyderabad's, from iith.ac.in, and India Art Festival's, InnoMission's, Mindi Productions' and Creativee Community's, supplied as files.
 // An entry without a logo is shown by name; add `logo`, `w` and `h` once there is a file.
 export const ecosystem = [
+  { name: 'Telangana Tourism', logo: 'telangana-tourism', w: 449, h: 300 },
+  { name: 'India Art Festival', logo: 'india-art-festival', w: 600, h: 397 },
+  { name: 'ICOMOS India, Council on Monuments and Sites', logo: 'icomos-india', w: 600, h: 193 },
   { name: 'Salar Jung Museum, Hyderabad', logo: 'salar-jung-museum', w: 299, h: 300 },
   { name: 'Chitramayee State Gallery of Art, Telangana', logo: 'state-gallery-of-art', w: 600, h: 286 },
-  { name: 'Telangana Tourism', logo: 'telangana-tourism', w: 449, h: 300 },
-  { name: 'Department of Language and Culture, Telangana' },
-  { name: 'ICOMOS India, Council on Monuments and Sites', logo: 'icomos-india', w: 600, h: 193 },
   { name: 'Deccan Heritage Academy Trust', logo: 'deccan-heritage-academy-trust', w: 226, h: 300 },
+  { name: 'Department of Language and Culture, Telangana' },
   { name: 'Indian Institute of Technology Hyderabad', logo: 'iit-hyderabad', w: 640, h: 190 },
+  { name: 'InnoMission', logo: 'innomission', w: 560, h: 226 },
   { name: 'Mindi Productions', logo: 'mindi-productions', w: 453, h: 229 },
   { name: 'Creativee Community', logo: 'creativee-community', w: 506, h: 182 },
 ]
@@ -331,16 +333,10 @@ const cofounders = founders.map((f) => ({
 
 // `about` describes the person in our words, so it is shown without quotation marks
 export const voices = [
-  ...cofounders,
   // Name and award as in the 2017 Padma awards. The award is not part of the name.
-  { id: 'yadagiri-rao', kind: 'Leaders in the arts', about: 'A respected voice whose experience and contribution to the arts offer inspiration to the wider artistic community.', name: 'Aekka Yadagiri Rao', role: 'Eminent sculptor, Padma Shri 2017' },
-  { id: 'sivanagi-reddy', kind: 'Leaders in the arts', about: 'A distinguished perspective on the importance of art history, heritage conservation, and the relationship between artistic practice and cultural identity.', name: 'Dr. E. Sivanagi Reddy', role: 'Eminent art historian' },
-  // From the artist's biography in museum.js
-  {
-    id: 'artist', kind: 'From an exhibiting artist',
-    quote: 'Painting isn’t a work, it’s a meditation, a way of syncing with the universe. The more you do it, the better you harmonise with the universe.',
-    name: 'B P Sarathy', role: 'Artist, Heritage Horizons 2024',
-  },
+  { id: 'yadagiri-rao', kind: 'Leaders in the arts', about: 'A respected voice whose experience and contribution to the arts offer inspiration to the wider artistic community.', name: 'Aekka Yadagiri Rao', url: 'https://www.aekkayadagirirao.com/', role: 'Eminent sculptor, Padma Shri 2017' },
+  { id: 'sivanagi-reddy', kind: 'Leaders in the arts', about: 'A distinguished perspective on the importance of art history, heritage conservation, and the relationship between artistic practice and cultural identity.', name: 'Dr. E. Sivanagi Reddy', url: 'https://www.linkedin.com/in/dr-emani-sivanagi-reddy-a5087622b/', role: 'Eminent art historian' },
+  ...cofounders,
 ]
 
 // What people can write to us about: boxes on the home page and beside the contact form, and choices in the
