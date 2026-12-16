@@ -590,4 +590,5 @@ export default [
   ["If you have an idea for an exhibition, workshop, artist interaction, heritage initiative or creative programme, we invite you to start a conversation with us.", "ప్రదర్శన, వర్క్‌షాప్, కళాకారులతో పరస్పర చర్య, వారసత్వ కార్యక్రమం లేదా సృజనాత్మక కార్యక్రమం గురించి మీకు ఆలోచన ఉంటే, మాతో సంభాషణ ప్రారంభించాలని ఆహ్వానిస్తున్నాం.", "यदि आपके पास किसी प्रदर्शनी, कार्यशाला, कलाकार संवाद, विरासत से जुड़ी पहल या सृजनात्मक कार्यक्रम का विचार है, तो हम आपको बातचीत शुरू करने के लिए आमंत्रित करते हैं।"],
   ["Together, we can create opportunities that support artists, encourage cultural exchange and bring art closer to society.", "కళాకారులకు మద్దతునిచ్చే, సాంస్కృతిక మార్పిడిని ప్రోత్సహించే, కళను సమాజానికి మరింత దగ్గర చేసే అవకాశాలను మనం కలిసి సృష్టించవచ్చు.", "मिलकर हम ऐसे अवसर बना सकते हैं जो कलाकारों का साथ दें, सांस्कृतिक आदान-प्रदान को बढ़ावा दें और कला को समाज के और क़रीब लाएँ।"],
   ["Required", "తప్పనిసరి", "आवश्यक"],
+  ["Powered by <a>InnoMission</a>", "సాంకేతిక సహకారం: <a>InnoMission</a>", "तकनीकी सहयोग: <a>InnoMission</a>"],
 ]

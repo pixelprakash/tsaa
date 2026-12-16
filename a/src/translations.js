@@ -475,4 +475,5 @@ export default [
   ["A distinguished perspective on the importance of art history, heritage conservation, and the relationship between artistic practice and cultural identity.", "కళా చరిత్ర, వారసత్వ పరిరక్షణ ప్రాముఖ్యతపై, కళా సాధనకు సాంస్కృతిక గుర్తింపుకు ఉన్న సంబంధంపై విశిష్ట దృక్పథం.", "कला इतिहास और विरासत संरक्षण के महत्व पर, और कला साधना तथा सांस्कृतिक पहचान के संबंध पर एक विशिष्ट दृष्टिकोण।"],
   ["Eminent art historian", "ప్రముఖ కళా చరిత్రకారులు", "प्रख्यात कला इतिहासकार"],
   ["Required", "తప్పనిసరి", "आवश्यक"],
+  ["Powered by <a>InnoMission</a>", "సాంకేతిక సహకారం: <a>InnoMission</a>", "तकनीकी सहयोग: <a>InnoMission</a>"],
 ]

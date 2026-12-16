@@ -66,6 +66,9 @@ export function Layout({ path: address, children }) {
           <p className="footer-note">
             <Rich text="Founded in {year}. Artist portfolios are hosted by our partner, <a>Art Community</a>." values={{ year: site.founded }} links={[partner.url]} />
           </p>
+          <p className="footer-note footer-credit">
+            <Rich text="Powered by <a>InnoMission</a>" links={['https://www.innomission.in']} />
+          </p>
         </div>
       </footer>
       <Reader />

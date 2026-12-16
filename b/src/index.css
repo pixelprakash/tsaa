@@ -207,7 +207,7 @@ legend { padding: 0; margin-bottom: 0.5rem; }
 .footer nav { display: flex; flex-wrap: wrap; align-content: start; gap: 0 1.5rem; }
 .footer nav a { padding-block: 0.625rem; text-decoration: none; }
 .footer nav a:hover, .footer nav a[aria-current] { text-decoration: underline; }
-.footer-note { grid-column: 1 / -1; color: var(--mist); font-size: 0.9375rem; }
+.footer-note { color: var(--mist); font-size: 0.9375rem; }
 
 @media (max-width: 1000px) {
   .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }

@@ -69,6 +69,9 @@ export function Layout({ path: address, children }) {
           <p className="footer-note">
             {t('Founded in 2017.')} <Rich text="Artist portfolios are hosted through our partner, <a>Art Community</a>." links={[partner.url]} />
           </p>
+          <p className="footer-note footer-credit">
+            <Rich text="Powered by <a>InnoMission</a>" links={['https://www.innomission.in']} />
+          </p>
         </div>
       </footer>
       <Reader />
