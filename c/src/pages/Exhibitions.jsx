@@ -32,14 +32,11 @@ export default function Exhibitions() {
         <p className="quiet">{t('Curated by Ganesh Kumar Malthurkar.')}</p>
       </Feature>
       <Feature id="walks" photo="heritage-walk-2024" title="Discovering Heritage Through Art and Place" link="Explore Heritage Walks" href="/media/#photos" text={[
-        'Heritage is not limited to monuments and buildings; it lives in the stories, communities, artistic traditions and everyday experiences connected to a place.',
-        'TSAA’s heritage initiatives encourage artists and the public to explore the relationship between art, architecture, history and cultural identity. Through guided walks and public engagement, participants experience historic places from fresh perspectives and develop a deeper appreciation of their cultural significance.',
-        'Past initiatives have included heritage walks through Hyderabad’s historic areas, including the route from Charminar to Chowmahalla Palace and the Musi River heritage interface walk.',
+        'TSAA’s heritage initiatives connect art, architecture, history and cultural identity, bringing artists and the public closer to the stories, traditions and communities that shape a place. Through guided walks and public engagement, participants discover historic spaces from fresh perspectives.',
+        'Past initiatives include heritage walks from Charminar to Chowmahalla Palace and along the Musi River heritage interface in Hyderabad.',
       ]} />
-      <Feature id="talks" photo="art-design-2024" title="Conversations That Expand Creative Thinking" link="View Talks & Discussions" href="/media/#conversations" text={[
-        'Art grows through dialogue. Conversations between artists, designers, historians, educators and cultural practitioners open up new ways of understanding creative practice and its role in society.',
-        'TSAA’s discussions and art talks provide opportunities to explore artistic processes, cultural heritage, contemporary challenges and emerging creative technologies such as augmented reality (AR) and virtual reality (VR). Art + Design, held at Salar Jung Museum for World Heritage Day, included demonstrations of AR and VR art.',
-        'These platforms encourage critical thinking, knowledge sharing and meaningful connections across disciplines.',
+      <Feature id="talks" photo="art-design-2024" title="Conversations That Inspire Creative Thinking" link="View Talks & Discussions" href="/media/#conversations" text={[
+        'TSAA brings artists, designers, historians, cultural practitioners, and innovators together to exchange ideas, explore contemporary art and heritage, and discuss emerging creative practices. These conversations foster critical thinking, knowledge sharing, and cross-disciplinary collaboration.',
       ]} />
       <section className="section wrap flush" aria-labelledby="programmes">
         <h2 id="programmes">{t('Opportunities to Participate and Collaborate')}</h2>

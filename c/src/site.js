@@ -356,22 +356,22 @@ export const topics = [
   { id: 'membership', enquiry: 'Artist Membership', text: 'Connect with the association and become part of a growing artistic community.' },
   {
     id: 'hampi-residency', enquiry: 'Artist Residency at Hampi', name: 'Artist Residency at Hampi', text: 'Enquire about opportunities for artistic exploration and engagement.',
-    programme: ['Artist Residency at Hampi', 'An opportunity to explore artistic practice in a culturally rich setting. Connect with TSAA to enquire about the proposed residency, its format, eligibility and availability.', 'Enquire About Residency'],
+    programme: ['Artist Residency at Hampi', 'An opportunity to explore artistic practice in a culturally rich setting.', 'Enquire About Residency'],
   },
   {
     id: 'annual-art-show', enquiry: 'TSAA Annual Art Exhibition', name: 'Annual Art Exhibition', text: 'Connect with TSAA about exhibiting, visiting or supporting the show.',
-    programme: ['TSAA Annual Art Show', 'Be part of TSAA’s exhibition platform. Artists, art enthusiasts and supporters can connect with the association regarding participation, exhibition visits and collaboration.', 'Enquire About the Art Show'],
+    programme: ['TSAA Annual Art Show', 'Be part of TSAA’s exhibition platform.', 'Enquire About the Art Show'],
   },
   {
     id: 'art-camps', enquiry: 'Art Camps', name: 'Art Camps', text: 'Participate in or propose a collaborative art camp.',
-    programme: ['Art Camps', 'Art camps create opportunities for artists to work, experiment, demonstrate techniques and exchange creative knowledge. Contact TSAA to discuss participation or propose a camp.', 'Enquire About Art Camps'],
+    programme: ['Art Camps', 'Art camps create opportunities for artists to work, experiment, demonstrate techniques and exchange creative knowledge.', 'Enquire About Art Camps'],
   },
   {
     id: 'volunteer', enquiry: 'Volunteering', name: 'Volunteer with TSAA', text: 'Contribute to exhibitions, heritage walks and creative programmes.',
-    programme: ['Volunteer with TSAA', 'Contribute your time, skills and enthusiasm to the association’s exhibitions, heritage initiatives and creative programmes.', 'Volunteer with TSAA'],
+    programme: ['Volunteer with TSAA', 'Contribute your time, skills and enthusiasm to the association’s programmes.', 'Volunteer with TSAA'],
   },
   {
     id: 'collaborate', enquiry: 'Collaborative Programmes', name: 'Collaborate with TSAA', text: 'Develop exhibitions, workshops and cultural initiatives with us.',
-    programme: ['Collaborative Programmes', 'TSAA welcomes proposals from institutions, organisations and creative groups interested in exhibitions, workshops, heritage walks and other art-related initiatives.', 'Propose a Collaboration'],
+    programme: ['Collaborative Programmes', 'TSAA welcomes proposals from institutions, organisations and creative groups interested in exhibitions, workshops, etc.', 'Propose a Collaboration'],
   },
 ]
