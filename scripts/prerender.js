@@ -111,13 +111,14 @@ if (b.missing.size) {
 if (showVersionA) {
   await write('sitemap.xml', a.sitemap())
   await write('llms.txt', a.llms())
+  await write('robots.txt', a.robots())
 } else {
   const english = b.pagesIn('en')
   await write('404.html', html(templateB, b.notFound, b.render(b.notFound), b.head(b.notFound)))
   await write('sitemap.xml', b.sitemap(pagesInB))
   await write('llms.txt', b.llms(english))
+  await write('robots.txt', b.robots())
 }
-await write('robots.txt', a.robots())
 await rm(join(root, 'dist-ssr'), { recursive: true })
 for (const file of usedCss) await rm(join(dist, file))
 console.log(`Prerendered ${showVersionA ? a.pages.length : 'no'} pages of version A and ${pagesInB.length} of version B`)

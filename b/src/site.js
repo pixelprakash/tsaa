@@ -4,7 +4,7 @@
 import { founders, profilePath } from './founders.js'
 
 export const site = {
-  url: 'https://tsaa.org',
+  url: 'https://www.tsaa.org.in',
   name: 'Telangana Sculptors and Artists Association',
   short: 'TSAA',
   founded: '2017',

@@ -205,3 +205,5 @@ ${pages.map((p) => `- [${p.name}](${abs(`${p.path}index.md`)}): ${p.description}
 
 ${works.map((w) => `- ${[w.title ?? 'Untitled', w.artist, w.medium, w.size].filter(Boolean).join(', ')}`).join('\n')}
 `
+
+export const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`
