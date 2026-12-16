@@ -113,8 +113,7 @@ main:focus { outline: none; }
 .hero { --words: 14.75rem; position: relative; display: grid; align-items: end; min-height: min(68rem, calc(100svh - 7.5rem)); background: var(--leaf); color: var(--paper); }
 .hero-text { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); gap: 1.25rem clamp(2rem, 4vw, 4rem); align-items: end; width: 100%; max-width: 84rem; min-height: var(--words); margin-inline: auto; padding: 1.5rem var(--gutter) 2.25rem; pointer-events: none; }
 .hero-text a { pointer-events: auto; }
-.hero h1 { grid-row: span 2; align-self: center; max-width: 18em; font-size: clamp(2.25rem, 3.3vw, 2.95rem); }
-.hero .lead { font-size: 1.0625rem; }
+.hero h1 { align-self: center; max-width: 18em; font-size: clamp(2.25rem, 3.3vw, 2.95rem); }
 .hero .button-outline { color: var(--paper); border-color: var(--paper); }
 .hero .button-outline:hover { background: var(--paper); color: var(--leaf); }
 .carousel { position: absolute; inset: 0; container-type: inline-size; }
@@ -218,7 +217,6 @@ legend { padding: 0; margin-bottom: 0.5rem; }
   .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
   .hero-text { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero h1 { grid-row: auto; font-size: clamp(2rem, 5vw, 2.75rem); }
-  .hero .lead { max-width: 40em; }
   .carousel { position: relative; inset: auto; order: -1; }
   .carousel::after { inset: 0 0 auto; height: 75cqw; background: linear-gradient(to top, var(--leaf), rgb(11 59 46 / 0.6) 12%, transparent 38%); }
   .carousel ul { position: static; }
@@ -547,7 +545,6 @@ body:has(.player[open]) { overflow: hidden; }
 :is(html:lang(te), html:lang(hi)) .profile-head h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.1; }
 :is(html:lang(te), html:lang(hi)) h2 { font-size: clamp(1.625rem, 3.1vw, 2.625rem); }
 :is(html:lang(te), html:lang(hi)) .lead { line-height: 1.65; }
-:is(html:lang(te), html:lang(hi)) .hero { --words: 17rem; }
 
 /* Calendar of programmes */
 .calendar { padding-block: var(--space); background: #faf4e2; }
@@ -739,10 +736,11 @@ img.clipping { margin-top: 1.25rem; border: 1px solid var(--line); }
 :is(html:lang(te), html:lang(hi)) :is(.closing, .subtitle, .collection-facts li) { letter-spacing: 0; line-height: 1.5; }
 @media (min-width: 801px) { .feature:nth-of-type(odd) > figure { order: 1; } }
 @media (max-width: 800px) { .feature { grid-template-columns: minmax(0, 1fr); } }
-/* The opening text is longer here, so it gets a wider column and more of the photo's foot */
-.hero { --words: 18.5rem; }
-:is(html:lang(te), html:lang(hi)) .hero { --words: 23rem; }
-@media (min-width: 1001px) { .hero-text { grid-template-columns: minmax(0, 1fr) minmax(0, 37rem); } }
+/* The opening has only a heading and its buttons, so more of the photo shows */
+.hero { --words: 13.5rem; }
+html:lang(hi) .hero { --words: 14.5rem; }
+html:lang(te) .hero { --words: 18.5rem; }
+@media (min-width: 1001px) { .hero-text { grid-template-columns: minmax(0, 1fr) fit-content(38rem); align-items: center; } }
 /* Clear of the A/B switch at the edge of the page */
 @media (min-width: 1001px) { .carousel-buttons { right: max(var(--edge), 4.25rem); } }
 /* Cuttings and a photo on a co-founder's profile */

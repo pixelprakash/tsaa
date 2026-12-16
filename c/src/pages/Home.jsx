@@ -12,7 +12,6 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
           <h1 id="hero-title"><Words>{t('Uniting Artists. Celebrating Creativity. Preserving Heritage.')}</Words></h1>
-          <p className="lead">{t('The Telangana Sculptors and Artists Association (TSAA) is a collective platform bringing together sculptors, painters, printmakers, photographers, visual artists and designers. Founded in 2017, TSAA works to strengthen the artistic community, create opportunities for creative exchange, and bring greater recognition to the art and cultural heritage of Telangana.')}</p>
           <p className="actions">
             <a className="button button-light" href={to('/about/')}>{t('Explore TSAA')}</a>
             <a className="button button-outline" href={to('/contact/#join')}>{t('Join the Association')}</a>
@@ -26,7 +25,8 @@ export default function Home() {
         <h2 id="vision"><Phrases>{t('Celebrating Art. Empowering Artists. Inspiring Generations.')}</Phrases></h2>
         <Lead text={[
           'Art is more than individual expression—it is a reflection of our society, culture, history and shared imagination.',
-          'The Telangana Sculptors and Artists Association (TSAA) brings artists together through a shared commitment to creative expression, artistic recognition and cultural engagement. Rooted in Telangana’s rich artistic traditions and open to contemporary ideas, TSAA seeks to create a supportive environment where artists can connect, exchange knowledge, showcase their work and contribute to the wider cultural landscape.',
+          'Founded in 2017, the Telangana Sculptors and Artists Association (TSAA) is a collective platform bringing together sculptors, painters, printmakers, photographers, visual artists and designers through a shared commitment to creative expression, artistic recognition and cultural engagement.',
+          'Rooted in Telangana’s rich artistic traditions and open to contemporary ideas, TSAA works to strengthen the artistic community and bring greater recognition to the state’s art and cultural heritage. It seeks to create a supportive environment where artists can connect, exchange knowledge, showcase their work and contribute to the wider cultural landscape.',
         ]} />
         <a className="button" href={to('/about/')}>{t('Discover TSAA')}</a>
       </section>
