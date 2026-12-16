@@ -8,6 +8,8 @@ Website of the Telangana Sculptors and Artists Association. React and Vite, prer
 
 ## Versions A and B
 
+**Version A is switched off for now.** Visitors see only version B, and version A's addresses lead to it. `versions.js` says how to bring A back. The rest of this section describes both versions switched on.
+
 There are two versions of the site, with an A/B switch in the corner of every page (`toggle.html`).
 
 - Version A is `index.html` and `src/`, served at `/`

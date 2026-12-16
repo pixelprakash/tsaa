@@ -1,9 +1,11 @@
 // Runs after the client and server builds. Writes one HTML file and one
-// Markdown file per page, plus sitemap.xml, robots.txt and llms.txt. Version B (b/)
-// gets HTML only and is hidden from search engines, since it repeats version A.
+// Markdown file per page, plus sitemap.xml, robots.txt and llms.txt. While both versions
+// are shown, version B (b/) gets HTML only and is hidden from search engines, since it
+// repeats version A. While A is switched off (versions.js), B takes over all of this.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { showVersionA } from '../versions.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
@@ -73,17 +75,19 @@ function html({ template, scripts }, page, body, head) {
     .replace('</body>', () => `${speculation}\n  </body>`)
 }
 
-const templateA = await loadTemplate('index.html')
 const templateB = await loadTemplate('b/index.html')
 
-for (const page of a.pages) {
-  const body = a.render(page)
-  await write(`${page.path}index.html`, html(templateA, page, body, a.head(page)))
-  await write(`${page.path}index.md`, `${markdown(body)}\n`)
+if (showVersionA) {
+  const templateA = await loadTemplate('index.html')
+  for (const page of a.pages) {
+    const body = a.render(page)
+    await write(`${page.path}index.html`, html(templateA, page, body, a.head(page)))
+    await write(`${page.path}index.md`, `${markdown(body)}\n`)
+  }
+  await write('404.html', html(templateA, a.notFound, a.render(a.notFound), a.head(a.notFound)))
 }
-await write('404.html', html(templateA, a.notFound, a.render(a.notFound), a.head(a.notFound)))
 
-let pagesInB = 0
+const pagesInB = []
 for (const { code, html: tag } of b.languages) {
   const home = code === 'en' ? '/b/' : `/b/${code}/`
   const template = { ...templateB, template: templateB.template.replace('<html lang="en-IN">', `<html lang="${tag}">`) }
@@ -94,8 +98,9 @@ for (const { code, html: tag } of b.languages) {
       .filter(([tag, href]) => !tag.includes('hrefLang') && !tag.includes('hreflang') && /\/(#.*)?$/.test(href))
       .find(([, href]) => !href.startsWith(home))
     if (stray) throw new Error(`${page.path} links to ${stray[1]}, which is not under ${home}`)
-    await write(`${page.path}index.html`, html(template, page, body, b.head({ ...page, noindex: true })))
-    pagesInB++
+    await write(`${page.path}index.html`, html(template, page, body, b.head({ ...page, noindex: showVersionA })))
+    if (!showVersionA && code === 'en') await write(`${page.path}index.md`, `${markdown(body)}\n`)
+    pagesInB.push(page)
   }
 }
 if (b.missing.size) {
@@ -103,9 +108,16 @@ if (b.missing.size) {
   throw new Error(`${b.missing.size} phrases have no translation. See missing-translations.json, then add them to b/src/translations.js`)
 }
 
-await write('sitemap.xml', a.sitemap())
+if (showVersionA) {
+  await write('sitemap.xml', a.sitemap())
+  await write('llms.txt', a.llms())
+} else {
+  const english = b.pagesIn('en')
+  await write('404.html', html(templateB, b.notFound, b.render(b.notFound), b.head(b.notFound)))
+  await write('sitemap.xml', b.sitemap(pagesInB))
+  await write('llms.txt', b.llms(english))
+}
 await write('robots.txt', a.robots())
-await write('llms.txt', a.llms())
 await rm(join(root, 'dist-ssr'), { recursive: true })
 for (const file of usedCss) await rm(join(dist, file))
-console.log(`Prerendered ${a.pages.length} pages of version A and ${pagesInB} of version B`)
+console.log(`Prerendered ${showVersionA ? a.pages.length : 'no'} pages of version A and ${pagesInB.length} of version B`)

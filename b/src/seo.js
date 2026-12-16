@@ -183,3 +183,25 @@ export function head(page) {
     `<script type="application/ld+json">${jsonLd}</script>`,
   ].join('\n    ')
 }
+
+export const notFound = { path: '/404/', title: 'Page not found | TSAA', description: 'This page does not exist.', noindex: true }
+
+export const sitemap = (pages) =>
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
+    .map((p) => `  <url><loc>${abs(p.path)}</loc></url>`)
+    .join('\n')}\n</urlset>\n`
+
+export const llms = (pages) => `# ${site.name} (${site.short})
+
+> ${site.description}
+
+Every page is also available as Markdown at the links below.
+
+## Pages
+
+${pages.map((p) => `- [${p.name}](${abs(`${p.path}index.md`)}): ${p.description}`).join('\n')}
+
+## Works in the TSAA Gallery
+
+${works.map((w) => `- ${[w.title ?? 'Untitled', w.artist, w.medium, w.size].filter(Boolean).join(', ')}`).join('\n')}
+`

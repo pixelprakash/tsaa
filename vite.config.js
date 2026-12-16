@@ -1,24 +1,33 @@
 import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { showVersionA } from './versions.js'
 
-// B's join page is now part of its contact page. vercel.json does this on the live site.
-const oldJoin = (req, res, next) => {
-  const [, home] = req.url.match(/^(\/b\/(?:te\/|hi\/)?)join\/?(?:\?.*)?$/) ?? []
-  if (!home) return next()
-  res.writeHead(307, { Location: `${home}contact/#join` }).end()
+// The redirects vercel.json makes on the live site, for the dev and preview servers
+const redirects = JSON.parse(readFileSync('vercel.json', 'utf8')).redirects.map(({ source, destination }) => ({
+  from: new RegExp(`^${source.replace(/:(\w+)(\([^)]*\))?/g, (_, name, pattern) => `(?<${name}>${pattern ?? '[^/]+'})`)}$`),
+  destination,
+}))
+if (redirects.some((r) => r.from.test('/')) === showVersionA) throw new Error('versions.js and vercel.json disagree about version A. See versions.js.')
+
+const redirect = (req, res, next) => {
+  const path = req.url.split('?')[0]
+  const match = redirects.find((r) => r.from.test(path))
+  if (!match) return next()
+  const { groups } = path.match(match.from)
+  res.writeHead(307, { Location: match.destination.replace(/:(\w+)/g, (_, name) => groups[name]) }).end()
 }
 
 // Two versions of the site: A is index.html and src/, B is b/index.html and b/src/.
 const versions = {
   name: 'versions',
-  transformIndexHtml: (html) => html.replace('</body>', () => `${readFileSync('toggle.html', 'utf8')}  </body>`),
+  transformIndexHtml: (html) => showVersionA ? html.replace('</body>', () => `${readFileSync('toggle.html', 'utf8')}  </body>`) : html,
   configurePreviewServer(server) {
-    server.middlewares.use(oldJoin)
+    server.middlewares.use(redirect)
   },
   // The dev server has no page files, so point every B page at B's index.html
   configureServer(server) {
-    server.middlewares.use(oldJoin)
+    server.middlewares.use(redirect)
     server.middlewares.use((req, res, next) => {
       if (/^\/b(\/[^.]*)?(\?.*)?$/.test(req.url)) req.url = '/b/index.html'
       next()
@@ -29,5 +38,5 @@ const versions = {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), versions],
-  build: { rollupOptions: { input: { a: 'index.html', b: 'b/index.html' } } },
+  build: { rollupOptions: { input: { ...(showVersionA && { a: 'index.html' }), b: 'b/index.html' } } },
 })

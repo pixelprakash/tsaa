@@ -1,6 +1,41 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "destination": "/b/",
+      "permanent": false
+    },
+    {
+      "source": "/artists/:id",
+      "destination": "/b/artists/:id/",
+      "permanent": false
+    },
+    {
+      "source": "/artists/:id/",
+      "destination": "/b/artists/:id/",
+      "permanent": false
+    },
+    {
+      "source": "/:page(museum|exhibitions|media|about|contact)",
+      "destination": "/b/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/:page(museum|exhibitions|media|about|contact)/",
+      "destination": "/b/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/join",
+      "destination": "/b/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/join/",
+      "destination": "/b/contact/#join",
+      "permanent": false
+    },
+    {
       "source": "/b/join",
       "destination": "/b/contact/#join",
       "permanent": false
