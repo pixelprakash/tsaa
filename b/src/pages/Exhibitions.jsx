@@ -1,9 +1,8 @@
 import { Calendar, PageHead, Print } from '../components.jsx'
-import { t } from '../i18n.js'
-import { exhibition, isPast, programmes } from '../site.js'
+import { t, to } from '../i18n.js'
+import { exhibition, topicPrints, topics } from '../site.js'
 
 export default function Exhibitions() {
-  const past = isPast(exhibition)
   return (
     <>
       <PageHead title={t('Exhibitions, workshops and programmes')}>
@@ -15,9 +14,8 @@ export default function Exhibitions() {
           <div>
             <h2 id="exhibition">{t(exhibition.name)}</h2>
             <dl className="facts">
-              <div><dt>{t(past ? 'Opened' : 'Opens')}</dt><dd><time dateTime={exhibition.start}>{t(exhibition.startLabel)}</time></dd></div>
+              <div><dt>{t('Date')}</dt><dd>{t('Coming soon')}</dd></div>
               <div><dt>{t('Venue')}</dt><dd>{t(exhibition.venue)}, {t(exhibition.locality)}</dd></div>
-              <div><dt>{t('Theme')}</dt><dd>{t(exhibition.theme)}</dd></div>
             </dl>
           </div>
         </div>
@@ -27,11 +25,12 @@ export default function Exhibitions() {
         <h2 id="programmes">{t('Programmes')}</h2>
         <p className="lead">{t('Dates for the next season will be announced here.')}</p>
         <ul className="programmes">
-          {programmes.map((p) => (
-            <li key={p.id} id={p.id}>
-              <Print name={p.image} alt={t(p.alt)} width="1000" height="495" />
-              <h3>{t(p.name)}</h3>
-              <p>{t(p.text)}</p>
+          {topics.map(([id, name, text]) => (
+            <li key={id} id={id}>
+              <Print name={topicPrints[id][0]} alt={t(topicPrints[id][1])} width="1000" height="495" />
+              <h3>{t(name)}</h3>
+              <p>{t(text)}</p>
+              <a className="button button-small" href={to(`/b/contact/#${id}`)}>{t('Contact us')}<span className="sr-only">: {t(name)}</span></a>
             </li>
           ))}
         </ul>

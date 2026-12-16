@@ -1,7 +1,7 @@
 import { founders, profilePath } from './founders.js'
 import { languages, plain, t, to } from './i18n.js'
 import { artistCount, show, works } from './museum.js'
-import { artists, conversations, exhibition, interviews, partner, photos, reel, site, video, videoEmbed } from './site.js'
+import { artists, conversations, interviews, partner, photos, reel, site, video, videoEmbed } from './site.js'
 
 const abs = (path) => new URL(path, site.url).href
 const orgId = abs('/#organization')
@@ -28,27 +28,6 @@ const organization = {
   founder: artists.filter((a) => a.role.includes('co-founder')).map(person),
   ...(site.email && { email: site.email }),
   ...(site.socials.length && { sameAs: site.socials.map((s) => s.url) }),
-}
-
-const event = {
-  '@type': 'ExhibitionEvent',
-  name: exhibition.name,
-  startDate: exhibition.start,
-  description: `Theme: ${exhibition.theme}.`,
-  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  location: {
-    '@type': 'Place',
-    name: exhibition.venue,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Madhapur',
-      addressLocality: 'Hyderabad',
-      addressRegion: 'Telangana',
-      addressCountry: 'IN',
-    },
-  },
-  organizer: { '@id': orgId },
-  image: abs('/og.png'),
 }
 
 const founderPage = (f) => ({
@@ -118,7 +97,7 @@ export const makePages = () => [
     path: to('/b/museum/'),
     name: 'TSAA Gallery',
     title: t('TSAA Gallery: Heritage Horizons'),
-    description: t('Walk along {works} paintings, prints, photographs and sculptures by {artists} artists from the TSAA show at Salar Jung Museum, Hyderabad, April 2024.', { works: works.length, artists: artistCount }),
+    description: t('Walk along {works} paintings, prints, photographs and sculptures by {artists} artists from the TSAA show at Salar Jung Museum, Hyderabad.', { works: works.length, artists: artistCount }),
     interactive: true,
     type: 'CollectionPage',
     graph: [groupShow],
@@ -127,8 +106,7 @@ export const makePages = () => [
     path: to('/b/exhibitions/'),
     name: 'Exhibitions',
     title: t('Exhibitions and workshops in Hyderabad | TSAA'),
-    description: t('The annual TSAA Monsoon Art Exhibition in Hyderabad, plus sculpture camps, heritage walks, printmaking workshops and open calls.'),
-    graph: [event],
+    description: t('The annual TSAA art exhibition in Hyderabad, plus an artist residency at Hampi, art camps, heritage walks and collaborative programmes.'),
   },
   {
     path: to('/b/media/'),

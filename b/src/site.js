@@ -37,37 +37,37 @@ export const partner = {
 export const photos = [
   {
     file: 'telangana-art-show', w: 1920, h: 1442, focus: 85,
-    caption: 'Telangana Art Group Show 2024, State Art Gallery, Hyderabad',
+    caption: 'Telangana Art Group Show, State Art Gallery, Hyderabad',
     alt: 'Artists and guests, some wearing silk shawls, holding up the show’s booklet around a lit brass lamp in front of a TSAA banner.',
   },
   {
     mediaOnly: true, file: 'charminar-group', w: 1440, h: 1080, focus: 80, clip: 4.5,
-    caption: 'Hyderabad Heritage Walk at Charminar, 14 April 2024',
+    caption: 'Hyderabad Heritage Walk at Charminar',
     alt: 'A large group of walkers, school students and artists on steps beneath a tall arch, holding a World Heritage Day 2024 banner.',
   },
   {
     mediaOnly: true, file: 'world-heritage-day-2024', w: 1280, h: 853,
-    caption: 'World Heritage Day programme, Salar Jung Museum, April 2024',
+    caption: 'World Heritage Day programme, Salar Jung Museum',
     alt: 'Guests and organisers standing in a row on stage in front of a banner with partner logos, with bouquets on the table.',
   },
   {
     mediaOnly: true, file: 'heritage-walk-artists', w: 1440, h: 1080, focus: 75, clip: 4.4,
-    caption: 'Gathering for the Hyderabad Heritage Walk, Charminar, April 2024',
+    caption: 'Gathering for the Hyderabad Heritage Walk, Charminar',
     alt: 'Walkers standing together beside a carved stone wall and lattice window, with a minaret and the city behind them.',
   },
   {
     file: 'museum-day-2024', w: 1920, h: 860,
-    caption: 'International Museum Day 2024, Salar Jung Museum',
+    caption: 'International Museum Day, Salar Jung Museum',
     alt: 'Artists and guests on stage beside an International Museum Day 2024 banner, with those in the front row holding certificates.',
   },
   {
     file: 'heritage-walk-2024', w: 1280, h: 853,
-    caption: 'Hyderabad Heritage Walk, Charminar to Chowmahalla, 14 April 2024',
+    caption: 'Hyderabad Heritage Walk, Charminar to Chowmahalla',
     alt: 'Artists and organisers in a palace courtyard, holding a World Heritage Day banner for the walk from Charminar to Chowmahalla.',
   },
   {
     file: 'art-design-2024', w: 1280, h: 854, focus: 0,
-    caption: 'Art + Design, World Heritage Day celebrations, Salar Jung Museum, 20 April 2024',
+    caption: 'Art + Design, World Heritage Day celebrations, Salar Jung Museum',
     alt: 'Collage from the Art + Design event: the poster, its launch on stage, a talk to a full hall, a guest trying a mixed reality headset, two people sketching, and Charminar.',
   },
   {
@@ -132,7 +132,7 @@ export const press = [
 // printed on the cuttings. They name the artists but don't mention TSAA, so the text doesn't either.
 export const musiWalk = {
   name: 'Musi River and Heritage Interface Walk',
-  text: 'On 27 April 2024, about 60 people walked along the Musi with ICOMOS India and the Deccan Heritage Academy Trust. Artists Laxmi Narayana and Ganesh were among them.',
+  text: 'About 60 people walked along the Musi with ICOMOS India and the Deccan Heritage Academy Trust. Artists Laxmi Narayana and Ganesh were among them.',
   cuttings: [
     {
       title: 'Over 60 people take part in Musi Walk',
@@ -227,44 +227,19 @@ export const artists = [
 })
 
 export const exhibition = {
-  name: '10th Annual TSAA Monsoon Art Exhibition and Sculptors Camp',
-  start: '2026-08-15',
-  startLabel: '15 August 2026',
+  name: 'TSAA Annual Art Exhibition and Sculptors Camp',
   venue: 'State Gallery of Art',
   locality: 'Madhapur, Hyderabad',
-  theme: 'Tactile form and regional heritage',
 }
 
-export const programmes = [
-  {
-    id: 'symposium',
-    name: 'Telangana Sculpture Symposium and Workshop',
-    text: 'A hands-on camp for working in stone and bronze.',
-    image: 'symposium',
-    alt: 'Engraving of two sculptors working on either side of a carved stone bust.',
-  },
-  {
-    id: 'heritage-walk',
-    name: 'Heritage Art Walk and Study Tour',
-    text: 'Visits to historic Kakatiya and Deccan sculpture, studied on site.',
-    image: 'heritage',
-    alt: 'Engraving of visitors walking between the carved halls of a stone temple.',
-  },
-  {
-    id: 'printmaking-workshop',
-    name: 'Annual Members Printmaking Workshop',
-    text: 'Members cut, ink and print together.',
-    image: 'printmaking',
-    alt: 'Engraving of two hands working on a print laid flat on a table.',
-  },
-  {
-    id: 'open-call',
-    name: 'Emerging Artist Open Call',
-    text: 'An invitation to artists at the start of their practice to show their work.',
-    image: 'gallery',
-    alt: 'Engraving of a group looking at paintings in a gallery.',
-  },
-]
+// The pictures for the `topics` below, in the Programmes section of the exhibitions page
+export const topicPrints = {
+  'hampi-residency': ['heritage', 'Engraving of visitors walking between the carved halls of a stone temple.'],
+  'annual-art-show': ['monsoon', 'Engraving of a gallery hung with paintings, with a bronze sculpture on a plinth.'],
+  'art-camps': ['symposium', 'Engraving of two sculptors working on either side of a carved stone bust.'],
+  volunteer: ['gallery', 'Engraving of a group looking at paintings in a gallery.'],
+  collaborate: ['printmaking', 'Engraving of two hands working on a print laid flat on a table.'],
+}
 
 export const mentorship = [
   {
@@ -288,35 +263,33 @@ export const objectives = [
   { name: 'Sustain working artists', text: 'Build an inclusive community that lasts.' },
 ]
 
-export const isPast = (event) => new Date(event.start) < new Date()
-
 // "A vibrant calendar" on the home page. Photos are from TSAA events; the panel and sketching
 // ones are cut from the Art + Design collage in public/hero.
 export const calendar = [
   {
     name: 'TSAA annual show',
-    text: 'The TSAA Monsoon Art Exhibition and Sculptors Camp, held every year in Hyderabad.',
+    text: 'The TSAA Annual Art Exhibition and Sculptors Camp, held every year in Hyderabad.',
     image: '/calendar/annual.webp', w: 720, h: 463,
     alt: 'Artists and guests, some wearing silk shawls, holding up the show’s booklet around a lit brass lamp in front of a TSAA banner.',
     link: 'View annual show', href: '/b/exhibitions/#exhibition',
   },
   {
     name: 'Curated shows at Salar Jung Museum',
-    text: 'Our Art Group Show brought 31 artists to the museum in April 2024.',
+    text: 'Our Art Group Show brought 31 artists to the museum.',
     image: '/calendar/curated.webp', w: 720, h: 463,
     alt: 'Artists and guests on stage beside an International Museum Day 2024 banner, with those in the front row holding certificates.',
     link: 'Explore the works', href: '/b/museum/',
   },
   {
     name: 'Heritage walks',
-    text: 'Walks with artists through historic places, such as Charminar to Chowmahalla in April 2024.',
+    text: 'Walks with artists through historic places, such as Charminar to Chowmahalla.',
     image: '/calendar/walk.webp', w: 720, h: 462,
     alt: 'A large group of walkers, school students and artists on steps beneath a tall arch, holding a World Heritage Day 2024 banner.',
-    link: 'See the walks', href: '/b/exhibitions/#heritage-walk',
+    link: 'See the walks', href: '/b/media/#photos',
   },
   {
     name: 'Panel discussions and art talks',
-    text: 'Artists and designers on heritage, with demonstrations of AR and VR art, at Art + Design 2024.',
+    text: 'Artists and designers on heritage, with demonstrations of AR and VR art, at Art + Design.',
     image: '/calendar/panel.webp', w: 440, h: 282,
     alt: 'A speaker at a lectern beside a seated panel on stage, seen from the audience.',
     link: 'See event photos', href: '/b/media/',
@@ -327,15 +300,16 @@ export const calendar = [
 // A co-founder appears once their profile in founders.js has a `quote`. Add leaders to the list as
 // { id, kind: 'From our leaders', quote, name, role }, and take B P Sarathy out once all six are in.
 // A co-founder's `voice` is their words about TSAA, approved by them. Without one, the quote from their profile is used.
-const cofounders = founders.map((f) => ({
-  id: f.id, kind: 'Co-founder’s thought', quote: f.voice ?? f.quote, name: f.name, role: f.office, tsaa: true,
-})).filter((v) => v.quote)
+const cofounders = ['kota-partha-saradhi', 'ganesh-kumar-malthurkar', 'hothi-baswaraj'].map((id) => founders.find((f) => f.id === id)).map((f) => ({
+  id: f.id, kind: 'Co-founder’s thought', quote: f.voice ?? f.quote, name: f.name, role: f.office, tsaa: true, face: `/founders/${f.id}-face.webp`,
+}))
 
-// `about` describes the person in our words, so it is shown without quotation marks
+// `about` describes the person in our words, so it is shown without quotation marks.
+// `face` is a small square photo, 256 pixels wide.
 export const voices = [
   // Name and award as in the 2017 Padma awards. The award is not part of the name.
-  { id: 'yadagiri-rao', kind: 'Leaders in the arts', about: 'A respected voice whose experience and contribution to the arts offer inspiration to the wider artistic community.', name: 'Aekka Yadagiri Rao', url: 'https://www.aekkayadagirirao.com/', role: 'Eminent sculptor, Padma Shri 2017' },
-  { id: 'sivanagi-reddy', kind: 'Leaders in the arts', about: 'A distinguished perspective on the importance of art history, heritage conservation, and the relationship between artistic practice and cultural identity.', name: 'Dr. E. Sivanagi Reddy', url: 'https://www.linkedin.com/in/dr-emani-sivanagi-reddy-a5087622b/', role: 'Eminent art historian' },
+  { id: 'yadagiri-rao', kind: 'Leaders in the arts', about: 'A respected voice whose experience and contribution to the arts offer inspiration to the wider artistic community.', name: 'Aekka Yadagiri Rao', face: '/voices/aekka-yadagiri-rao.webp', url: 'https://www.aekkayadagirirao.com/', role: 'Eminent sculptor, Padma Shri 2017' },
+  { id: 'sivanagi-reddy', kind: 'Leaders in the arts', about: 'A distinguished perspective on the importance of art history, heritage conservation, and the relationship between artistic practice and cultural identity.', name: 'Dr. E. Sivanagi Reddy', face: '/voices/sivanagi-reddy.webp', url: 'https://www.linkedin.com/in/dr-emani-sivanagi-reddy-a5087622b/', role: 'Eminent art historian' },
   ...cofounders,
 ]
 

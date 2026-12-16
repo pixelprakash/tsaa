@@ -31,7 +31,7 @@ export default function Home() {
         <li className="calendar-wide">
           <img src="/calendar/sketching.webp" alt={t('Two people standing side by side, drawing in sketchbooks.')} width="294" height="236" loading="lazy" decoding="async" />
           <h3>{t('Public participation and creative communities')}</h3>
-          <p>{t('Workshops, art camps and interactive art, such as the interactive canvas at Art + Design 2024.')}</p>
+          <p>{t('Workshops, art camps and interactive art, such as the interactive canvas at Art + Design.')}</p>
           <a className="button button-small button-light" href={to('/b/contact/')}>{t('Get involved')}</a>
         </li>
       </Calendar>
@@ -111,8 +111,11 @@ export default function Home() {
               <li key={v.id}>
                 <figure>
                   <h3>{t(v.kind)}</h3>
-                  {v.about ? <p className="voice-about">{t(v.about)}</p> : <blockquote><p>“{t(v.quote)}”</p></blockquote>}
-                  <figcaption><strong><VoiceName {...v} /></strong><br />{t(v.role)}{v.tsaa && ', TSAA'}</figcaption>
+                  <figcaption>
+                    <img src={v.face} alt="" width="256" height="256" loading="lazy" decoding="async" />
+                    <span><strong><VoiceName {...v} /></strong><br />{t(v.role)}{v.tsaa && ', TSAA'}</span>
+                  </figcaption>
+                  {v.about ? <p className="voice-text">{t(v.about)}</p> : <blockquote><p className="voice-text">“{t(v.quote)}”</p></blockquote>}
                 </figure>
               </li>
             ))}
@@ -130,10 +133,12 @@ function Words({ children }) {
   return children.split(' ').flatMap((word, i) => [i ? ' ' : '', <span key={i} style={{ '--i': i }}>{word}</span>])
 }
 
-// Co-founders lead to their profile here, others to their own site if they have one
+// Co-founders lead to their profile here, others to their own page if they have one.
+// The hint shows above the name on hover and keyboard focus.
 function VoiceName({ id, name, tsaa, url }) {
-  if (tsaa) return <a href={to(profilePath(id))}>{name}</a>
-  return url ? <Out href={url}>{name}</Out> : name
+  if (tsaa) return <a href={to(profilePath(id))} data-hint={t('View profile')}>{name}</a>
+  if (!url) return name
+  return <Out href={url} data-hint={t(url.includes('linkedin.com') ? 'Visit LinkedIn' : 'Visit portfolio')}>{name}</Out>
 }
 
 // Keeps each short sentence of a heading on one line where it fits

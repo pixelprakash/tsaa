@@ -84,7 +84,6 @@ export default function Museum() {
   }, [thumbOf])
 
   const here = works[stop - 1]
-  const [before, after] = t('{works} works by {artists} artists from the TSAA Art Group Show at Salar Jung Museum, Hyderabad, {dates}.', { works: works.length, artists: artistCount, dates: '|' }).split('|')
 
   return (
     <div className="museum">
@@ -107,7 +106,7 @@ export default function Museum() {
               <h1>{t('TSAA Gallery')}</h1>
               <p className="lead">{show.name}: {t(show.subtitle)}</p>
               <p>
-                {before}<time dateTime={show.start}>{t(show.dates)}</time>{after}
+                {t('{works} works by {artists} artists from the TSAA Art Group Show at Salar Jung Museum, Hyderabad.', { works: works.length, artists: artistCount })}
               </p>
             </div>
             <ol className="works">

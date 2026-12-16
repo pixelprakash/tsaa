@@ -11,7 +11,6 @@ export const show = {
   event: 'Art Group Show',
   venue: 'Salar Jung Museum',
   city: 'Hyderabad',
-  dates: '18 to 21 April 2024',
   start: '2024-04-18',
   end: '2024-04-21',
 }

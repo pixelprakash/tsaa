@@ -3,9 +3,9 @@ import { Bar, Reader } from './Reader.jsx'
 import { calendar, ecosystem, nav, partner, reel, site, video, videoEmbed } from './site.js'
 
 // Link to a social page or Art Community. Opens in a new tab, and tells screen readers so.
-export function Out({ href, className, children }) {
+export function Out({ href, children, ...rest }) {
   return (
-    <a className={className} href={href} target="_blank" rel="noopener">
+    <a {...rest} href={href} target="_blank" rel="noopener">
       {children}<span className="sr-only"> {t('(opens in a new tab)')}</span>
     </a>
   )
