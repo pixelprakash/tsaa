@@ -1,3 +1,4 @@
+import { Out } from '../components.jsx'
 import { founders, profilePath } from '../founders.js'
 import { lang, t, to } from '../i18n.js'
 import { titleOf, works } from '../museum.js'
@@ -65,7 +66,7 @@ export default function Founder({ founder }) {
       </div>
 
       {founder.sameAs.length > 0 && (
-        <p className="wrap"><a className="link" href={founder.sameAs[0]}>{t('View portfolio on Art Community')}</a></p>
+        <p className="wrap"><Out className="link" href={founder.sameAs[0]}>{t('View portfolio on Art Community')}</Out></p>
       )}
 
       <nav className="section wrap" aria-labelledby="others">

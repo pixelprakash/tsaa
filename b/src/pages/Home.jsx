@@ -1,7 +1,7 @@
-import { Partners, Print } from '../components.jsx'
+import { Interviews, Out, Partners, Player, Print, Rich } from '../components.jsx'
 import { lang, t, to } from '../i18n.js'
 import { artistCount, works } from '../museum.js'
-import { calendar, disciplines, exhibition, isPast, partner, photos, voices } from '../site.js'
+import { calendar, disciplines, exhibition, interviews, isPast, partner, photos, voices } from '../site.js'
 
 const strip = ['cultural-fusion', 'bull', 'beauty-of-traditional', 'temple'].map((id) => works.find((w) => w.id === id))
 
@@ -14,7 +14,7 @@ export default function Home() {
           <h1 id="hero-title"><Words>{t('Unveiling Creativity: A Celebration of Telangana’s Artistic Spirit')}</Words></h1>
           <p className="lead">{t('The Telangana Sculptors and Artists Association (TSAA) is a community of sculptors, painters, printmakers, photographers, visual artists and designers.')}</p>
           <p className="actions">
-            <a className="button button-light" href={partner.url}>{t('Artist directory')}</a>
+            <Out className="button button-light" href={partner.url}>{t('Artist directory')}</Out>
             <a className="button button-outline" href={to('/b/join/')}>{t('Join the association')}</a>
           </p>
         </div>
@@ -33,7 +33,7 @@ export default function Home() {
           <ul className="calendar-cards">
             {calendar.map((c) => (
               <li key={c.name}>
-                <img className={c.print && 'print'} src={c.image} alt={t(c.alt)} width={c.w} height={c.h} loading="lazy" decoding="async" />
+                <img src={c.image} alt={t(c.alt)} width={c.w} height={c.h} loading="lazy" decoding="async" />
                 <h3>{t(c.name)}</h3>
                 <p>{t(c.text)}</p>
                 <a className="button button-small button-light" href={to(c.href)}>{t(c.link)}</a>
@@ -67,7 +67,7 @@ export default function Home() {
           <p className="lead">{t('Guidance and mentorship from senior artists. Through peer mentorship, masterclasses and shared space, they help the next generation find their footing.')}</p>
           <p className="actions">
             <a className="button" href={to('/b/about/#mentorship')}>{t('How mentorship works')}</a>
-            <a className="button button-outline" href={partner.url}>{t('Visit Art Community')}</a>
+            <Out className="button button-outline" href={partner.url}>{t('Visit Art Community')}</Out>
           </p>
         </div>
         <Print name="symposium" alt={t('Engraving of two sculptors working on either side of a carved stone bust.')} width="1000" height="492" />
@@ -99,6 +99,16 @@ export default function Home() {
           {t('{works} works by {artists} artists, from our Art Group Show at Salar Jung Museum in April 2024.', { works: works.length, artists: artistCount })}
         </p>
         <a className="link" href={to('/b/museum/')}>{t('Enter the museum')}</a>
+      </section>
+
+      <section className="section wrap" aria-labelledby="interviews">
+        <h2 id="interviews">{t('Voice of Indian Art')}</h2>
+        <p className="lead interviews-intro">
+          <Rich text="Interviews with artists from across India, filmed at India Art Festival 2026 by our partner, <a>Art Community</a>." links={[partner.instagram]} />
+        </p>
+        <Interviews items={interviews.slice(0, 4)} />
+        <Player />
+        <a className="link" href={to('/b/media/#interviews')}>{t('Watch all the interviews')}</a>
       </section>
 
       <section className="voices" aria-labelledby="voices">

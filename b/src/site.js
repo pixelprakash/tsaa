@@ -11,6 +11,8 @@ export const site = {
   description:
     'A community of sculptors, painters, printmakers, photographers, visual artists and designers in Telangana, founded in 2017.',
   email: 'contact@tsaa.org.in',
+  // Invite to the TSAA General group. If it is ever reset, also replace public/images/whatsapp-group.webp.
+  whatsapp: 'https://chat.whatsapp.com/DxOTVIXAzd51ByjzK2xKU6?mode=gi_t',
   socials: [
     { name: 'Instagram', url: 'https://www.instagram.com/telanganasculptorsandartists/' },
     { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61557418710208' },
@@ -94,6 +96,19 @@ export const interviews = [
 ]
 export const reel = (id) => `https://www.instagram.com/reel/${id}/`
 
+// "Canvas Conversations": interviews by Ganesh Kumar Malthurkar on the Design With Tejj YouTube channel,
+// as embedded on ganeshmalthurkar.com/leadership. `id` is the YouTube id; covers are in public/interviews.
+export const conversations = [
+  { id: '8tuzGRR-bDc', name: 'Praveena Parepalli', topic: 'Art and emotions', minutes: 18, date: '2025-04-07' },
+  { id: '2Kq6CFdZfxE', name: 'Rajiv Malayil', topic: 'Art and late-blooming creativity', minutes: 19, date: '2025-04-12' },
+  { id: 'YH85lf4dzAc', name: 'Dr. Avani Rao Gandra', topic: 'Art, ecology and social change', minutes: 28, date: '2025-04-17' },
+  { id: '4TjZ22zmX4g', name: 'P Gnana, Gnani Arts', topic: 'Abstract art, and South Indian artists abroad', minutes: 14, date: '2025-04-23' },
+  { id: 'ifN90C9a7Po', name: 'Karan Singh', topic: 'Pichwai painting', minutes: 11, date: '2025-05-10' },
+  { id: 'oPT4Z_jNY3g', name: 'Yuvraj Patil', topic: 'Monks in charcoal', minutes: 12, date: '2025-05-18' },
+]
+export const video = (id) => `https://www.youtube.com/watch?v=${id}`
+export const videoEmbed = (id) => `https://www.youtube-nocookie.com/embed/${id}`
+
 export const press = [
   {
     title: 'This Hyderabad exhibition celebrated Basava through 30 years of art',
@@ -113,6 +128,40 @@ export const press = [
   },
 ]
 
+// Newspaper cuttings about one event. `meaning` translates a Telugu headline; dates and pages are as
+// printed on the cuttings. They name the artists but don't mention TSAA, so the text doesn't either.
+export const musiWalk = {
+  name: 'Musi River and Heritage Interface Walk',
+  text: 'On 27 April 2024, about 60 people walked along the Musi with ICOMOS India and the Deccan Heritage Academy Trust. Artists Laxmi Narayana and Ganesh were among them.',
+  cuttings: [
+    {
+      title: 'Over 60 people take part in Musi Walk',
+      source: 'Telangana Today', date: '2024-04-29', day: '29 April 2024', page: 2,
+      image: '/press/musi-walk-telangana-today.webp', w: 898, h: 1367,
+    },
+    {
+      title: 'పాతబస్తీలో మూసీనది వెంబడి హెరిటేజ్ వాక్', meaning: 'A heritage walk along the Musi in the Old City',
+      source: 'Vaartha', date: '2024-04-28', day: '28 April 2024', page: 2,
+      image: '/press/musi-walk-vaartha.webp', w: 1064, h: 739,
+    },
+    {
+      title: 'మూసీ రివర్... హెరిటేజ్ ఇంటర్ ఫేస్ వాక్', meaning: 'Musi River heritage interface walk',
+      source: 'Kalam Nigha', date: '2024-04-28', day: '28 April 2024', page: 8,
+      image: '/press/musi-walk-kalam-nigha.webp', w: 487, h: 957,
+    },
+    {
+      title: 'వారసత్వ సంపదను పరిరక్షించుకోవాలి', meaning: 'We must protect our heritage',
+      source: 'Praja Darbar', date: '2024-04-28', day: '28 April 2024', page: 2,
+      image: '/press/musi-walk-praja-darbar.webp', w: 1099, h: 740,
+    },
+    {
+      title: 'మూసీ నదితో హైదరాబాదీలకు విడదీయరాని బంధం', meaning: 'Hyderabadis’ unbreakable bond with the Musi',
+      source: 'Visalaandhra', date: '2024-04-27', day: '27 April 2024', page: 6,
+      image: '/press/musi-walk-visalaandhra.webp', w: 659, h: 1104,
+    },
+  ],
+}
+
 // Logos are from the cover of the 2024 Heritage Horizons booklet, except the State
 // Gallery's and Telangana Tourism's, from stategalleryofart.telangana.gov.in,
 // IIT Hyderabad's, from iith.ac.in, and Mindi Productions' and Creativee Community's, supplied as files.
@@ -125,7 +174,6 @@ export const ecosystem = [
   { name: 'ICOMOS India, Council on Monuments and Sites', logo: 'icomos-india', w: 600, h: 193 },
   { name: 'Deccan Heritage Academy Trust', logo: 'deccan-heritage-academy-trust', w: 226, h: 300 },
   { name: 'Indian Institute of Technology Hyderabad', logo: 'iit-hyderabad', w: 640, h: 190 },
-  { name: 'JBR Architecture College, Hyderabad', logo: 'jbr-architecture-college', w: 600, h: 100 },
   { name: 'Mindi Productions', logo: 'mindi-productions', w: 453, h: 229 },
   { name: 'Creativee Community', logo: 'creativee-community', w: 506, h: 182 },
 ]
@@ -246,15 +294,15 @@ export const calendar = [
   {
     name: 'TSAA annual show',
     text: 'The TSAA Monsoon Art Exhibition and Sculptors Camp, held every year in Hyderabad.',
-    image: '/images/gallery.webp', w: 1000, h: 497, print: true,
-    alt: 'Engraving of a group looking at paintings in a gallery.',
+    image: '/calendar/annual.webp', w: 720, h: 463,
+    alt: 'Artists and guests, some wearing silk shawls, holding up the show’s booklet around a lit brass lamp in front of a TSAA banner.',
     link: 'View annual show', href: '/b/exhibitions/',
   },
   {
     name: 'Curated shows at Salar Jung Museum',
     text: 'Our Art Group Show brought 31 artists to the museum in April 2024.',
-    image: '/calendar/curated.webp', w: 720, h: 462,
-    alt: 'Painting of three women in bright saris trying on jewellery beside a carved wooden chest.',
+    image: '/calendar/curated.webp', w: 720, h: 463,
+    alt: 'Artists and guests on stage beside an International Museum Day 2024 banner, with those in the front row holding certificates.',
     link: 'Explore the works', href: '/b/museum/',
   },
   {

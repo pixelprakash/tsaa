@@ -1,7 +1,7 @@
 import { founders, profilePath } from './founders.js'
 import { languages, plain, t, to } from './i18n.js'
 import { artistCount, show, works } from './museum.js'
-import { artists, exhibition, interviews, partner, photos, reel, site } from './site.js'
+import { artists, conversations, exhibition, interviews, partner, photos, reel, site, video, videoEmbed } from './site.js'
 
 const abs = (path) => new URL(path, site.url).href
 const orgId = abs('/#organization')
@@ -142,6 +142,11 @@ export const makePages = () => [
         '@type': 'VideoObject', name: `Voice of Indian Art: ${v.name}`, description: `Interview with ${v.name}, ${v.medium.toLowerCase()}, ${v.place}, filmed at India Art Festival 2026.`,
         thumbnailUrl: abs(`/interviews/${v.id}.webp`), uploadDate: v.date, url: reel(v.id), embedUrl: `${reel(v.id)}embed/`,
         publisher: { '@type': 'Organization', name: partner.name, url: partner.url },
+      })),
+      ...conversations.map((v) => ({
+        '@type': 'VideoObject', name: `Canvas Conversations: ${v.name}`, description: `Ganesh Kumar Malthurkar interviews ${v.name}. ${v.topic}.`,
+        thumbnailUrl: abs(`/interviews/${v.id}.webp`), uploadDate: v.date, duration: `PT${v.minutes}M`, url: video(v.id), embedUrl: videoEmbed(v.id),
+        publisher: { '@type': 'Organization', name: 'Design With Tejj', url: 'https://www.youtube.com/@DesignWithTejj' },
       })),
     ],
   },

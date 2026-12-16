@@ -16,22 +16,44 @@
       // Close the phone menu after a tap, including links to a section of the same page
       document.addEventListener('click', (e) => e.target.closest('#menu a')?.closest('#menu').hidePopover())
 
-      // Interviews play in a pop-up; Instagram loads only once someone presses play
+      // Interviews play in a pop-up; Instagram or YouTube loads only once someone presses play
       document.addEventListener('click', (e) => {
         const player = document.getElementById('player')
-        const link = e.target.closest('[data-reel]')
+        const link = e.target.closest('[data-embed]')
         if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
           e.preventDefault()
           const frame = document.createElement('iframe')
-          frame.src = `${link.href}embed/`
+          frame.src = link.dataset.embed
           frame.title = link.textContent
+          frame.referrerPolicy = 'strict-origin-when-cross-origin'
           frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
           player.querySelector('iframe')?.remove()
-          player.querySelector('.link').href = link.href
+          player.toggleAttribute('data-wide', 'wide' in link.dataset)
+          player.querySelectorAll('.link').forEach((a) => (a.href = link.href))
           player.append(frame)
           player.showModal()
           player.onclose = () => frame.remove()
         } else if (e.target === player || e.target.closest('[data-close-player]')) player.close()
+      })
+
+      // Media filter: the styles do the hiding; this goes back to the top of the list
+      document.addEventListener('change', (e) => {
+        const bar = e.target.closest('.media-filter')
+        if (!bar) return
+        e.target.closest('.chip').scrollIntoView({ block: 'nearest', inline: 'center' })
+        const top = bar.previousElementSibling.getBoundingClientRect().bottom + scrollY
+        if (scrollY > top) scrollTo({ top, behavior: 'instant' })
+      })
+
+      // The contact form opens the visitor's email app with their answers filled in; nothing is sent from here
+      document.addEventListener('submit', (e) => {
+        const form = e.target.closest('[data-contact]')
+        if (!form) return
+        e.preventDefault()
+        const answers = [...new FormData(form)].filter(([, v]) => v.trim()).map(([k, v]) => `${k}:${v.includes('\n') ? '\n' : ' '}${v.trim()}`)
+        location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(`${form.dataset.contact}: ${form.querySelector('[data-kind]').value}`)}&body=${encodeURIComponent(answers.join('\n').replace(/\r?\n/g, '\r\n'))}`
+        const status = form.querySelector('[role=status]')
+        status.textContent = status.dataset.sent
       })
 
       // Reads the page aloud with the device's own voices. Each sentence lights up as it is read.

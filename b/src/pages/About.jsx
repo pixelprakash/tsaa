@@ -1,4 +1,4 @@
-import { ArtistRow, PageHead, Partners } from '../components.jsx'
+import { ArtistRow, Out, PageHead, Partners } from '../components.jsx'
 import { t } from '../i18n.js'
 import { artists, mentorship, objectives, partner } from '../site.js'
 
@@ -28,7 +28,7 @@ export default function About() {
         <h2 id="partners">{t('Our partner, Art Community')}</h2>
         <div>
           <p className="lead">{t('Art Community is a directory of artists from across India. It hosts the portfolios of TSAA artists.')}</p>
-          <a className="link" href={partner.url}>{t('Visit artcommunity.in')}</a>
+          <Out className="link" href={partner.url}>{t('Visit artcommunity.in')}</Out>
         </div>
       </section>
       <Partners />
