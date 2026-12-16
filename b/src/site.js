@@ -324,19 +324,17 @@ export const calendar = [
 // "Voices of TSAA": planned as three co-founders, then three leaders. Real, sourced words only.
 // A co-founder appears once their profile in founders.js has a `quote`. Add leaders to the list as
 // { id, kind: 'From our leaders', quote, name, role }, and take B P Sarathy out once all six are in.
-const cofounders = founders.filter((f) => f.quote).map((f) => ({ id: f.id, kind: 'Co-founder’s thought', quote: f.quote, name: f.name, role: f.office, tsaa: true }))
+// A co-founder's `voice` is their words about TSAA, approved by them. Without one, the quote from their profile is used.
+const cofounders = founders.map((f) => ({
+  id: f.id, kind: 'Co-founder’s thought', quote: f.voice ?? f.quote, name: f.name, role: f.office, tsaa: true,
+})).filter((v) => v.quote)
 
-// Sample text that holds the empty places while the real quotes are collected. Not anyone's words, so it has
-// no names and shows only on the dev server, never in a build. Replace it, then delete this list.
-const samples = import.meta.env?.DEV ? [
-  { id: 's1', kind: 'Co-founder’s thought', quote: 'We started TSAA so that no artist in Telangana would have to work alone. A shared studio, a shared wall and an honest word from a senior can change a career.' },
-  { id: 's2', kind: 'From our leaders', quote: 'Our monuments were made by artists. When today’s artists walk through them, sketch them and talk about them, heritage becomes a living thing again.' },
-  { id: 's3', kind: 'From our leaders', quote: 'A museum comes alive when local artists feel it belongs to them. Working with TSAA brings new work, and new visitors, through the door.' },
-  { id: 's4', kind: 'From our leaders', quote: 'Young artists need more than talent. They need mentors, materials and a place to be seen, and TSAA is building all three.' },
-].map((v) => ({ ...v, name: 'Sample quote', role: 'Name and role to come' })) : []
-
-export const voices = samples.length ? [...cofounders, ...samples] : [
+// `about` describes the person in our words, so it is shown without quotation marks
+export const voices = [
   ...cofounders,
+  // Name and award as in the 2017 Padma awards. The award is not part of the name.
+  { id: 'yadagiri-rao', kind: 'Leaders in the arts', about: 'A respected voice whose experience and contribution to the arts offer inspiration to the wider artistic community.', name: 'Aekka Yadagiri Rao', role: 'Eminent sculptor, Padma Shri 2017' },
+  { id: 'sivanagi-reddy', kind: 'Leaders in the arts', about: 'A distinguished perspective on the importance of art history, heritage conservation, and the relationship between artistic practice and cultural identity.', name: 'Dr. E. Sivanagi Reddy', role: 'Eminent art historian' },
   // From the artist's biography in museum.js
   {
     id: 'artist', kind: 'From an exhibiting artist',

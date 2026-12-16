@@ -476,5 +476,11 @@ export default [
   ["Offer your time at our exhibitions, walks and workshops.", "మా ప్రదర్శనలు, నడకలు, కార్యశాలల్లో సహాయం చేయండి.", "हमारी प्रदर्शनियों, यात्राओं और कार्यशालाओं में हाथ बँटाएँ।"],
   ["Collaborative programmes", "ఉమ్మడి కార్యక్రమాలు", "साझा कार्यक्रम"],
   ["Plan an exhibition, workshop or walk with us, as an institution or a group.", "సంస్థగా లేదా బృందంగా మాతో కలిసి ప్రదర్శన, కార్యశాల లేదా నడకను రూపొందించండి.", "संस्था या समूह के रूप में हमारे साथ प्रदर्शनी, कार्यशाला या यात्रा की योजना बनाएँ।"],
-  ["From our leaders", "మా నాయకుల మాట", "हमारे मार्गदर्शकों से"],
+  ["Art must connect with people and nature. By creating platforms for artists to share their stories, processes, and ideas, we can strengthen public awareness and appreciation of Indian art.", "కళ ప్రజలతో, ప్రకృతితో మమేకం కావాలి. కళాకారులు తమ కథలను, సృజన ప్రక్రియలను, ఆలోచనలను పంచుకునే వేదికలను కల్పించడం ద్వారా భారతీయ కళపై ప్రజల్లో అవగాహనను, ఆదరణను పెంచగలం.", "कला को लोगों और प्रकृति से जुड़ना चाहिए। कलाकारों को अपनी कहानियाँ, प्रक्रियाएँ और विचार साझा करने के मंच देकर हम भारतीय कला के प्रति लोगों की जागरूकता और सराहना बढ़ा सकते हैं।"],
+  ["TSAA’s collective vision is rooted in creating a strong platform for artists, encouraging creative exchange and strengthening the professional art community.", "కళాకారులకు బలమైన వేదికను నిర్మించడం, సృజనాత్మక ఆదానప్రదానాలను ప్రోత్సహించడం, వృత్తిపరమైన కళాకారుల సమాజాన్ని బలోపేతం చేయడమే TSAA సమష్టి దార్శనికతకు మూలం.", "TSAA की सामूहिक दृष्टि कलाकारों के लिए एक मज़बूत मंच बनाने, रचनात्मक आदान-प्रदान को प्रोत्साहित करने और पेशेवर कला समुदाय को सशक्त करने में निहित है।"],
+  ["Leaders in the arts", "కళారంగ ప్రముఖులు", "कला जगत की हस्तियाँ"],
+  ["A respected voice whose experience and contribution to the arts offer inspiration to the wider artistic community.", "అనుభవంతో, కళలకు చేసిన సేవతో విస్తృత కళాకారుల సమాజానికి స్ఫూర్తినిస్తున్న గౌరవనీయ స్వరం.", "एक सम्मानित स्वर, जिनका अनुभव और कला में योगदान व्यापक कलाकार समुदाय को प्रेरणा देता है।"],
+  ["Eminent sculptor, Padma Shri 2017", "ప్రముఖ శిల్పి, పద్మశ్రీ 2017", "प्रख्यात मूर्तिकार, पद्म श्री 2017"],
+  ["A distinguished perspective on the importance of art history, heritage conservation, and the relationship between artistic practice and cultural identity.", "కళా చరిత్ర, వారసత్వ పరిరక్షణ ప్రాముఖ్యతపై, కళా సాధనకు సాంస్కృతిక గుర్తింపుకు ఉన్న సంబంధంపై విశిష్ట దృక్పథం.", "कला इतिहास और विरासत संरक्षण के महत्व पर, और कला साधना तथा सांस्कृतिक पहचान के संबंध पर एक विशिष्ट दृष्टिकोण।"],
+  ["Eminent art historian", "ప్రముఖ కళా చరిత్రకారులు", "प्रख्यात कला इतिहासकार"],
 ]

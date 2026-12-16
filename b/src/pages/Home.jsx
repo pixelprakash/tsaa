@@ -124,7 +124,7 @@ export default function Home() {
               <li key={v.id}>
                 <figure>
                   <h3>{t(v.kind)}</h3>
-                  <blockquote><p>“{t(v.quote)}”</p></blockquote>
+                  {v.about ? <p className="voice-about">{t(v.about)}</p> : <blockquote><p>“{t(v.quote)}”</p></blockquote>}
                   <figcaption><strong>{v.tsaa ? <a href={to(profilePath(v.id))}>{v.name}</a> : v.name}</strong><br />{t(v.role)}{v.tsaa && ', TSAA'}</figcaption>
                 </figure>
               </li>
