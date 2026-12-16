@@ -1,8 +1,8 @@
 import { Interviews, Out, Partners, Player, Print, Rich } from '../components.jsx'
 import { profilePath } from '../founders.js'
-import { lang, t, to } from '../i18n.js'
+import { t, to } from '../i18n.js'
 import { works } from '../museum.js'
-import { calendar, disciplines, interviews, partner, photos, site, topics, voices } from '../site.js'
+import { calendar, interviews, partner, photos, topics, voices } from '../site.js'
 
 const strip = ['cultural-fusion', 'bull', 'beauty-of-traditional', 'temple'].map((id) => works.find((w) => w.id === id))
 
@@ -49,6 +49,8 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Hidden for now: What our artists make, and Nurturing emerging talents. To bring them back, remove this
+          comment and add disciplines and site to the site.js import, and lang to the i18n.js import.
       <section className="section wrap" aria-labelledby="disciplines">
         <h2 id="disciplines">{t('What our artists make')}</h2>
         <ul className="disciplines">
@@ -71,6 +73,7 @@ export default function Home() {
         </div>
         <Print name="symposium" alt={t('Engraving of two sculptors working on either side of a carved stone bust.')} width="1000" height="492" />
       </section>
+      */}
 
       <section className="dark" aria-labelledby="involved">
         <div className="wrap exhibition">
