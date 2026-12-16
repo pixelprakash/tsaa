@@ -514,6 +514,7 @@ body:has(.player[open]) { overflow: hidden; }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; }
 .bar :focus-visible { outline-color: var(--paper); outline-offset: -4px; }
 .listen { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin-left: -0.5rem; padding: 0 0.5rem; border: 0; background: none; color: inherit; font: 500 0.9375rem var(--sans); cursor: pointer; }
+.listen[data-on] .start, .listen:not([data-on]) .end { display: none; }
 .languages { display: flex; margin: 0 -0.625rem 0 auto; }
 .languages a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.625rem; font-size: 0.9375rem; line-height: 1.4; text-decoration: none; }
 .languages a:hover, .listen:hover span { text-decoration: underline; text-underline-offset: 0.3em; }
@@ -893,3 +894,57 @@ p { line-height: 1.65; }
 .profile-contact a { display: inline-block; padding-block: 0.375rem; font-size: 1.125rem; overflow-wrap: anywhere; }
 /* A pale green behind the yellow interview covers on the home page */
 .tint { background: #e6efea; }
+/* Five news cards: two large, then three */
+@media (min-width: 801px) {
+  .stories { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .stories li { grid-column: span 2; }
+  .stories li:nth-child(-n + 2) { grid-column: span 3; }
+  .stories li:nth-child(-n + 2) img { aspect-ratio: 16 / 9; }
+}
+.stories h3:lang(te) { line-height: 1.5; letter-spacing: 0; }
+.stories img[alt=""] { object-position: left top; } /* cuttings: keep the start of the headline in view */
+/* A co-founder's own works: even rows on wide screens, as many as fit side by side on phones */
+.sculptures { --gap: clamp(0.75rem, 2vw, 1.5rem); display: flex; flex-wrap: wrap; align-items: start; gap: var(--gap); margin-block: var(--rest) 2.5rem; }
+.sculptures li { flex: calc(var(--ratio) * 10) 1 calc(var(--ratio) * 8.5rem); }
+.sculptures img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.sculptures p { margin-top: 0.75rem; }
+@media (min-width: 700px) { .sculptures li { flex: none; width: calc((100% - var(--gaps) * var(--gap)) * var(--share) - 0.1px); } }
+
+/* Works on a profile open in a slideshow over the whole screen */
+.enlarge { position: relative; display: block; width: fit-content; cursor: zoom-in; }
+.sculptures .enlarge { width: auto; }
+.enlarge img { transition: filter 0.2s; }
+.enlarge:hover img { filter: brightness(1.06); }
+.enlarge svg { position: absolute; right: 0.625rem; bottom: 0.625rem; box-sizing: content-box; width: 1rem; height: 1rem; padding: 0.4375rem; border-radius: 50%; background: rgb(11 59 46 / 0.85); color: var(--paper); transition: scale 0.2s; }
+.enlarge:hover svg { scale: 1.15; }
+.slides { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--paper); overflow: hidden; }
+.slides[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.slides::backdrop { background: #071a14; }
+.slides[open]::backdrop { animation: slides-in 0.3s ease-out; }
+.slides[data-closing]::backdrop { opacity: 0; transition: opacity 0.32s; }
+.slides[data-closing] :is(.slides-bar, .slides-close) { opacity: 0; }
+@keyframes slides-in { from { opacity: 0; } }
+.slides :focus-visible { outline-color: var(--tangedu); }
+.slides-stage { display: grid; place-items: center; min-height: 0; padding: 5rem clamp(1rem, 4vw, 4rem) 1rem; --fit: calc(100dvh - 11.5rem); touch-action: pan-y pinch-zoom; }
+/* small photographs are enlarged to twice their size at most, so they stay clear */
+.slides-stage img { display: block; width: min(100%, var(--fit) * var(--ratio), var(--natural) * 2); height: auto; border-radius: 6px; user-select: none; }
+.slides-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5.5rem; padding: 0.75rem clamp(1rem, 4vw, 4rem) calc(1rem + env(safe-area-inset-bottom)); }
+.slides-bar p { display: grid; gap: 0.125rem; }
+.slides-bar b { font: 400 1.25rem/1.3 var(--serif); }
+.slides-bar p span { color: var(--mist); font-variant-numeric: tabular-nums; }
+.slides-bar div { display: flex; gap: 0.625rem; }
+.slides-bar button { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 1px solid var(--mist); border-radius: 50%; background: none; color: var(--paper); cursor: pointer; }
+.slides-bar div[hidden], .slides[data-playing] .play, .slides:not([data-playing]) .pause { display: none; }
+.slides-bar button:hover { background: var(--paper); color: var(--leaf); }
+.slides-close { position: absolute; z-index: 1; top: 1rem; right: clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 0.5rem; height: 3rem; padding-inline: 1rem 1.25rem; border: 1px solid var(--mist); border-radius: 99px; background: #071a14; color: var(--paper); font: 500 1rem var(--sans); cursor: pointer; }
+.slides-close:hover { background: var(--paper); color: var(--leaf); }
+body:has(.slides[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .slides[open]::backdrop { animation: none; } .enlarge :is(img, svg) { transition: none; } }
+@media print { .enlarge svg { display: none; } }
+/* A phone held sideways: the controls move beside the picture */
+@media (max-height: 500px) and (orientation: landscape) {
+  .slides[open] { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 12.5rem; }
+  .slides-stage { padding: 0.75rem 0 0.75rem 1rem; --fit: calc(100dvh - 1.5rem); }
+  .slides-bar { flex-direction: column; align-items: end; justify-content: end; padding: 5rem 1rem 1rem; text-align: right; }
+  .slides-close { right: 1rem; }
+}

@@ -15,18 +15,47 @@ export const founders = [
     museumName: 'Partha Saradhi Kota',
     office: 'Co-founder and President',
     voice: 'Art must connect with people and nature. By creating platforms for artists to share their stories, processes, and ideas, we can strengthen public awareness and appreciation of Indian art.',
-    tagline: 'Sculptor | Visual Artist | Cultural Explorer | Environmental Advocate',
+    tagline: 'Sculptor | Visual Artist | Overland Explorer | Cultural Researcher | Environmental Advocate | Co-founder, TSAA',
     craft: 'Sculptor',
     portrait: { w: 480, h: 609, alt: 'Portrait of Kota Parthasaradhi with his sculpture Yodha behind him.' },
     summary: 'Sculptor, activist and nature explorer, recognised for his works “Yodha” and the series “Our Tribes”.',
     about: [
-      'Kota Parthasaradhi is an Indian sculptor, visual artist, and cultural explorer whose artistic journey spans several decades. He holds a Bachelor of Fine Arts in Sculpture from Jawaharlal Nehru Technological University (JNTU), Hyderabad, and a Master of Fine Arts in Sculpture from the University of Mysore, Karnataka. He was awarded the JNTU Gold Medal for his undergraduate studies.',
-      'He is a co-founder of the Telangana Sculptors and Artists Association, an organisation committed to supporting artists, promoting sculpture, and strengthening the visual arts community in Telangana.',
-      'His artistic practice encompasses traditional and contemporary sculptural approaches, with a particular interest in material exploration, form, texture, and the relationship between art, culture, and society. His participation in numerous national art exhibitions, sculpture camps, and workshops has contributed to his evolving artistic vision. His works have found places in institutional, corporate, and private collections, including Jawaharlal Nehru Technological University; the South Central Zone Cultural Centre, Nagpur; and other national and international collections.',
-      'Beyond his studio practice, Parthasaradhi is deeply interested in India’s indigenous cultures, tribal communities, traditional knowledge systems, and their relationship with the natural environment. His ongoing explorations involve documenting and interpreting the cultural identities, traditions, and ways of life of indigenous communities through sculpture.',
-      'An avid motorcycle traveller, he journeys across India’s diverse geographical and cultural landscapes, engaging with local communities, studying their traditions, and experiencing their relationship with nature. These journeys have become an extension of his artistic research, providing new perspectives, subjects, and inspiration for his sculptural practice.',
-      'His interests also extend to environmental conservation, sustainable living, eco-cultural tourism, and the preservation of indigenous heritage. Through his artistic and social initiatives, he seeks to create meaningful connections between art, people, culture, and the environment.',
-      'Parthasaradhi believes that art is not merely an expression of individual creativity but also a powerful medium for documenting cultural memory, celebrating human diversity, and creating awareness about our shared responsibility towards nature and future generations.',
+      'Kota Parthasaradhi is an accomplished sculptor and visual artist with an MFA in Sculpture from the University of Mysore and a BFA from JNTU, Hyderabad, where he received the Gold Medal.',
+      'His sculptural practice explores material, form, texture and the connections between art, culture and society. His works have been exhibited nationally and are held in institutional, corporate and private collections.',
+      'A passionate cultural explorer and motorcycle traveller, he documents India’s indigenous communities, traditional knowledge and relationship with nature. His interests in tribal heritage, environmental conservation and sustainable living deeply inform his artistic practice. As co-founder of TSAA, he is committed to strengthening the artistic community and promoting visual arts in Telangana.',
+    ],
+    // His own photographs, in rows as they hang on a wide screen. Only “Yodha” has come with a title.
+    works: [
+      [
+        { id: 'warrior-wood-metal', w: 680, h: 1018, title: 'Yodha', alt: 'Warrior’s head carved in wood, wearing a dark metal helmet, chains and shoulder armour, photographed outdoors.' },
+        { id: 'pair-pipe', w: 427, h: 640, alt: 'Two wooden figures standing side by side, joined at the shoulders by a steel pipe that forms their arms.' },
+        { id: 'pair-pipe-detail', w: 640, h: 424, alt: 'Close view of the two wooden heads, with round metal eyes, above the steel pipe.' },
+        { id: 'figure-wood-chains', w: 427, h: 640, alt: 'Standing wooden figure of a man with chains around his neck, hands and feet.' },
+      ],
+      [
+        { id: 'figure-slate-chains', w: 706, h: 436, alt: 'Reddish figure lying face down on a slate covered in Hindi writing, its hands and feet chained to iron rings.' },
+        { id: 'raised-arms-relief', w: 539, h: 356, alt: 'Clay relief of seven figures in a row with open mouths and raised arms.' },
+      ],
+      [
+        { id: 'pair-log-front', w: 539, h: 806, alt: 'Two wooden figures with metal arms standing close together in front of a hollowed, rough tree trunk.' },
+        { id: 'pair-log-side', w: 539, h: 806, alt: 'The same two figures and tree trunk seen from the side.' },
+        { id: 'woman-terracotta-earrings', w: 1037, h: 1030, alt: 'Framed clay relief of a woman’s face under a head covering, with large earrings and a heavy necklace.' },
+        { id: 'woman-terracotta-necklaces', w: 706, h: 688, alt: 'Framed clay relief of a woman’s face under a head covering, with a forehead ornament and many necklaces.' },
+      ],
+      [
+        { id: 'beetle-wood-top', w: 448, h: 402, alt: 'Polished wooden beetle with thin metal legs and curved black jaws, seen from above.' },
+        { id: 'beetle-wood-side', w: 566, h: 425, alt: 'The same wooden beetle seen from the front, showing its round black eyes.' },
+        { id: 'insect-stone', w: 706, h: 500, alt: 'Blue-grey stone insect with large black eyes and a row of short metal legs, on a black background.' },
+      ],
+      [
+        { id: 'insect-steel-lawn', w: 706, h: 527, alt: 'Giant metal insect on long bent legs, standing on a green lawn with buildings behind.' },
+        { id: 'insect-steel-head', w: 704, h: 937, alt: 'The head of a giant metal insect seen from below, filled with rounded tanks and metal parts.' },
+        { id: 'insect-stone-broken', w: 706, h: 449, alt: 'Pale stone insect in two parts with a jagged gap between them, lying on a slab outdoors.' },
+      ],
+      [
+        { id: 'herdsman-cattle', w: 638, h: 289, alt: 'Wooden herdsman with a staff and five cattle, set on a long piece of rough, dark timber.' },
+        { id: 'carving-stone', w: 706, h: 932, alt: 'A sculptor in a red shirt bending over a large block of stone, carving it with a hammer and chisel.' },
+      ],
     ],
     sections: [
       {

@@ -1,15 +1,18 @@
 import { languages, lang, t, to } from './i18n.js'
 
-// Strip above the header: listen to the page, and change language
+// Strip above the header: listen to the page, and change language. While the page is being read, the
+// script in index.html marks the button with data-on and it becomes Stop.
 export function Bar({ path }) {
   return (
     <div className="bar">
       <div className="wrap">
         <button className="listen js-only" type="button" data-listen="">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round" />
+            <path className="start" d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round" />
+            <rect className="end" x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor" />
           </svg>
-          <span>{t('Listen')}<span className="sr-only"> {t('to this page')}</span></span>
+          <span className="start">{t('Listen')}<span className="sr-only"> {t('to this page')}</span></span>
+          <span className="end">{t('Stop')}</span>
         </button>
         <nav className="languages" aria-label={t('Language')}>
           {languages.map((l) => (

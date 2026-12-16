@@ -38,6 +38,108 @@
         } else if (e.target === player || e.target.closest('[data-close-player]')) player.close()
       })
 
+      // Works on a profile: the pictures open one at a time over the whole screen
+      {
+        const ease = 'cubic-bezier(0.22, 1, 0.36, 1)'
+        const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+        let links = [], at = 0, image, timer, closing, touch
+        const box = () => document.getElementById('slides')
+        const thumb = () => links[at].querySelector('img')
+        // Where the small picture is, as seen from the large one
+        const home = () => {
+          const from = thumb().getBoundingClientRect()
+          const to = image.getBoundingClientRect()
+          return `translate(${from.left + from.width / 2 - to.left - to.width / 2}px, ${from.top + from.height / 2 - to.top - to.height / 2}px) scale(${from.width / to.width})`
+        }
+        const picture = (link) => {
+          const small = link.querySelector('img')
+          const img = new Image(small.getAttribute('width'), small.getAttribute('height'))
+          img.style.setProperty('--ratio', img.width / img.height)
+          img.style.setProperty('--natural', `${img.width}px`)
+          img.draggable = false
+          img.alt = small.alt
+          img.src = link.href
+          return img
+        }
+        const show = (i) => {
+          at = (i + links.length) % links.length
+          image = picture(links[at])
+          box().querySelector('.slides-stage').replaceChildren(image)
+          const words = box().querySelector('.slides-bar p')
+          const part = (tag, text) => Object.assign(document.createElement(tag), { textContent: text })
+          const name = links[at].parentElement.querySelector('p')?.textContent
+          words.replaceChildren(
+            ...(name ? [part('b', name)] : []),
+            ...(links.length > 1 ? [part('span', words.dataset.count.replace('{n}', at + 1).replace('{total}', links.length))] : []),
+            Object.assign(part('span', ` ${image.alt}`), { className: 'sr-only' }),
+          )
+          // Have the next one ready
+          if (links.length > 1) new Image().src = links[(at + 1) % links.length].href
+        }
+        const turn = (move) => {
+          if (links.length < 2 || closing) return
+          show(at + move)
+          if (!calm()) image.animate([{ transform: `translateX(${move * 60}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: ease })
+          if (timer) play(true)
+        }
+        const play = (on) => {
+          clearTimeout(timer)
+          timer = on ? setTimeout(() => turn(1), 4500) : 0
+          const button = box().querySelector('[data-turn=play]')
+          box().toggleAttribute('data-playing', on)
+          button.setAttribute('aria-label', on ? button.dataset.pause : button.dataset.play)
+          box().querySelector('.slides-bar p').setAttribute('aria-live', on ? 'off' : 'polite')
+        }
+        const open = (link) => {
+          links = [...document.querySelectorAll('.enlarge')]
+          closing = false
+          box().querySelector('.slides-bar div').hidden = links.length < 2
+          show(links.indexOf(link))
+          box().showModal()
+          if (!calm()) image.animate([{ transform: home() }, { transform: 'none' }], { duration: 480, easing: ease })
+        }
+        const close = async () => {
+          if (closing) return
+          closing = true
+          play(false)
+          thumb().scrollIntoView({ block: 'nearest', behavior: 'instant' })
+          if (!calm()) {
+            box().dataset.closing = ''
+            await image.animate([{ transform: 'none' }, { transform: home() }], { duration: 320, easing: ease, fill: 'forwards' }).finished.catch(() => {})
+          }
+          box().close()
+          delete box().dataset.closing
+          links[at].focus({ preventScroll: true })
+        }
+        document.addEventListener('click', (e) => {
+          const link = e.target.closest('.enlarge')
+          if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); return open(link) }
+          const to = e.target.closest('[data-turn]')?.dataset.turn
+          // With a mouse, clicking beside the picture closes it; a tap there may end a swipe
+          if (to === 'close' || (e.target.matches('.slides-stage') && matchMedia('(hover: hover)').matches)) close()
+          else if (to === 'play') play(!timer)
+          else if (to) turn(Number(to))
+        })
+        document.addEventListener('keydown', (e) => {
+          if (!box()?.open || e.altKey || e.metaKey || e.ctrlKey) return
+          const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+          if (move) { e.preventDefault(); turn(move) }
+          if (e.key === 'Escape') { e.preventDefault(); close() }
+        })
+        // The phone's back gesture asks the dialog to close
+        document.addEventListener('cancel', (e) => { if (e.target === box()) { e.preventDefault(); close() } }, true)
+        document.addEventListener('touchstart', (e) => {
+          touch = e.touches.length === 1 && e.target.closest('.slides-stage') ? e.touches[0] : null
+        }, { passive: true })
+        document.addEventListener('touchend', (e) => {
+          if (!touch || (window.visualViewport?.scale ?? 1) > 1.05) return
+          const x = e.changedTouches[0].clientX - touch.clientX
+          const y = e.changedTouches[0].clientY - touch.clientY
+          touch = null
+          if (Math.abs(x) > 48 && Math.abs(x) > Math.abs(y) * 1.5) turn(x < 0 ? 1 : -1)
+        })
+      }
+
       // Media filter: the styles do the hiding; this goes back to the top of the list
       document.addEventListener('change', (e) => {
         const bar = e.target.closest('.media-filter')
@@ -131,7 +233,9 @@
           button.setAttribute('aria-label', playing ? button.dataset.pause : button.dataset.play)
         }
         const pause = () => { turn++; clearTimeout(late); speech?.cancel(); show(false) }
-        const stop = () => { pause(); light(null); at = 0; $('#reader').hidden = true; $('[data-listen]').focus() }
+        // The Listen button is Stop for as long as the player is open
+        const opened = (on) => { $('#reader').hidden = !on; $('[data-listen]').toggleAttribute('data-on', on) }
+        const stop = () => { pause(); light(null); at = 0; opened(false); $('[data-listen]').focus({ preventScroll: true }) }
         // `turn` makes the endings of cancelled sentences count for nothing
         const speak = () => {
           const mine = ++turn
@@ -171,9 +275,10 @@
         const start = async () => {
           const box = $('#reader')
           const note = $('.reader-note')
-          box.hidden = false
+          opened(true)
           note.textContent = ''
           if (speech) await ready()
+          if (box.hidden) return // stopped while the voices were loading
           const kinds = ['female', 'male'].filter((k) => voices[k])
           box.querySelector('fieldset').hidden = !kinds.length
           $('.reader-play').hidden = !kinds.length && !voices.any
@@ -188,6 +293,7 @@
           // The museum's written descriptions are in its list view
           const list = $('.view-switch input[value="list"]')
           if (list && !list.checked) { list.click(); await new Promise((r) => setTimeout(r, 300)) }
+          if (box.hidden) return
           parts = collect()
           at = 0
           speak()
@@ -196,7 +302,7 @@
 
         document.addEventListener('click', (e) => {
           const action = e.target.closest('[data-reader]')?.dataset.reader
-          if (e.target.closest('[data-listen]')) start()
+          if (e.target.closest('[data-listen]')) $('#reader').hidden ? start() : stop()
           else if (action === 'stop') stop()
           else if (action === 'play') $('#reader').hasAttribute('data-playing') ? pause() : speak()
         })

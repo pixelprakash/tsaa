@@ -1,13 +1,13 @@
 import { Cuttings, Conversations, Interviews, Lead, Out, PageHead, Player } from '../components.jsx'
-import { t } from '../i18n.js'
-import { conversations, interviews, mediaPhotos, musiWalk, partner, press } from '../site.js'
+import { lang, t } from '../i18n.js'
+import { conversations, interviews, mediaPhotos, musiWalk, news, partner } from '../site.js'
 
 // Each section below is marked with one of these; the rules in index.css hide the others
 const kinds = [
   ['all', 'All', null],
   ['videos', 'Video Interviews', interviews.length + conversations.length],
   ['photos', 'Photos & Events', mediaPhotos.length],
-  ['news', 'News & Publications', press.length + musiWalk.cuttings.length],
+  ['news', 'News & Publications', news.length + musiWalk.cuttings.length],
 ]
 
 export default function Media() {
@@ -82,13 +82,14 @@ export default function Media() {
           'This section brings together external media references and publications that document the association’s work and its engagement with the wider art and heritage community.',
         ]} />
         <ul className="stories">
-          {press.map((a) => {
+          {news.map((a) => {
             const image = a.photo ?? a.clipping
             return (
               <li key={a.url}>
-                <img src={image.src} alt={t(image.alt)} width={image.w} height={image.h} loading="lazy" decoding="async" />
+                <img src={image.src} alt={image.alt ? t(image.alt) : ''} width={image.w} height={image.h} loading="lazy" decoding="async" />
                 <p className="quiet">{a.source}<br /><time dateTime={a.date}>{t(a.day)}</time></p>
-                <h3>{a.title}</h3>
+                <h3 lang={a.meaning && 'te'}>{a.title}</h3>
+                {a.meaning && lang !== 'te' && <p>{t(a.meaning)}</p>}
                 {a.text && <p>{t(a.text)}</p>}
                 <Out className="link" href={a.url}>{t('Read the Article')}<span className="sr-only">: {a.title}</span></Out>
               </li>

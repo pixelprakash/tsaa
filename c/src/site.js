@@ -153,12 +153,12 @@ export const founderCuttings = {
     {
       title: 'స్టేట్ ఆర్ట్ గ్యాలరీలో శిల్పకళా ప్రదర్శన', meaning: 'Sculpture exhibition at the State Art Gallery',
       source: 'Vaartha', date: '2026-07-28', day: '28 July 2026',
-      image: '/press/basava-vaartha.webp', w: 895, h: 1030,
+      image: '/press/basava-vaartha.webp', w: 895, h: 1030, onMedia: true,
     },
     {
       title: 'Artist shows Basava’s cultural role',
       source: 'Deccan Chronicle', date: '2026-07-26', day: '26 July 2026',
-      image: '/press/basava-deccan-chronicle.webp', w: 704, h: 428,
+      image: '/press/basava-deccan-chronicle.webp', w: 704, h: 428, onMedia: true,
     },
     {
       title: 'సమాజానికి కళలే ప్రేరణ', meaning: 'The arts inspire society',
@@ -172,6 +172,12 @@ export const founderCuttings = {
     },
   ],
 }
+
+// TSAA in the News on the Media page: the articles above, and the cuttings marked `onMedia`, newest first
+export const news = [
+  ...press,
+  ...Object.values(founderCuttings).flat().filter((c) => c.onMedia).map((c) => ({ ...c, url: c.image, photo: { src: c.image, w: c.w, h: c.h } })),
+].sort((a, b) => b.date.localeCompare(a.date))
 
 // Newspaper cuttings about one event. `meaning` translates a Telugu headline; dates and pages are as
 // printed on the cuttings. They name the artists but don't mention TSAA, so the text doesn't either.
