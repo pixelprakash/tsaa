@@ -7,8 +7,6 @@ export default function Exhibitions() {
     <>
       <PageHead title="Creating Spaces for Art. Bringing Artists Together." text={[
         'Exhibitions and creative gatherings are essential to the life of an artistic community. They allow artists to share their work, exchange ideas, discover new perspectives and connect with audiences.',
-        'Since its establishment in 2017, TSAA has been creating platforms for artistic presentation, creative interaction and cultural engagement through exhibitions, sculptors’ camps, curated shows, heritage walks and discussions.',
-        'Explore the association’s activities and discover opportunities to participate, collaborate and experience art.',
       ]} />
       <section className="dark" aria-labelledby="exhibition">
         <div className="wrap exhibition">
@@ -17,8 +15,6 @@ export default function Exhibitions() {
             <h2 id="exhibition">{t('TSAA Annual Art Exhibition')}</h2>
             <Lead text={[
               'The TSAA Annual Art Exhibition and Sculptors Camp brings together artists and sculptors to celebrate creative practice, artistic diversity and the spirit of collaboration.',
-              'The exhibition offers a platform for artists to present their work across different mediums and disciplines, while the sculptors camp encourages hands-on creative engagement, experimentation and exchange of ideas.',
-              'Together, these initiatives create opportunities for artistic visibility, interaction and community building.',
             ]} />
             <dl className="facts">
               <div><dt>{t('Venue')}</dt><dd>{t(exhibition.venue)}, {t(exhibition.locality)}</dd></div>
@@ -26,16 +22,14 @@ export default function Exhibitions() {
             </dl>
             <p className="actions">
               <a className="button button-light" href={to('/contact/#annual-art-show')}>{t('Enquire About Participation')}</a>
-              <a className="button button-outline" href={to('/media/#photos')}>{t('View Exhibition Archive')}</a>
             </p>
           </div>
         </div>
       </section>
       <Feature id="curated" photo="museum-day-2024" title="Curated Exhibitions: Connecting Art, Artists and Audiences" link="Explore Heritage Horizons" href="/museum/" text={[
-        'TSAA’s curated exhibitions bring together artists and creative expressions within thoughtfully developed exhibition contexts. By creating opportunities to present diverse artistic practices in cultural spaces, these exhibitions encourage dialogue between artists, artworks, institutions and audiences.',
         'One of the featured initiatives is the TSAA Art Group Show at Salar Jung Museum, Hyderabad, presented as Heritage Horizons: A Celebration of Artistic Expressions. The exhibition brought together 33 works by 31 artists, reflecting a range of artistic approaches, themes and mediums.',
       ]}>
-        <p className="quiet">{t('Curated by Ganesh Kumar Malthurkar and Dr. Hothi Baswaraj.')}</p>
+        <p className="quiet">{t('Curated by Ganesh Kumar Malthurkar.')}</p>
       </Feature>
       <Feature id="walks" photo="heritage-walk-2024" title="Discovering Heritage Through Art and Place" link="Explore Heritage Walks" href="/media/#photos" text={[
         'Heritage is not limited to monuments and buildings; it lives in the stories, communities, artistic traditions and everyday experiences connected to a place.',
