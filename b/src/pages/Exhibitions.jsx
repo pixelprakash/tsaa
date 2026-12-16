@@ -1,4 +1,4 @@
-import { PageHead, Print } from '../components.jsx'
+import { Calendar, PageHead, Print } from '../components.jsx'
 import { t } from '../i18n.js'
 import { exhibition, isPast, programmes } from '../site.js'
 
@@ -22,6 +22,7 @@ export default function Exhibitions() {
           </div>
         </div>
       </section>
+      <Calendar />
       <section className="section wrap" aria-labelledby="programmes">
         <h2 id="programmes">{t('Programmes')}</h2>
         <p className="lead">{t('Dates for the next season will be announced here.')}</p>

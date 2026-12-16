@@ -631,3 +631,7 @@ main:has([name="media"][value="news"]:checked) [data-media]:not([data-media="new
   .voices li { grid-column: span 2; }
   .voices li:nth-child(1):nth-last-child(5), .voices li:nth-child(2):nth-last-child(4) { grid-column: span 3; }
 }
+
+/* Room above the sections that the calendar cards lead to */
+#exhibition { scroll-margin-top: 6rem; }
+#heritage-walk { scroll-margin-top: 2rem; }

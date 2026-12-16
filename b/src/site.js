@@ -298,7 +298,7 @@ export const calendar = [
     text: 'The TSAA Monsoon Art Exhibition and Sculptors Camp, held every year in Hyderabad.',
     image: '/calendar/annual.webp', w: 720, h: 463,
     alt: 'Artists and guests, some wearing silk shawls, holding up the show’s booklet around a lit brass lamp in front of a TSAA banner.',
-    link: 'View annual show', href: '/b/exhibitions/',
+    link: 'View annual show', href: '/b/exhibitions/#exhibition',
   },
   {
     name: 'Curated shows at Salar Jung Museum',

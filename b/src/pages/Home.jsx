@@ -1,8 +1,8 @@
-import { Interviews, Out, Partners, Player, Print, Rich } from '../components.jsx'
+import { Calendar, Interviews, Out, Partners, Player, Print, Rich } from '../components.jsx'
 import { profilePath } from '../founders.js'
 import { t, to } from '../i18n.js'
 import { works } from '../museum.js'
-import { calendar, interviews, partner, photos, topics, voices } from '../site.js'
+import { interviews, partner, photos, topics, voices } from '../site.js'
 
 const strip = ['cultural-fusion', 'bull', 'beauty-of-traditional', 'temple'].map((id) => works.find((w) => w.id === id))
 
@@ -27,28 +27,14 @@ export default function Home() {
         <a className="link" href={to('/b/about/')}>{t('About the association')}</a>
       </section>
 
-      <section className="calendar" aria-labelledby="calendar">
-        <div className="wrap">
-          <h2 id="calendar">{t('A vibrant calendar of art and public engagement')}</h2>
-          <p className="lead">{t('Annual events, curated exhibitions, walks and panel discussions that bring people into the creative life of Telangana.')}</p>
-          <ul className="calendar-cards">
-            {calendar.map((c) => (
-              <li key={c.name}>
-                <img src={c.image} alt={t(c.alt)} width={c.w} height={c.h} loading="lazy" decoding="async" />
-                <h3>{t(c.name)}</h3>
-                <p>{t(c.text)}</p>
-                <a className="button button-small button-light" href={to(c.href)}>{t(c.link)}</a>
-              </li>
-            ))}
-            <li className="calendar-wide">
-              <img src="/calendar/sketching.webp" alt={t('Two people standing side by side, drawing in sketchbooks.')} width="294" height="236" loading="lazy" decoding="async" />
-              <h3>{t('Public participation and creative communities')}</h3>
-              <p>{t('Workshops, art camps and interactive art, such as the interactive canvas at Art + Design 2024.')}</p>
-              <a className="button button-small button-light" href={to('/b/contact/')}>{t('Get involved')}</a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <Calendar>
+        <li className="calendar-wide">
+          <img src="/calendar/sketching.webp" alt={t('Two people standing side by side, drawing in sketchbooks.')} width="294" height="236" loading="lazy" decoding="async" />
+          <h3>{t('Public participation and creative communities')}</h3>
+          <p>{t('Workshops, art camps and interactive art, such as the interactive canvas at Art + Design 2024.')}</p>
+          <a className="button button-small button-light" href={to('/b/contact/')}>{t('Get involved')}</a>
+        </li>
+      </Calendar>
 
       {/* Hidden for now: What our artists make, and Nurturing emerging talents. To bring them back, remove this
           comment and add disciplines and site to the site.js import, and lang to the i18n.js import.

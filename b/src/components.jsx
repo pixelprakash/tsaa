@@ -1,6 +1,6 @@
 import { plain, t, to } from './i18n.js'
 import { Bar, Reader } from './Reader.jsx'
-import { ecosystem, nav, partner, reel, site, video, videoEmbed } from './site.js'
+import { calendar, ecosystem, nav, partner, reel, site, video, videoEmbed } from './site.js'
 
 // Link to a social page or Art Community. Opens in a new tab, and tells screen readers so.
 export function Out({ href, className, children }) {
@@ -115,6 +115,29 @@ export function ArtistRow({ artist, level: Heading = 'h3' }) {
 function logoWidth({ w, h }) {
   const ratio = w / h
   return Math.min(0.46 * Math.sqrt(ratio), 0.84, 0.44 * ratio).toFixed(3)
+}
+
+// What TSAA puts on through the year, for the home and exhibitions pages. `children` are extra cards.
+export function Calendar({ children }) {
+  return (
+    <section className="calendar" aria-labelledby="calendar">
+      <div className="wrap">
+        <h2 id="calendar">{t('A vibrant calendar of art and public engagement')}</h2>
+        <p className="lead">{t('Annual events, curated exhibitions, walks and panel discussions that bring people into the creative life of Telangana.')}</p>
+        <ul className="calendar-cards">
+          {calendar.map((c) => (
+            <li key={c.name}>
+              <img src={c.image} alt={t(c.alt)} width={c.w} height={c.h} loading="lazy" decoding="async" />
+              <h3>{t(c.name)}</h3>
+              <p>{t(c.text)}</p>
+              <a className="button button-small button-light" href={to(c.href)}>{t(c.link)}</a>
+            </li>
+          ))}
+          {children}
+        </ul>
+      </div>
+    </section>
+  )
 }
 
 export function Partners() {
