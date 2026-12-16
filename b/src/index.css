@@ -618,3 +618,6 @@ main:has([name="media"][value="news"]:checked) [data-media]:not([data-media="new
 .split > .join-ways { gap: 3rem; }
 .accent .qr figcaption { color: var(--ink); }
 .join-ways > div { display: grid; gap: 1rem; justify-items: start; }
+
+/* Co-founders' names lead to their profiles */
+.voices figcaption a { display: inline-block; padding-block: 0.25rem; }

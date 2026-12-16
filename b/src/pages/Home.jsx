@@ -1,4 +1,5 @@
 import { Interviews, Out, Partners, Player, Print, Rich } from '../components.jsx'
+import { profilePath } from '../founders.js'
 import { lang, t, to } from '../i18n.js'
 import { works } from '../museum.js'
 import { calendar, disciplines, interviews, partner, photos, site, topics, voices } from '../site.js'
@@ -121,7 +122,7 @@ export default function Home() {
                 <figure>
                   <h3>{t(v.kind)}</h3>
                   <blockquote><p>“{t(v.quote)}”</p></blockquote>
-                  <figcaption><strong>{v.name}</strong><br />{t(v.role)}{v.tsaa && ', TSAA'}</figcaption>
+                  <figcaption><strong>{v.tsaa ? <a href={to(profilePath(v.id))}>{v.name}</a> : v.name}</strong><br />{t(v.role)}{v.tsaa && ', TSAA'}</figcaption>
                 </figure>
               </li>
             ))}
