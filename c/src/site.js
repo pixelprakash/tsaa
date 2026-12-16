@@ -246,7 +246,7 @@ export const disciplines = [
 export const artists = [
   {
     id: 'kota-partha-saradhi',
-    name: 'Kota Partha Saradhi',
+    name: 'Kota Parthasaradhi',
     role: 'Sculptor and co-founder',
     place: 'Telangana',
     disciplines: ['sculpture'],

@@ -2,8 +2,8 @@
 //   Hothi Baswaraj: text and brochure supplied by TSAA, plus the Siasat report
 //     on his July 2026 show (venue, dates, Tank Bund statue)
 //   Ganesh Kumar Malthurkar: his artist résumé
-//   Kota Partha Saradhi: TSAA booklet for the 2024 Salar Jung Museum show
-// Private phone numbers and email addresses are deliberately left out.
+//   Kota Parthasaradhi: the biography supplied in December 2026, and the TSAA booklet for the 2024 Salar Jung Museum show
+// Phone numbers and email addresses are the ones the co-founders sent for publishing here.
 // A record is [year, text]; leave the year empty when the source gives none.
 
 export const founders = [
@@ -11,16 +11,22 @@ export const founders = [
     id: 'kota-partha-saradhi',
     phone: '+91 98496 37088',
     email: 'kotaps@gmail.com',
-    name: 'Kota Partha Saradhi',
+    name: 'Kota Parthasaradhi',
     museumName: 'Partha Saradhi Kota',
     office: 'Co-founder and President',
     voice: 'Art must connect with people and nature. By creating platforms for artists to share their stories, processes, and ideas, we can strengthen public awareness and appreciation of Indian art.',
+    tagline: 'Sculptor | Visual Artist | Cultural Explorer | Environmental Advocate',
     craft: 'Sculptor',
-    portrait: { w: 480, h: 609, alt: 'Portrait of Kota Partha Saradhi with his sculpture Yodha behind him.' },
+    portrait: { w: 480, h: 609, alt: 'Portrait of Kota Parthasaradhi with his sculpture Yodha behind him.' },
     summary: 'Sculptor, activist and nature explorer, recognised for his works “Yodha” and the series “Our Tribes”.',
     about: [
-      'Kota Partha Saradhi is a sculptor with 25 years of experience.',
-      'His work “Yodha” portrays humanity as warriors, reflecting life’s battles and the resilience to overcome them. His series “Our Tribes” celebrates the traditions and heritage of indigenous communities.',
+      'Kota Parthasaradhi is an Indian sculptor, visual artist, and cultural explorer whose artistic journey spans several decades. He holds a Bachelor of Fine Arts in Sculpture from Jawaharlal Nehru Technological University (JNTU), Hyderabad, and a Master of Fine Arts in Sculpture from the University of Mysore, Karnataka. He was awarded the JNTU Gold Medal for his undergraduate studies.',
+      'He is a co-founder of the Telangana Sculptors and Artists Association, an organisation committed to supporting artists, promoting sculpture, and strengthening the visual arts community in Telangana.',
+      'His artistic practice encompasses traditional and contemporary sculptural approaches, with a particular interest in material exploration, form, texture, and the relationship between art, culture, and society. His participation in numerous national art exhibitions, sculpture camps, and workshops has contributed to his evolving artistic vision. His works have found places in institutional, corporate, and private collections, including Jawaharlal Nehru Technological University; the South Central Zone Cultural Centre, Nagpur; and other national and international collections.',
+      'Beyond his studio practice, Parthasaradhi is deeply interested in India’s indigenous cultures, tribal communities, traditional knowledge systems, and their relationship with the natural environment. His ongoing explorations involve documenting and interpreting the cultural identities, traditions, and ways of life of indigenous communities through sculpture.',
+      'An avid motorcycle traveller, he journeys across India’s diverse geographical and cultural landscapes, engaging with local communities, studying their traditions, and experiencing their relationship with nature. These journeys have become an extension of his artistic research, providing new perspectives, subjects, and inspiration for his sculptural practice.',
+      'His interests also extend to environmental conservation, sustainable living, eco-cultural tourism, and the preservation of indigenous heritage. Through his artistic and social initiatives, he seeks to create meaningful connections between art, people, culture, and the environment.',
+      'Parthasaradhi believes that art is not merely an expression of individual creativity but also a powerful medium for documenting cultural memory, celebrating human diversity, and creating awareness about our shared responsibility towards nature and future generations.',
     ],
     sections: [
       {

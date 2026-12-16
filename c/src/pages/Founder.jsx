@@ -19,7 +19,7 @@ export default function Founder({ founder }) {
             <a href={to('/about/')}>{t('About')}</a>
           </nav>
           <h1>{founder.name}{founder.signature && <> <span className="signature">{founder.signature}</span></>}</h1>
-          <p className="lead">{founder.tagline ? t(founder.tagline) : <>{t(founder.office)}, TSAA<br />{t(founder.craft)}</>}</p>
+          <p className="lead">{!founder.tagline?.includes('TSAA') && <>{t(founder.office)}, TSAA<br /></>}{t(founder.tagline ?? founder.craft)}</p>
           {founder.website && <p><Out className="button" href={founder.website}>{t('Professional website')}</Out></p>}
           {founder.phone && (
             <dl className="profile-contact">
@@ -33,7 +33,7 @@ export default function Founder({ founder }) {
 
       <div className="section wrap split profile-about">
         <h2>{lang === 'en' ? 'About' : t('Profile')}</h2>
-        <div>{founder.about.map((p) => <p className="lead" key={p}>{t(p)}</p>)}</div>
+        <div>{founder.about.map((p, i) => <p className={i === 0 || founder.about.length < 5 ? 'lead' : undefined} key={p}>{t(p)}</p>)}</div>
       </div>
 
       {founder.quote && (
