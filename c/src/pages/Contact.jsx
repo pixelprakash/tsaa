@@ -37,7 +37,7 @@ export default function Contact() {
               <option>{t('General Enquiry')}</option>
             </select>
           </div>
-          <Field id="message" label={t('Message')} rows="6" required />
+          <Field id="message" label={t('Message')} rows="6" />
           <button className="button" type="submit">{t('Submit Your Enquiry')}</button>
           <p className="quiet">{t('This opens your email app with your details filled in. Press send there to reach us.')}</p>
           <p role="status" data-sent={t('Your email app should now be open. If it isn’t, write to {email}.', site)}></p>
