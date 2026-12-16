@@ -905,11 +905,13 @@ p { line-height: 1.65; }
 .stories img[alt=""] { object-position: left top; } /* cuttings: keep the start of the headline in view */
 /* A co-founder's own works: even rows on wide screens, as many as fit side by side on phones */
 .sculptures { --gap: clamp(0.75rem, 2vw, 1.5rem); display: flex; flex-wrap: wrap; align-items: start; gap: var(--gap); margin-block: var(--rest) 2.5rem; }
-.sculptures li { flex: calc(var(--ratio) * 10) 1 calc(var(--ratio) * 8.5rem); }
+.sculptures li { flex: calc(var(--ratio) * 10) 1 calc(var(--ratio) * var(--tall, 8.5rem)); }
 .sculptures img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .sculptures p { margin-top: 0.75rem; }
 @media (min-width: 700px) { .sculptures li { flex: none; width: calc((100% - var(--gaps) * var(--gap)) * var(--share) - 0.1px); } }
 
+/* with few works there is room for larger pictures on a phone */
+.sculptures.few { --tall: 12.5rem; }
 /* Works on a profile open in a slideshow over the whole screen */
 .enlarge { position: relative; display: block; width: fit-content; cursor: zoom-in; }
 .sculptures .enlarge { width: auto; }

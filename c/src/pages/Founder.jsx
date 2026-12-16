@@ -5,18 +5,17 @@ import { titleOf, works } from '../museum.js'
 import { founderCuttings, press } from '../site.js'
 import { Enlarge, Slideshow } from '../Slideshow.jsx'
 
-const sculpture = (id) => `/founders/kota-works/${id}.webp`
-
 // Whole pictures in even rows. Each takes a share of its row to suit its shape, so a row's pictures end level.
-function Sculptures({ rows }) {
+function Sculptures({ rows, folder }) {
+  const picture = (w) => w.museum ? `/museum/${w.id}` : `/founders/${folder}/${w.id}`
   return (
-    <ul className="sculptures">
+    <ul className={rows.length < 4 ? 'sculptures few' : 'sculptures'}>
       {rows.flatMap((row) => {
         const total = row.reduce((sum, w) => sum + w.w / w.h, 0)
         return row.map((w) => (
           <li key={w.id} style={{ '--ratio': w.w / w.h, '--share': w.w / w.h / total, '--gaps': row.length - 1 }}>
-            <Enlarge href={sculpture(w.id)}>
-              <img src={sculpture(w.id)} alt={t(w.alt)} width={w.w} height={w.h} loading="lazy" decoding="async" />
+            <Enlarge href={`${picture(w)}.webp`}>
+              <img src={`${picture(w)}.webp`} alt={t(w.alt)} width={w.w} height={w.h} loading="lazy" decoding="async" />
             </Enlarge>
             {w.title && <p>{w.title}</p>}
           </li>
@@ -69,7 +68,7 @@ export default function Founder({ founder }) {
 
       <section className="section wrap" aria-labelledby="works">
         <h2 id="works">{t(founder.works ? 'Sculptures' : 'In the TSAA Gallery')}</h2>
-        {founder.works ? <Sculptures rows={founder.works} /> : (
+        {founder.works ? <Sculptures rows={founder.works} folder={founder.folder} /> : (
           <ul className="profile-works">
             {shown.map((w) => (
               <li key={w.id}>
@@ -82,7 +81,6 @@ export default function Founder({ founder }) {
           </ul>
         )}
         <Slideshow label={founder.name} />
-        {shown.some((w) => w.id.startsWith('gannu')) && <p className="quiet">{t(shown[0].note)}</p>}
         <a className="link" href={to('/museum/')}>{t('Enter the TSAA Gallery')}</a>
       </section>
 

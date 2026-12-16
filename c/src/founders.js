@@ -25,6 +25,7 @@ export const founders = [
       'A passionate cultural explorer and motorcycle traveller, he documents India’s indigenous communities, traditional knowledge and relationship with nature. His interests in tribal heritage, environmental conservation and sustainable living deeply inform his artistic practice. As co-founder of TSAA, he is committed to strengthening the artistic community and promoting visual arts in Telangana.',
     ],
     // His own photographs, in rows as they hang on a wide screen. Only “Yodha” has come with a title.
+    folder: 'kota-works',
     works: [
       [
         { id: 'warrior-wood-metal', w: 680, h: 1018, title: 'Yodha', alt: 'Warrior’s head carved in wood, wearing a dark metal helmet, chains and shoulder armour, photographed outdoors.' },
@@ -186,6 +187,19 @@ export const founders = [
       'A holder of four utility patents and US grants for design solutions. He is also the founder of InnoMission, an initiative connecting academia, industry, and government through open innovation.',
     ],
     quote: 'Artist’s hands. Designer’s mind. Researcher’s curiosity.',
+    folder: 'ganesh-works',
+    works: [
+      [
+        { id: 'gannu-wood', w: 1400, h: 954, museum: true, alt: 'Sculpture of three curved slabs of wood stacked on a rod, each with thin metal stalks rising from one end.' },
+        { id: 'gannu-bird', w: 804, h: 546, museum: true, alt: 'Sculpture of a round bird hatching from a cracked egg, with feathers of fine sticks, standing on a board.' },
+      ],
+      [
+        { id: 'jointed-forms-log', w: 587, h: 760, alt: 'Two pale, jointed wooden forms, one tall and one small, rising from a dark log.' },
+        { id: 'chained-torso', w: 595, h: 770, alt: 'Carved wooden torso and legs with a keyhole on the belly, a metal bar at the waist and chains down to rings at the ankles.' },
+        { id: 'curved-block-post', w: 361, h: 770, alt: 'Curved wooden block on top of a tall, tapering wooden post.' },
+        { id: 'face-bent-forms', w: 561, h: 764, alt: 'Dark face with closed eyes and a moustache on a wooden stand, between two bent wooden forms with blackened ends.' },
+      ],
+    ],
     sections: [
       {
         title: 'Awards',
