@@ -1,14 +1,15 @@
 // Runs after the client and server builds. Writes one HTML file and one
-// Markdown file per page, plus sitemap.xml, robots.txt and llms.txt.
+// Markdown file per page, plus sitemap.xml, robots.txt and llms.txt. Version B (b/)
+// gets HTML only and is hidden from search engines, since it repeats version A.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
-const { head, llms, notFound, pages, render, robots, sitemap } = await import(
-  pathToFileURL(join(root, 'dist-ssr/entry-server.js'))
-)
+const load = (file) => import(pathToFileURL(join(root, 'dist-ssr', file)))
+const a = await load('entry-server.js')
+const b = await load('b/entry-server.js')
 
 async function write(file, text) {
   const target = join(dist, file)
@@ -16,14 +17,18 @@ async function write(file, text) {
   await writeFile(target, text)
 }
 
-let template = await readFile(join(dist, 'index.html'), 'utf8')
+const usedCss = new Set()
 
-// Inline the stylesheet: it is small, and this removes a blocking request.
-const cssTag = template.match(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/)
-const scriptTag = template.match(/<script type="module"[^>]*><\/script>/)
-if (!cssTag || !scriptTag) throw new Error('Could not find the built CSS or script tag in dist/index.html')
-const css = await readFile(join(dist, cssTag[1]), 'utf8')
-template = template.replace(cssTag[0], () => `<style>${css.trim()}</style>`)
+async function loadTemplate(file) {
+  const template = await readFile(join(dist, file), 'utf8')
+  // Inline the stylesheet: it is small, and this removes a blocking request.
+  const cssTag = template.match(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/)
+  const scripts = template.match(/<script type="module"[^>]*><\/script>|<link rel="modulepreload"[^>]*>/g)
+  if (!cssTag || !scripts) throw new Error(`Could not find the built CSS or script tag in dist/${file}`)
+  usedCss.add(cssTag[1])
+  const css = await readFile(join(dist, cssTag[1]), 'utf8')
+  return { scripts, template: template.replace(cssTag[0], () => `<style>${css.trim()}</style>`) }
+}
 
 // Lets supporting browsers load a page as the pointer reaches its link.
 const speculation = `<script type="speculationrules">${JSON.stringify({
@@ -59,24 +64,48 @@ function markdown(html) {
     .trim()
 }
 
-for (const page of [...pages, notFound]) {
-  const body = render(page)
-  const html = template
-    .replace(/<!--head-->[\s\S]*<!--\/head-->/, () => head(page))
-    .replace(scriptTag[0], () => (page.interactive ? scriptTag[0] : ''))
+function html({ template, scripts }, page, body, head) {
+  // Only interactive pages load React
+  if (!page.interactive) for (const tag of scripts) template = template.replace(tag, '')
+  return template
+    .replace(/<!--head-->[\s\S]*<!--\/head-->/, () => head)
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
     .replace('</body>', () => `${speculation}\n  </body>`)
-  if (page === notFound) {
-    await write('404.html', html)
-  } else {
-    await write(`${page.path}index.html`, html)
-    await write(`${page.path}index.md`, `${markdown(body)}\n`)
-  }
 }
 
-await write('sitemap.xml', sitemap())
-await write('robots.txt', robots())
-await write('llms.txt', llms())
+const templateA = await loadTemplate('index.html')
+const templateB = await loadTemplate('b/index.html')
+
+for (const page of a.pages) {
+  const body = a.render(page)
+  await write(`${page.path}index.html`, html(templateA, page, body, a.head(page)))
+  await write(`${page.path}index.md`, `${markdown(body)}\n`)
+}
+await write('404.html', html(templateA, a.notFound, a.render(a.notFound), a.head(a.notFound)))
+
+let pagesInB = 0
+for (const { code, html: tag } of b.languages) {
+  const home = code === 'en' ? '/b/' : `/b/${code}/`
+  const template = { ...templateB, template: templateB.template.replace('<html lang="en-IN">', `<html lang="${tag}">`) }
+  for (const page of b.pagesIn(code)) {
+    const body = b.render(page)
+    // Links must stay in version B and in the same language. Only the language switcher crosses over.
+    const stray = [...body.matchAll(/<a [^>]*?href="(\/[^"]*)"[^>]*>/g)]
+      .filter(([tag, href]) => !tag.includes('hrefLang') && !tag.includes('hreflang') && /\/(#.*)?$/.test(href))
+      .find(([, href]) => !href.startsWith(home))
+    if (stray) throw new Error(`${page.path} links to ${stray[1]}, which is not under ${home}`)
+    await write(`${page.path}index.html`, html(template, page, body, b.head({ ...page, noindex: true })))
+    pagesInB++
+  }
+}
+if (b.missing.size) {
+  await writeFile(join(root, 'missing-translations.json'), JSON.stringify([...b.missing], null, 1))
+  throw new Error(`${b.missing.size} phrases have no translation. See missing-translations.json, then add them to b/src/translations.js`)
+}
+
+await write('sitemap.xml', a.sitemap())
+await write('robots.txt', a.robots())
+await write('llms.txt', a.llms())
 await rm(join(root, 'dist-ssr'), { recursive: true })
-await rm(join(dist, cssTag[1]))
-console.log(`Prerendered ${pages.length} pages`)
+for (const file of usedCss) await rm(join(dist, file))
+console.log(`Prerendered ${a.pages.length} pages of version A and ${pagesInB} of version B`)
