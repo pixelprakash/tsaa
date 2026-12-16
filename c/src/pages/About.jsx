@@ -1,20 +1,16 @@
-import { ArtistRow, Lead, Out, PageHead, Partners } from '../components.jsx'
+import { ArtistRow, Lead, Out, Partners } from '../components.jsx'
 import { t, to } from '../i18n.js'
 import { artists, mentorship, objectives, partner } from '../site.js'
 
 export default function About() {
   return (
     <>
-      <PageHead title="Our vision, mentorship and leadership" text={[
-        'TSAA was founded in 2017 as a shared platform for Telangana’s artists: a place to meet, exchange ideas and raise the profile of the state’s cultural heritage.',
-      ]} />
-      <section className="section wrap split flush" aria-labelledby="tsaa-vision">
-        <h2 id="tsaa-vision">{t('TSAA Vision')}</h2>
+      <div className="page-head wrap">
+        <h1>{t('Our vision')}</h1>
         <p className="vision">{t('To create a thriving and collaborative artistic community where artists are empowered, creativity flourishes, and Telangana’s art and visual culture inspire generations.')}</p>
-      </section>
+      </div>
       <section className="section wrap flush" aria-labelledby="vision">
-        <h2 id="vision">{t('Our Vision in Action')}</h2>
-        <Lead text={['Our work is guided by a commitment to building a connected, supportive and culturally engaged artistic community.']} />
+        <h2 id="vision">{t('What we work towards')}</h2>
         <Terms items={objectives} />
       </section>
       <section className="accent" id="mentorship" aria-labelledby="mentorship-title">
@@ -61,7 +57,7 @@ function Terms({ items }) {
       {items.map((i) => (
         <li key={i.name}>
           <h3>{t(i.name)}</h3>
-          <p>{t(i.text)}</p>
+          {i.text && <p>{t(i.text)}</p>}
         </li>
       ))}
     </ul>

@@ -304,10 +304,11 @@ export const mentorship = [
 ]
 
 export const objectives = [
-  { name: 'Bringing Artists Together', text: 'Building connections across artistic disciplines and creating opportunities for artists to meet, exchange ideas, share experiences and develop professional relationships.' },
-  { name: 'Nurturing Creative Talent', text: 'Encouraging emerging artists through interaction with experienced practitioners, opportunities for learning and exposure to diverse artistic practices.' },
-  { name: 'Celebrating Art & Heritage', text: 'Recognising Telangana’s rich artistic traditions and the sculptural and cultural heritage of the Deccan, while encouraging new interpretations and contemporary expressions.' },
-  { name: 'Strengthening the Artistic Community', text: 'Working towards an inclusive environment where artists are recognised, creative voices are encouraged and artistic practice receives greater visibility and appreciation.' },
+  { name: 'Empowering Artists' },
+  { name: 'Fostering Creativity and Innovation' },
+  { name: 'Building Collaboration' },
+  { name: 'Promoting Art Appreciation and Awareness' },
+  { name: 'Celebrating Cultural Heritage and Continuity' },
 ]
 
 // Activities on the home page. Photos are from TSAA events; the panel and sketching
