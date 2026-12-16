@@ -89,12 +89,13 @@ export function Lead({ text }) {
   return text.map((p, i) => <p key={p} className={i === 0 ? 'lead' : undefined}>{t(p)}</p>)
 }
 
-export function PageHead({ title, subtitle, text }) {
+export function PageHead({ title, subtitle, text = [], children }) {
   return (
     <div className="page-head wrap">
       <h1>{t(title)}</h1>
       {subtitle && <p className="subtitle">{t(subtitle)}</p>}
       <Lead text={text} />
+      {children && <p className="lead">{children}</p>}
     </div>
   )
 }

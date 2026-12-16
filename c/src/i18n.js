@@ -1,4 +1,4 @@
-// Languages of version C. Page text is written in English in the components and data files;
+// Languages of the site. Page text is written in English in the components and data files;
 // translations.js holds the Telugu and Hindi for each piece. The build stops if one is missing.
 export const languages = [
   { code: 'en', html: 'en-IN', name: 'English' },
@@ -25,9 +25,9 @@ export function t(text, values) {
   return values ? found.replace(/\{(\w+)\}/g, (_, key) => values[key]) : found
 }
 
-// Links are written as /about/. English pages are served at /c/about/, the others at
-// /c/te/about/ and /c/hi/about/.
-const base = '/c'
+// Links are written as /about/. English pages are served there, the others at
+// /te/about/ and /hi/about/. `base` is for showing this version under another address.
+const base = ''
 const start = new RegExp(`^${base}/(?:(te|hi)/)?`)
 export const to = (href, code = lang) => href.replace(/^\//, code === 'en' ? `${base}/` : `${base}/${code}/`)
 export const langOf = (path) => path.match(start)?.[1] ?? 'en'

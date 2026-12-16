@@ -22,52 +22,172 @@
     },
     {
       "source": "/b/join",
-      "destination": "/b/contact/#join",
+      "destination": "/contact/#join",
       "permanent": false
     },
     {
       "source": "/b/join/",
-      "destination": "/b/contact/#join",
+      "destination": "/contact/#join",
       "permanent": false
     },
     {
       "source": "/b/:lang(te|hi)/join",
-      "destination": "/b/:lang/contact/#join",
+      "destination": "/:lang/contact/#join",
       "permanent": false
     },
     {
       "source": "/b/:lang(te|hi)/join/",
-      "destination": "/b/:lang/contact/#join",
+      "destination": "/:lang/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/b",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/b/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/b/:one",
+      "destination": "/:one",
+      "permanent": false
+    },
+    {
+      "source": "/b/:one/",
+      "destination": "/:one/",
+      "permanent": false
+    },
+    {
+      "source": "/b/:one/:two",
+      "destination": "/:one/:two",
+      "permanent": false
+    },
+    {
+      "source": "/b/:one/:two/",
+      "destination": "/:one/:two/",
+      "permanent": false
+    },
+    {
+      "source": "/b/:one/:two/:three",
+      "destination": "/:one/:two/:three",
+      "permanent": false
+    },
+    {
+      "source": "/b/:one/:two/:three/",
+      "destination": "/:one/:two/:three/",
       "permanent": false
     },
     {
       "source": "/c/join",
-      "destination": "/c/contact/#join",
+      "destination": "/contact/#join",
       "permanent": false
     },
     {
       "source": "/c/join/",
-      "destination": "/c/contact/#join",
+      "destination": "/contact/#join",
       "permanent": false
     },
     {
       "source": "/c/:lang(te|hi)/join",
-      "destination": "/c/:lang/contact/#join",
+      "destination": "/:lang/contact/#join",
       "permanent": false
     },
     {
       "source": "/c/:lang(te|hi)/join/",
-      "destination": "/c/:lang/contact/#join",
+      "destination": "/:lang/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/c",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/c/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/c/:one",
+      "destination": "/:one",
+      "permanent": false
+    },
+    {
+      "source": "/c/:one/",
+      "destination": "/:one/",
+      "permanent": false
+    },
+    {
+      "source": "/c/:one/:two",
+      "destination": "/:one/:two",
+      "permanent": false
+    },
+    {
+      "source": "/c/:one/:two/",
+      "destination": "/:one/:two/",
+      "permanent": false
+    },
+    {
+      "source": "/c/:one/:two/:three",
+      "destination": "/:one/:two/:three",
+      "permanent": false
+    },
+    {
+      "source": "/c/:one/:two/:three/",
+      "destination": "/:one/:two/:three/",
       "permanent": false
     },
     {
       "source": "/d/join",
-      "destination": "/d/contact/#join",
+      "destination": "/contact/#join",
       "permanent": false
     },
     {
       "source": "/d/join/",
-      "destination": "/d/contact/#join",
+      "destination": "/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/d",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/d/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/d/:one",
+      "destination": "/:one",
+      "permanent": false
+    },
+    {
+      "source": "/d/:one/",
+      "destination": "/:one/",
+      "permanent": false
+    },
+    {
+      "source": "/d/:one/:two",
+      "destination": "/:one/:two",
+      "permanent": false
+    },
+    {
+      "source": "/d/:one/:two/",
+      "destination": "/:one/:two/",
+      "permanent": false
+    },
+    {
+      "source": "/d/:one/:two/:three",
+      "destination": "/:one/:two/:three",
+      "permanent": false
+    },
+    {
+      "source": "/d/:one/:two/:three/",
+      "destination": "/:one/:two/:three/",
       "permanent": false
     }
   ]

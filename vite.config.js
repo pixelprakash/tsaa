@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { extraVersions } from './versions.js'
+import { extraVersions, mainVersion } from './versions.js'
 
 // The redirects vercel.json makes on the live site, for the dev and preview servers
 const redirects = JSON.parse(readFileSync('vercel.json', 'utf8')).redirects.map(({ source, destination }) => ({
@@ -22,9 +22,9 @@ const redirect = (req, res, next) => {
 
 const isPage = /^\/(?!@)[^.?]*(\?.*)?$/
 // The folder of the version an address belongs to
-const folderOf = (url) => extraVersions.find((v) => new RegExp(`^/${v}(/|\\?|$)`).test(url)) ?? 'a'
+const folderOf = (url) => extraVersions.find((v) => new RegExp(`^/${v}(/|\\?|$)`).test(url)) ?? mainVersion
 
-// The versions of the site, each in its own folder. See versions.js.
+// The main version of the site and any extra ones, each in its own folder. See versions.js.
 const versions = {
   name: 'versions',
   transformIndexHtml: (html) => extraVersions.length ? html.replace('</body>', () => `${readFileSync('toggle.html', 'utf8')}  </body>`) : html,
@@ -45,5 +45,5 @@ const versions = {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), versions],
-  build: { rollupOptions: { input: Object.fromEntries(['a', ...extraVersions].map((v) => [v, `${v}/index.html`])) } },
+  build: { rollupOptions: { input: Object.fromEntries([mainVersion, ...extraVersions].map((v) => [v, `${v}/index.html`])) } },
 })

@@ -1,11 +1,11 @@
-// Runs after the client and server builds. Writes one HTML file per page of each version,
+// Runs after the client and server builds. Writes one HTML file per page,
 // plus sitemap.xml, robots.txt, llms.txt and a Markdown file for each English page. These
-// come from version A. The others have HTML only and are hidden from search engines, since
-// they cover the same ground.
+// come from the main version. Any extra versions (see versions.js) have HTML only and are
+// hidden from search engines, since they cover the same ground.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { extraVersions } from '../versions.js'
+import { extraVersions, mainVersion } from '../versions.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
@@ -31,13 +31,14 @@ async function loadTemplate(file) {
 }
 
 // Lets supporting browsers load a page as the pointer reaches its link.
-// Version C also draws the page in the background, so it can slide in at once. Its home pages
-// are only fetched, because their opening animation should start when someone sees it.
+// Version C also draws the page in the background, so it can slide in at once. Only addresses
+// that end in a slash are pages; the rest are pictures. The home pages are only fetched, because
+// their opening animation should start when someone sees it.
 const speculation = (folder, homes) => `<script type="speculationrules">${JSON.stringify({
   prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }],
   ...(folder === 'c' && {
     prerender: [{
-      where: { and: [{ href_matches: '/c/*' }, ...homes.map((home) => ({ not: { href_matches: home } }))] },
+      where: { and: [{ href_matches: '/*/' }, ...homes.map((home) => ({ not: { href_matches: home } }))] },
       eagerness: 'moderate',
     }],
   }),
@@ -53,6 +54,7 @@ function markdown(html) {
       .replace(/<(form|script|button|fieldset|dialog)[\s\S]*?<\/\1>/g, '')
       .replace(/<div class="guide">[\s\S]*?<\/p>/g, '')
       .replace(/<a class="work-image"[^>]*href="([^"]+)"[^>]*>\s*<img[^>]*alt="([^"]*)"[^>]*>\s*<\/a>/g, '\n\n![$2]($1)\n\n')
+      .replace(/<a class="enlarge" href="([^"]+)"><img[^>]*alt="([^"]*)"[\s\S]*?<\/a>/g, '\n\n![$2]($1)\n\n')
       .replace(/<!--.*?-->/g, '')
       .replace(/<li><img src="\/partners\/[^>]*alt="([^"]*)"[^>]*>/g, '<li><span>$1</span>')
       .replace(/<img[^>]*>/g, '')
@@ -117,7 +119,7 @@ async function writeVersion(folder, isMain) {
   console.log(`Prerendered ${all.length} pages of version ${folder.toUpperCase()}`)
 }
 
-await writeVersion('a', true)
+await writeVersion(mainVersion, true)
 for (const folder of extraVersions) await writeVersion(folder, false)
 await rm(join(root, 'dist-ssr'), { recursive: true })
 for (const file of usedCss) await rm(join(dist, file), { force: true })

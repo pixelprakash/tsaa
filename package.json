@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr a/src/entry-server.jsx --outDir dist-ssr/a && vite build --ssr b/src/entry-server.jsx --outDir dist-ssr/b && vite build --ssr c/src/entry-server.jsx --outDir dist-ssr/c && vite build --ssr d/src/entry-server.jsx --outDir dist-ssr/d && node scripts/prerender.js",
+    "build": "vite build && vite build --ssr c/src/entry-server.jsx --outDir dist-ssr/c && node scripts/prerender.js",
     "lint": "oxlint",
     "preview": "vite preview"
   },
