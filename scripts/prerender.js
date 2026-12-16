@@ -31,8 +31,16 @@ async function loadTemplate(file) {
 }
 
 // Lets supporting browsers load a page as the pointer reaches its link.
-const speculation = `<script type="speculationrules">${JSON.stringify({
+// Version C also draws the page in the background, so it can slide in at once. Its home pages
+// are only fetched, because their opening animation should start when someone sees it.
+const speculation = (folder, homes) => `<script type="speculationrules">${JSON.stringify({
   prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }],
+  ...(folder === 'c' && {
+    prerender: [{
+      where: { and: [{ href_matches: '/c/*' }, ...homes.map((home) => ({ not: { href_matches: home } }))] },
+      eagerness: 'moderate',
+    }],
+  }),
 })}</script>`
 
 const decode = (s) =>
@@ -64,13 +72,13 @@ function markdown(html) {
     .trim()
 }
 
-function html({ template, scripts }, page, body, head) {
+function html({ template, scripts, rules }, page, body, head) {
   // Only interactive pages load React
   if (!page.interactive) for (const tag of scripts) template = template.replace(tag, '')
   return template
     .replace(/<!--head-->[\s\S]*<!--\/head-->/, () => head)
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
-    .replace('</body>', () => `${speculation}\n  </body>`)
+    .replace('</body>', () => `${rules}\n  </body>`)
 }
 
 async function writeVersion(folder, isMain) {
@@ -79,9 +87,10 @@ async function writeVersion(folder, isMain) {
   // Vite leaves the empty template here. For the others, the home page then takes its place.
   await rm(join(dist, folder), { recursive: true })
   const all = []
+  const rules = speculation(folder, site.languages.map(({ code }) => site.to('/', code)))
   for (const { code, html: tag } of site.languages) {
     const home = site.to('/', code)
-    const template = { ...blank, template: blank.template.replace('<html lang="en-IN">', `<html lang="${tag}">`) }
+    const template = { ...blank, rules, template: blank.template.replace('<html lang="en-IN">', `<html lang="${tag}">`) }
     for (const page of site.pagesIn(code)) {
       const body = site.render(page)
       // Links must stay in the same version and language. Only the language switcher crosses over.
@@ -100,7 +109,7 @@ async function writeVersion(folder, isMain) {
   }
   if (isMain) {
     const english = site.pagesIn('en')
-    await write('404.html', html(blank, site.notFound, site.render(site.notFound), site.head(site.notFound)))
+    await write('404.html', html({ ...blank, rules }, site.notFound, site.render(site.notFound), site.head(site.notFound)))
     await write('sitemap.xml', site.sitemap(all))
     await write('llms.txt', site.llms(english))
     await write('robots.txt', site.robots())

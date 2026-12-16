@@ -243,7 +243,22 @@ legend { padding: 0; margin-bottom: 0.5rem; }
   .programmes { grid-template-columns: minmax(0, 1fr); }
 }
 @media (scripting: none) { .js-only { display: none; } }
-@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+/* Moving between pages: the bar, header and version switch stay still while the old page
+   fades away and the new one rises into its place */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .bar { view-transition-name: bar; }
+  .header { view-transition-name: header; }
+  .ab { view-transition-name: versions; }
+  ::view-transition { background: var(--paper); }
+  ::view-transition-group(*) { animation: none; }
+  ::view-transition-old(root) { animation: page-out 0.16s ease-in both; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: page-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; mix-blend-mode: normal; }
+  ::view-transition-old(bar), ::view-transition-old(header), ::view-transition-old(versions),
+  ::view-transition-new(bar), ::view-transition-new(header), ::view-transition-new(versions) { animation-duration: 0.25s; animation-fill-mode: both; }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(1rem); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media (forced-colors: active) { .chip input:checked + span { outline: 2px solid; } }
 @media print { .nav, .menu-button, .footer nav { display: none; } }
