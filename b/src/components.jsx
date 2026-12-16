@@ -11,6 +11,16 @@ export function Out({ href, className, children }) {
   )
 }
 
+// The name of a social page with its icon; icons are in public/images/social.svg, named in lower case
+export function Social({ name, url }) {
+  return (
+    <Out className="social" href={url}>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href={`/images/social.svg#${name.toLowerCase()}`} /></svg>
+      <span>{name}</span>
+    </Out>
+  )
+}
+
 // Text with links: each <a>…</a> in the phrase takes the next address in `links`
 export function Rich({ text, links, values }) {
   return t(text, values).split(/<a>(.*?)<\/a>/).map((part, i) => {
@@ -51,7 +61,7 @@ export function Layout({ path: address, children }) {
             <NavLinks path={path} />
             <a href={to('/b/contact/')}>{t('Contact')}</a>
             <a href={to('/b/join/')}>{t('Join TSAA')}</a>
-            {site.socials.map((s) => <Out key={s.url} href={s.url}>{s.name}</Out>)}
+            {site.socials.map((s) => <Social key={s.url} {...s} />)}
           </nav>
           <p className="footer-note">
             <Rich text="Founded in {year}. Artist portfolios are hosted by our partner, <a>Art Community</a>." values={{ year: site.founded }} links={[partner.url]} />

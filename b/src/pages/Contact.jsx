@@ -1,4 +1,4 @@
-import { Out, PageHead } from '../components.jsx'
+import { PageHead, Social } from '../components.jsx'
 import { t, to } from '../i18n.js'
 import { site } from '../site.js'
 
@@ -58,7 +58,7 @@ export default function Contact() {
       <section className="section wrap split" aria-labelledby="social">
         <h2 id="social">{t('Follow our work')}</h2>
         <ul className="contact-links">
-          {site.socials.map((s) => <li key={s.url}><Out href={s.url}>{s.name}</Out></li>)}
+          {site.socials.map((s) => <li key={s.url}><Social {...s} /></li>)}
         </ul>
       </section>
       <section className="section wrap split flush" aria-labelledby="join">
