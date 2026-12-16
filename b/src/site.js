@@ -344,3 +344,13 @@ export const voices = samples.length ? [...cofounders, ...samples] : [
     name: 'B P Sarathy', role: 'Artist, Heritage Horizons 2024',
   },
 ]
+
+// What people can write to us about: boxes on the home page and beside the contact form, and choices in the
+// form's dropdown. The first value is the box's address, as in /b/contact/#art-camps.
+export const topics = [
+  ['hampi-residency', 'Artist residency at Hampi', 'Ask about dates, who can apply and what the residency offers.'],
+  ['annual-art-show', 'TSAA annual art show', 'Ask about showing your work, visiting or supporting the show.'],
+  ['art-camps', 'Art camps', 'Ask about taking part in a camp, or hosting one with us.'],
+  ['volunteer', 'Volunteer with TSAA', 'Offer your time at our exhibitions, walks and workshops.'],
+  ['collaborate', 'Collaborative programmes', 'Plan an exhibition, workshop or walk with us, as an institution or a group.'],
+]

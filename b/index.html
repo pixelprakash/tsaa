@@ -46,13 +46,15 @@
       })
 
       // A box beside the contact form picks its topic in the dropdown
-      document.addEventListener('click', (e) => {
-        const topic = e.target.closest('[data-topic]')
-        if (!topic) return
+      const choose = (topic, behavior) => {
         const kind = document.querySelector('[data-kind]')
         kind.value = topic.dataset.topic
         kind.focus({ preventScroll: true })
-        kind.scrollIntoView({ block: 'center' })
+        kind.scrollIntoView({ block: 'center', behavior })
+      }
+      document.addEventListener('click', (e) => {
+        const topic = e.target.closest('[data-topic]')
+        if (topic) choose(topic)
       })
 
       // The contact form opens the visitor's email app with their answers filled in; nothing is sent from here
@@ -308,6 +310,15 @@
           mark(0, true)
         }
       }
+      // The boxes on the home page lead to an address such as /b/contact/#art-camps: pick that topic in the form
+      const pickTopic = () => {
+        const topic = document.getElementById(location.hash.slice(1))?.querySelector('[data-topic]')
+        if (topic) choose(topic, 'instant')
+      }
+      // After the browser has gone to the box itself, which would take the focus away
+      addEventListener('load', () => setTimeout(pickTopic, 50))
+      addEventListener('hashchange', pickTopic)
+
       // With `npm run dev` the page is drawn after this runs, so wait for it
       if (document.querySelector('main')) slideshow()
       else new MutationObserver((_, seen) => {

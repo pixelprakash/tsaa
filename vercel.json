@@ -1,0 +1,24 @@
+{
+  "redirects": [
+    {
+      "source": "/b/join",
+      "destination": "/b/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/b/join/",
+      "destination": "/b/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/b/:lang(te|hi)/join",
+      "destination": "/b/:lang/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/b/:lang(te|hi)/join/",
+      "destination": "/b/:lang/contact/#join",
+      "permanent": false
+    }
+  ]
+}

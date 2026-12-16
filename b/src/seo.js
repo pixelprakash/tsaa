@@ -160,15 +160,9 @@ export const makePages = () => [
   {
     path: to('/b/contact/'),
     name: 'Contact',
-    title: t('Contact us | TSAA'),
-    description: t('Email the Telangana Sculptors and Artists Association about exhibitions, events, partnerships or membership, or follow us on social media.'),
+    title: t('Contact and join us | TSAA'),
+    description: t('Write to the Telangana Sculptors and Artists Association, join as an artist or designer, meet members on WhatsApp, or follow us on social media.'),
     type: 'ContactPage',
-  },
-  {
-    path: to('/b/join/'),
-    name: 'Join',
-    title: t('Join the association | TSAA'),
-    description: t('TSAA welcomes sculptors, painters, printmakers, photographers, visual artists and designers working in Telangana.'),
   },
 ]
 

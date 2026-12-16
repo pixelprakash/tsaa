@@ -60,7 +60,7 @@ export function Layout({ path: address, children }) {
           <nav aria-label={t('Footer')}>
             <NavLinks path={path} />
             <a href={to('/b/contact/')}>{t('Contact')}</a>
-            <a href={to('/b/join/')}>{t('Join TSAA')}</a>
+            <a href={to('/b/contact/#join')}>{t('Join TSAA')}</a>
             {site.socials.map((s) => <Social key={s.url} {...s} />)}
           </nav>
           <p className="footer-note">

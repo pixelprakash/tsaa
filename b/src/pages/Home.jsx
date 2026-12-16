@@ -1,12 +1,11 @@
 import { Interviews, Out, Partners, Player, Print, Rich } from '../components.jsx'
 import { lang, t, to } from '../i18n.js'
 import { works } from '../museum.js'
-import { calendar, disciplines, exhibition, interviews, isPast, partner, photos, voices } from '../site.js'
+import { calendar, disciplines, interviews, partner, photos, site, topics, voices } from '../site.js'
 
 const strip = ['cultural-fusion', 'bull', 'beauty-of-traditional', 'temple'].map((id) => works.find((w) => w.id === id))
 
 export default function Home() {
-  const [before, after] = t(isPast(exhibition) ? 'Opened {date}' : 'Opens {date}').split('{date}')
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
@@ -15,7 +14,7 @@ export default function Home() {
           <p className="lead">{t('The Telangana Sculptors and Artists Association (TSAA) is a community of sculptors, painters, printmakers, photographers, visual artists and designers.')}</p>
           <p className="actions">
             <Out className="button button-light" href={partner.url}>{t('Artist directory')}</Out>
-            <a className="button button-outline" href={to('/b/join/')}>{t('Join the association')}</a>
+            <a className="button button-outline" href={to('/b/contact/#join')}>{t('Join the association')}</a>
           </p>
         </div>
         <Carousel photos={photos.filter((p) => !p.mediaOnly)} />
@@ -43,7 +42,7 @@ export default function Home() {
               <img src="/calendar/sketching.webp" alt={t('Two people standing side by side, drawing in sketchbooks.')} width="294" height="236" loading="lazy" decoding="async" />
               <h3>{t('Public participation and creative communities')}</h3>
               <p>{t('Workshops, art camps and interactive art, such as the interactive canvas at Art + Design 2024.')}</p>
-              <a className="button button-small button-light" href={to('/b/join/')}>{t('Get involved')}</a>
+              <a className="button button-small button-light" href={to('/b/contact/')}>{t('Get involved')}</a>
             </li>
           </ul>
         </div>
@@ -66,24 +65,26 @@ export default function Home() {
           <h2 id="mentorship">{t('Nurturing emerging talents')}</h2>
           <p className="lead">{t('Guidance and mentorship from senior artists. Through peer mentorship, masterclasses and shared space, they help the next generation find their footing.')}</p>
           <p className="actions">
-            <a className="button" href={to('/b/about/#mentorship')}>{t('How mentorship works')}</a>
-            <Out className="button button-outline" href={partner.url}>{t('Visit Art Community')}</Out>
+            <Out className="button" href={site.whatsapp}>{t('Join the WhatsApp group')}</Out>
           </p>
         </div>
         <Print name="symposium" alt={t('Engraving of two sculptors working on either side of a carved stone bust.')} width="1000" height="492" />
       </section>
 
-      <section className="dark" aria-labelledby="exhibition">
+      <section className="dark" aria-labelledby="involved">
         <div className="wrap exhibition">
           <Print name="monsoon" alt={t('Engraving of a gallery hung with paintings, with a bronze sculpture on a plinth.')} width="1000" height="771" />
           <div>
-            <h2 id="exhibition">{t(isPast(exhibition) ? 'Our latest exhibition' : 'Our next exhibition')}</h2>
-            <h3>{t(exhibition.name)}</h3>
-            <p>
-              {before}<time dateTime={exhibition.start}>{t(exhibition.startLabel)}</time>{after}
-              <br />{t(exhibition.venue)}, {t(exhibition.locality)}
-            </p>
-            <a className="button button-light" href={to('/b/exhibitions/')}>{t('See exhibitions and programmes')}</a>
+            <h2 id="involved">{t('Get involved')}</h2>
+            <ul className="topics">
+              {topics.map(([id, name, text]) => (
+                <li key={id}>
+                  <h3><a href={to(`/b/contact/#${id}`)}>{t(name)}</a></h3>
+                  <p>{t(text)}</p>
+                </li>
+              ))}
+            </ul>
+            <a className="button button-light" href={to('/b/contact/')}>{t('Contact us')}</a>
           </div>
         </div>
       </section>
