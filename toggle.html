@@ -1,4 +1,4 @@
-<!-- Switches between version A (index.html, src) and version B (b/). Added to every page by vite.config.js. -->
+<!-- Switches between version A (a/) and version B (b/). Added to every page by vite.config.js. -->
 <nav class="ab" aria-label="Site version">
   <a href="/" data-version="a" aria-label="Version A">A</a>
   <a href="/b/" data-version="b" aria-label="Version B">B</a>
@@ -20,8 +20,7 @@
     const page = inB ? path.slice(2) || '/' : path
     for (const a of document.querySelectorAll('.ab a')) {
       const b = a.dataset.version === 'b'
-      // Version A is in English only
-      a.href = b ? `/b${page}` : page.replace(/^\/(te|hi)\//, '/')
+      a.href = b ? `/b${page}` : page
       if (b === inB) a.setAttribute('aria-current', 'true')
       a.addEventListener('click', () => sessionStorage.setItem('ab-scroll', scrollY))
     }

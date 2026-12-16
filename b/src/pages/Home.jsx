@@ -1,8 +1,8 @@
-import { Calendar, Interviews, Out, Partners, Player, Print, Rich } from '../components.jsx'
+import { Interviews, Lead, Out, Partners, Player, Print } from '../components.jsx'
 import { profilePath } from '../founders.js'
 import { t, to } from '../i18n.js'
 import { works } from '../museum.js'
-import { interviews, partner, photos, topics, voices } from '../site.js'
+import { calendar, interviews, partner, photos, topics, voices } from '../site.js'
 
 const strip = ['cultural-fusion', 'bull', 'beauty-of-traditional', 'temple'].map((id) => works.find((w) => w.id === id))
 
@@ -11,11 +11,12 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
-          <h1 id="hero-title"><Words>{t('Unveiling Creativity: A Celebration of Telangana’s Artistic Spirit')}</Words></h1>
-          <p className="lead">{t('The Telangana Sculptors and Artists Association (TSAA) is a community of sculptors, painters, printmakers, photographers, visual artists and designers.')}</p>
+          <h1 id="hero-title"><Words>{t('Uniting Artists. Celebrating Creativity. Preserving Heritage.')}</Words></h1>
+          <p className="lead">{t('The Telangana Sculptors and Artists Association (TSAA) is a collective platform bringing together sculptors, painters, printmakers, photographers, visual artists and designers. Founded in 2017, TSAA works to strengthen the artistic community, create opportunities for creative exchange, and bring greater recognition to the art and cultural heritage of Telangana.')}</p>
           <p className="actions">
-            <Out className="button button-light" href={partner.url}>{t('Artist directory')}</Out>
-            <a className="button button-outline" href={to('/contact/#join')}>{t('Join the association')}</a>
+            <a className="button button-light" href={to('/about/')}>{t('Explore TSAA')}</a>
+            <a className="button button-outline" href={to('/contact/#join')}>{t('Join the Association')}</a>
+            <Out className="hero-link" href={partner.url}>{t('Discover Our Artists')}</Out>
           </p>
         </div>
         <Carousel photos={photos.filter((p) => !p.mediaOnly)} />
@@ -23,107 +24,94 @@ export default function Home() {
 
       <section className="section wrap statement" aria-labelledby="vision">
         <h2 id="vision"><Phrases>{t('Celebrating Art. Empowering Artists. Inspiring Generations.')}</Phrases></h2>
-        <p className="lead">{t('Established in 2017, the Telangana Sculptors and Artists Association (TSAA) envisions a thriving artistic community where creativity flourishes, artists are recognised and empowered, and art becomes a meaningful part of society. Rooted in Telangana’s rich cultural identity, we strive to nurture creative voices, celebrate artistic diversity, and inspire future generations through the enduring power of art.')}</p>
-        <a className="link" href={to('/about/')}>{t('About the association')}</a>
+        <Lead text={[
+          'Art is more than individual expression—it is a reflection of our society, culture, history and shared imagination.',
+          'Established in 2017, the Telangana Sculptors and Artists Association (TSAA) brings artists together through a shared commitment to creative expression, artistic recognition and cultural engagement. Rooted in Telangana’s rich artistic traditions and open to contemporary ideas, TSAA seeks to create a supportive environment where artists can connect, exchange knowledge, showcase their work and contribute to the wider cultural landscape.',
+          'From exhibitions and sculptors’ camps to heritage initiatives and conversations around art, TSAA works to make art more visible, accessible and meaningful to society.',
+        ]} />
+        <a className="button" href={to('/about/')}>{t('Discover TSAA')}</a>
       </section>
 
-      <Calendar>
-        <li className="calendar-wide">
-          <img src="/calendar/sketching.webp" alt={t('Two people standing side by side, drawing in sketchbooks.')} width="294" height="236" loading="lazy" decoding="async" />
-          <h3>{t('Public participation and creative communities')}</h3>
-          <p>{t('Workshops, art camps and interactive art, such as the interactive canvas at Art + Design.')}</p>
-          <a className="button button-small button-light" href={to('/contact/')}>{t('Get involved')}</a>
-        </li>
-      </Calendar>
-
-      {/* Hidden for now: What our artists make, and Nurturing emerging talents. To bring them back, remove this
-          comment and add disciplines and site to the site.js import, and lang to the i18n.js import.
-      <section className="section wrap" aria-labelledby="disciplines">
-        <h2 id="disciplines">{t('What our artists make')}</h2>
-        <ul className="disciplines">
-          {disciplines.map((d) => (
-            <li key={d.id}>
-              <span>{t(d.name)}</span>
-              {lang === 'te' ? <span className="telugu" lang="en">{d.name}</span> : <span className="telugu" lang="te">{d.te}</span>}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="accent nurture" aria-labelledby="mentorship">
-        <div className="wrap nurture-text">
-          <h2 id="mentorship">{t('Nurturing emerging talents')}</h2>
-          <p className="lead">{t('Guidance and mentorship from senior artists. Through peer mentorship, masterclasses and shared space, they help the next generation find their footing.')}</p>
-          <p className="actions">
-            <Out className="button" href={site.whatsapp}>{t('Join the WhatsApp group')}</Out>
-          </p>
-        </div>
-        <Print name="symposium" alt={t('Engraving of two sculptors working on either side of a carved stone bust.')} width="1000" height="492" />
-      </section>
-      */}
-
-      <section className="dark" aria-labelledby="involved">
-        <div className="wrap exhibition">
-          <Print name="monsoon" alt={t('Engraving of a gallery hung with paintings, with a bronze sculpture on a plinth.')} width="1000" height="771" />
-          <div>
-            <h2 id="involved">{t('Get involved')}</h2>
-            <ul className="topics">
-              {topics.map(([id, name, text]) => (
-                <li key={id}>
-                  <h3><a href={to(`/contact/#${id}`)}>{t(name)}</a></h3>
-                  <p>{t(text)}</p>
-                </li>
-              ))}
-            </ul>
-            <a className="button button-light" href={to('/contact/')}>{t('Contact us')}</a>
-          </div>
-        </div>
-      </section>
-
-      <section className="section wrap" aria-labelledby="museum">
-        <h2 id="museum">{t('Walk through the TSAA Gallery')}</h2>
-        <div className="strip">
-          {strip.map((w) => (
-            <img key={w.id} src={`/museum/${w.id}-sm.webp`} alt={`${t('{title} by {artist}', w)}. ${t(w.alt)}`} width={w.w} height={w.h} loading="lazy" decoding="async" />
-          ))}
-        </div>
-        <p className="lead">
-          {t('300+ artists benefited through TSAA art exhibitions and curated shows')}
-        </p>
-        <a className="link" href={to('/museum/')}>{t('Enter the TSAA Gallery')}</a>
-      </section>
-
-      <section className="section wrap flush" aria-labelledby="interviews">
-        <h2 id="interviews">{t('Voice of Indian Art')}</h2>
-        <p className="lead interviews-intro">
-          <Rich text="Interviews with artists from across India, filmed at India Art Festival 2026 by our partner, <a>Art Community</a>." links={[partner.instagram]} />
-        </p>
-        <Interviews items={interviews.slice(0, 4)} />
-        <Player />
-        <a className="link" href={to('/media/#interviews')}>{t('Watch all the interviews')}</a>
-      </section>
-
-      <section className="voices" aria-labelledby="voices">
+      <section className="calendar" aria-labelledby="calendar">
         <div className="wrap">
-          <h2 id="voices">{t('Voices of TSAA: community and leadership')}</h2>
-          <ul>
-            {voices.map((v) => (
-              <li key={v.id}>
-                <figure>
-                  <h3>{t(v.kind)}</h3>
-                  <figcaption>
-                    <img src={v.face} alt="" width="256" height="256" loading="lazy" decoding="async" />
-                    <span><strong><VoiceName {...v} /></strong><br />{t(v.role)}{v.tsaa && ', TSAA'}</span>
-                  </figcaption>
-                  {v.about ? <p className="voice-text">{t(v.about)}</p> : <blockquote><p className="voice-text">“{t(v.quote)}”</p></blockquote>}
-                </figure>
+          <h2 id="calendar">{t('Where Artists Meet, Create and Inspire')}</h2>
+          <Lead text={['TSAA creates platforms for artists to present their work, share ideas and engage with the public. Through exhibitions, creative gatherings, heritage initiatives and conversations, the association brings artistic practice into dialogue with the cultural life of Telangana.']} />
+          <ul className="calendar-cards">
+            {calendar.map((c) => (
+              <li key={c.name} className={c.wide && 'calendar-wide'}>
+                <img src={c.image} alt={t(c.alt)} width={c.w} height={c.h} loading="lazy" decoding="async" />
+                <h3>{t(c.name)}</h3>
+                <p>{t(c.text)}</p>
+                <a className="button button-small button-light" href={to(c.href)}>{t(c.link)}</a>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <Partners />
+      <section className="dark" aria-labelledby="involved">
+        <div className="wrap exhibition">
+          <Print name="monsoon" alt={t('Engraving of a gallery hung with paintings, with a bronze sculpture on a plinth.')} width="1000" height="771" />
+          <div>
+            <h2 id="involved">{t('Be Part of the Artistic Community')}</h2>
+            <Lead text={['Art grows stronger when artists connect, collaborate and share their experiences. Whether you are an artist looking for opportunities, an institution interested in collaboration, or an art enthusiast who wants to engage with the creative community, TSAA welcomes your participation.']} />
+            <ul className="topics">
+              {topics.filter((p) => p.name).map(({ id, name, text }) => (
+                <li key={id}>
+                  <h3><a href={to(`/contact/#${id}`)}>{t(name)}</a></h3>
+                  <p>{t(text)}</p>
+                </li>
+              ))}
+            </ul>
+            <a className="button button-light" href={to('/contact/')}>{t('Connect with TSAA')}</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section wrap" aria-labelledby="museum">
+        <h2 id="museum">{t('A Celebration of Artistic Expressions')}</h2>
+        <Lead text={['Discover the diverse creative voices represented through TSAA’s exhibitions and curated collections. The TSAA Gallery brings together paintings, sculptures, prints, photographs and other artistic expressions, offering audiences an opportunity to explore the ideas, materials, stories and cultural perspectives behind each work.']} />
+        <div className="strip">
+          {strip.map((w) => (
+            <img key={w.id} src={`/museum/${w.id}-sm.webp`} alt={`${t('{title} by {artist}', w)}. ${t(w.alt)}`} width={w.w} height={w.h} loading="lazy" decoding="async" />
+          ))}
+        </div>
+        <p>{t('Explore Heritage Horizons: A Celebration of Artistic Expressions, featuring 33 works by 31 artists from the TSAA Art Group Show at Salar Jung Museum, Hyderabad.')}</p>
+        <a className="button" href={to('/museum/')}>{t('Explore the TSAA Gallery')}</a>
+      </section>
+
+      <section className="section wrap flush" aria-labelledby="interviews">
+        <h2 id="interviews">{t('Voice of Indian Art')}</h2>
+        <Lead text={[
+          'Every artist has a story. Every creative practice carries a unique perspective.',
+          'Voice of Indian Art brings these stories into the public domain through conversations with artists from different regions and artistic backgrounds. Recorded at India Art Festival 2026, this interview series offers glimpses into artists’ journeys, inspirations, creative processes and approaches to art.',
+        ]} />
+        <Interviews items={interviews.slice(0, 4)} />
+        <Player />
+        <a className="button" href={to('/media/#interviews')}>{t('Watch Artist Interviews')}</a>
+      </section>
+
+      <section className="voices" aria-labelledby="voices">
+        <div className="wrap">
+          <div className="voices-intro">
+            <h2 id="voices">{t('Voices That Inspire the Artistic Community')}</h2>
+            <p>{t('The growth of an artistic community is shaped by the experience, vision and commitment of its artists and cultural leaders. TSAA brings together respected voices from the art world and its founding leadership to encourage creative exchange, recognise artistic contributions and strengthen the future of the arts.')}</p>
+          </div>
+          <ul>
+            {voices.map((v) => (
+              <li key={v.id}>
+                <div className="voice-person">
+                  <img src={v.face} alt="" width="256" height="256" loading="lazy" decoding="async" />
+                  <div><h3><VoiceName {...v} /></h3><p>{t(v.role)}{v.tsaa && ', TSAA'}</p></div>
+                </div>
+                <p className="voice-text">{t(v.about)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Partners title="Connecting with the Wider Cultural Ecosystem" text={['Art flourishes through collaboration and exchange. TSAA values connections with cultural institutions, museums, galleries, educational organisations, heritage bodies, creative communities and industry partners. These relationships create opportunities to bring artists, ideas and audiences together.']} />
     </>
   )
 }

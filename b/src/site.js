@@ -182,7 +182,7 @@ export const ecosystem = [
 
 export const nav = [
   { href: '/about/', label: 'About' },
-  { href: '/exhibitions/', label: 'Exhibitions & events' },
+  { href: '/exhibitions/', label: 'Exhibitions & Events' },
   { href: '/museum/', label: 'TSAA Gallery' },
   { href: '/media/', label: 'Media' },
 ]
@@ -204,6 +204,7 @@ export const artists = [
     name: 'Dr. Hothi Baswaraj',
     role: 'Sculptor, painter and co-founder',
     place: 'Hyderabad',
+    bio: 'Dr. Hothi Baswaraj is a contemporary sculptor and painter from Telangana. His artistic practice engages with sculpture, painting and the expressive possibilities of form and material. His work includes monumental public sculptures and distinctive approaches to sculptural making.',
     disciplines: ['sculpture', 'painting'],
   },
   {
@@ -211,13 +212,15 @@ export const artists = [
     name: 'Kota Partha Saradhi',
     role: 'Sculptor and co-founder',
     place: 'Telangana',
+    bio: 'Kota Partha Saradhi is a sculptor with over 25 years of experience. His artistic practice explores themes of humanity, identity and cultural heritage. His works include “Yodha” and the series “Our Tribes”, which engage with human resilience and indigenous traditions.',
     disciplines: ['sculpture'],
   },
   {
     id: 'ganesh-kumar-malthurkar',
     name: 'Ganesh Kumar Malthurkar',
-    role: 'Sculptor, researcher and co-founder',
+    role: 'Sculptor, designer, researcher and co-founder',
     place: 'Hyderabad',
+    bio: 'Ganesh Kumar Malthurkar is a sculptor, designer and researcher whose practice explores the relationship between material, form and creative expression. Working with wood, steel, bronze and iron, his work brings together artistic practice, design thinking and research. He is currently a PhD Scholar in Art and Design Education at the Department of Design, IIT Hyderabad.',
     disciplines: ['sculpture', 'printmaking'],
     portfolio: 'https://artcommunity.in/artist-directory/gannu',
   },
@@ -227,7 +230,6 @@ export const artists = [
 })
 
 export const exhibition = {
-  name: 'TSAA Annual Art Exhibition and Sculptors Camp',
   venue: 'State Gallery of Art',
   locality: 'Madhapur, Hyderabad',
 }
@@ -243,82 +245,108 @@ export const topicPrints = {
 
 export const mentorship = [
   {
-    name: 'Peer-to-peer mentorship',
-    text: 'Artists at different stages meet to look at work in progress and talk it through.',
+    name: 'Peer-to-Peer Mentorship',
+    text: 'A space for artists to share work in progress, exchange feedback, discuss creative challenges and learn from one another’s experiences.',
   },
   {
-    name: 'Masterclasses',
-    text: 'Senior artists teach technique and professional practice in person.',
+    name: 'Masterclasses & Knowledge Exchange',
+    text: 'Opportunities to engage with experienced artists and practitioners through demonstrations, discussions and focused learning sessions on artistic techniques, materials and professional practice.',
   },
+  // Grants and studio space are left out until TSAA confirms it offers them
   {
-    name: 'Grants and space for emerging artists',
-    text: 'Support for sculptors, painters, photographers, visual artists and designers who are starting out.',
+    name: 'Encouraging Emerging Artists',
+    text: 'Creating greater visibility for new and emerging artists and exploring opportunities for access to creative spaces, guidance and platforms to present their work.',
   },
 ]
 
 export const objectives = [
-  { name: 'Exchange ideas', text: 'Build camaraderie between artists across the visual arts.' },
-  { name: 'Nurture new talent', text: 'Give emerging artists guidance from experienced masters.' },
-  { name: 'Celebrate heritage', text: 'Preserve and share the sculptural legacy of Telangana and the Deccan.' },
-  { name: 'Sustain working artists', text: 'Build an inclusive community that lasts.' },
+  { name: 'Bringing Artists Together', text: 'Building connections across artistic disciplines and creating opportunities for artists to meet, exchange ideas, share experiences and develop professional relationships.' },
+  { name: 'Nurturing Creative Talent', text: 'Encouraging emerging artists through interaction with experienced practitioners, opportunities for learning and exposure to diverse artistic practices.' },
+  { name: 'Celebrating Art & Heritage', text: 'Recognising Telangana’s rich artistic traditions and the sculptural and cultural heritage of the Deccan, while encouraging new interpretations and contemporary expressions.' },
+  { name: 'Strengthening the Artistic Community', text: 'Working towards an inclusive environment where artists are recognised, creative voices are encouraged and artistic practice receives greater visibility and appreciation.' },
 ]
 
-// "A vibrant calendar" on the home page. Photos are from TSAA events; the panel and sketching
+// Activities on the home page. Photos are from TSAA events; the panel and sketching
 // ones are cut from the Art + Design collage in public/hero.
 export const calendar = [
   {
-    name: 'TSAA annual show',
-    text: 'The TSAA Annual Art Exhibition and Sculptors Camp, held every year in Hyderabad.',
+    name: 'TSAA Annual Art Exhibition & Sculptors Camp',
+    text: 'A platform for artists and sculptors to present their creative practices, exchange ideas and engage with fellow artists and audiences.',
     image: '/calendar/annual.webp', w: 720, h: 463,
     alt: 'Artists and guests, some wearing silk shawls, holding up the show’s booklet around a lit brass lamp in front of a TSAA banner.',
-    link: 'View annual show', href: '/exhibitions/#exhibition',
+    link: 'Explore the Annual Exhibition', href: '/exhibitions/#exhibition',
   },
   {
-    name: 'Curated shows at Salar Jung Museum',
-    text: 'Our Art Group Show brought 31 artists to the museum.',
+    name: 'Curated Exhibitions',
+    text: 'Bringing artists and their works into meaningful exhibition spaces, connecting diverse artistic expressions with audiences and cultural institutions.',
     image: '/calendar/curated.webp', w: 720, h: 463,
     alt: 'Artists and guests on stage beside an International Museum Day 2024 banner, with those in the front row holding certificates.',
-    link: 'Explore the works', href: '/museum/',
+    link: 'Explore Curated Shows', href: '/exhibitions/#curated',
   },
   {
-    name: 'Heritage walks',
-    text: 'Walks with artists through historic places, such as Charminar to Chowmahalla.',
+    name: 'Heritage Walks',
+    text: 'Connecting art, architecture, history and public spaces through guided explorations of Telangana’s cultural landmarks and historic neighbourhoods.',
     image: '/calendar/walk.webp', w: 720, h: 462,
     alt: 'A large group of walkers, school students and artists on steps beneath a tall arch, holding a World Heritage Day 2024 banner.',
-    link: 'See the walks', href: '/media/#photos',
+    link: 'Discover Heritage Initiatives', href: '/exhibitions/#walks',
   },
   {
-    name: 'Panel discussions and art talks',
-    text: 'Artists and designers on heritage, with demonstrations of AR and VR art, at Art + Design.',
+    name: 'Art Talks & Panel Discussions',
+    text: 'Creating opportunities for artists, designers, scholars and cultural practitioners to exchange perspectives on contemporary art, heritage and creative practice.',
     image: '/calendar/panel.webp', w: 440, h: 282,
     alt: 'A speaker at a lectern beside a seated panel on stage, seen from the audience.',
-    link: 'See event photos', href: '/media/',
+    link: 'Explore Conversations', href: '/exhibitions/#talks',
+  },
+  {
+    wide: true, name: 'Public Engagement & Creative Participation',
+    text: 'Encouraging wider participation in art through workshops, interactive experiences, art camps and community-oriented activities.',
+    image: '/calendar/sketching.webp', w: 294, h: 236,
+    alt: 'Two people standing side by side, drawing in sketchbooks.',
+    link: 'Get Involved', href: '/contact/',
   },
 ]
 
-// "Voices of TSAA": planned as three co-founders, then three leaders. Real, sourced words only.
-// A co-founder appears once their profile in founders.js has a `quote`. Add leaders to the list as
-// { id, kind: 'From our leaders', quote, name, role }, and take B P Sarathy out once all six are in.
-// A co-founder's `voice` is their words about TSAA, approved by them. Without one, the quote from their profile is used.
-const cofounders = ['kota-partha-saradhi', 'ganesh-kumar-malthurkar', 'hothi-baswaraj'].map((id) => founders.find((f) => f.id === id)).map((f) => ({
-  id: f.id, kind: 'Co-founder’s thought', quote: f.voice ?? f.quote, name: f.name, role: f.office, tsaa: true, face: `/founders/${f.id}-face.webp`,
-}))
-
-// `about` describes the person in our words, so it is shown without quotation marks.
+// "Voices of TSAA": a short introduction to each person. Their quotes, shown in version A, are left
+// out here until each person has approved the wording.
 // `face` is a small square photo, 256 pixels wide.
+const about = {
+  'kota-partha-saradhi': 'A sculptor committed to artistic expression, cultural identity and building meaningful platforms for artists.',
+  'ganesh-kumar-malthurkar': 'A sculptor, designer and researcher whose practice explores materials, form and contemporary creative expression.',
+  'hothi-baswaraj': 'A sculptor and painter whose creative practice reflects an engagement with form, material and artistic traditions.',
+}
 export const voices = [
-  // Name and award as in the 2017 Padma awards. The award is not part of the name.
-  { id: 'yadagiri-rao', kind: 'Leaders in the arts', about: 'A respected voice whose experience and contribution to the arts offer inspiration to the wider artistic community.', name: 'Aekka Yadagiri Rao', face: '/voices/aekka-yadagiri-rao.webp', url: 'https://www.aekkayadagirirao.com/', role: 'Eminent sculptor, Padma Shri 2017' },
-  { id: 'sivanagi-reddy', kind: 'Leaders in the arts', about: 'A distinguished perspective on the importance of art history, heritage conservation, and the relationship between artistic practice and cultural identity.', name: 'Dr. E. Sivanagi Reddy', face: '/voices/sivanagi-reddy.webp', url: 'https://www.linkedin.com/in/dr-emani-sivanagi-reddy-a5087622b/', role: 'Eminent art historian' },
-  ...cofounders,
+  // Padma awards may not be used as a title before a name, so the award is given with the role
+  { id: 'yadagiri-rao', name: 'Aekka Yadagiri Rao', role: 'Eminent sculptor, Padma Shri 2017', face: '/voices/aekka-yadagiri-rao.webp', url: 'https://www.aekkayadagirirao.com/', about: 'A distinguished sculptor whose contribution to Indian sculpture and artistic practice continues to inspire generations of artists.' },
+  { id: 'sivanagi-reddy', name: 'Dr. E. Sivanagi Reddy', role: 'Eminent art historian', face: '/voices/sivanagi-reddy.webp', url: 'https://www.linkedin.com/in/dr-emani-sivanagi-reddy-a5087622b/', about: 'An important voice in the understanding and preservation of art, architecture and cultural heritage, with a deep engagement in the history of the Deccan.' },
+  ...Object.keys(about).map((id) => {
+    const f = founders.find((x) => x.id === id)
+    return { id, name: f.name, role: f.office, tsaa: true, face: `/founders/${id}-face.webp`, about: about[id] }
+  }),
 ]
 
-// What people can write to us about: boxes on the home page and beside the contact form, and choices in the
-// form's dropdown. The first value is the box's address, as in /contact/#art-camps.
+// What people can write to us about. `id` is the address of its box beside the contact form, as in
+// /contact/#art-camps, and `enquiry` the choice in the form. `name` and `text` are the box on the home
+// page, and `programme` its name, text and button on the exhibitions page.
 export const topics = [
-  ['hampi-residency', 'Artist residency at Hampi', 'Ask about dates, who can apply and what the residency offers.'],
-  ['annual-art-show', 'TSAA annual art show', 'Ask about showing your work, visiting or supporting the show.'],
-  ['art-camps', 'Art camps', 'Ask about taking part in a camp, or hosting one with us.'],
-  ['volunteer', 'Volunteer with TSAA', 'Offer your time at our exhibitions, walks and workshops.'],
-  ['collaborate', 'Collaborative programmes', 'Plan an exhibition, workshop or walk with us, as an institution or a group.'],
+  { id: 'membership', enquiry: 'Artist Membership', text: 'Connect with the association and become part of a growing artistic community.' },
+  {
+    id: 'hampi-residency', enquiry: 'Artist Residency at Hampi', name: 'Artist Residency at Hampi', text: 'Enquire about opportunities for artistic exploration and engagement.',
+    programme: ['Artist Residency at Hampi', 'An opportunity to explore artistic practice in a culturally rich setting. Connect with TSAA to enquire about the proposed residency, its format, eligibility and availability.', 'Enquire About Residency'],
+  },
+  {
+    id: 'annual-art-show', enquiry: 'TSAA Annual Art Exhibition', name: 'Annual Art Exhibition', text: 'Connect with TSAA about exhibiting, visiting or supporting the show.',
+    programme: ['TSAA Annual Art Show', 'Be part of TSAA’s exhibition platform. Artists, art enthusiasts and supporters can connect with the association regarding participation, exhibition visits and collaboration.', 'Enquire About the Art Show'],
+  },
+  {
+    id: 'art-camps', enquiry: 'Art Camps', name: 'Art Camps', text: 'Participate in or propose a collaborative art camp.',
+    programme: ['Art Camps', 'Art camps create opportunities for artists to work, experiment, demonstrate techniques and exchange creative knowledge. Contact TSAA to discuss participation or propose a camp.', 'Enquire About Art Camps'],
+  },
+  {
+    id: 'volunteer', enquiry: 'Volunteering', name: 'Volunteer with TSAA', text: 'Contribute to exhibitions, heritage walks and creative programmes.',
+    programme: ['Volunteer with TSAA', 'Contribute your time, skills and enthusiasm to the association’s exhibitions, heritage initiatives and creative programmes.', 'Volunteer with TSAA'],
+  },
+  {
+    id: 'collaborate', enquiry: 'Collaborative Programmes', name: 'Collaborate with TSAA', text: 'Develop exhibitions, workshops and cultural initiatives with us.',
+    programme: ['Collaborative Programmes', 'TSAA welcomes proposals from institutions, organisations and creative groups interested in exhibitions, workshops, heritage walks and other art-related initiatives.', 'Propose a Collaboration'],
+  },
 ]

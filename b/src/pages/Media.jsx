@@ -1,23 +1,28 @@
-import { Conversations, Interviews, Out, PageHead, Player, Rich } from '../components.jsx'
+import { Conversations, Interviews, Lead, Out, PageHead, Player } from '../components.jsx'
 import { lang, t } from '../i18n.js'
-import { conversations, interviews, musiWalk, partner, photos, press, site } from '../site.js'
-
-const youtube = site.socials.find((s) => s.name === 'YouTube')
+import { conversations, interviews, musiWalk, partner, photos, press } from '../site.js'
 
 // Each section below is marked with one of these; the rules in index.css hide the others
 const kinds = [
   ['all', 'All', null],
-  ['videos', 'Video interviews', interviews.length + conversations.length],
-  ['photos', 'Photos and events', photos.length],
-  ['news', 'News', press.length + musiWalk.cuttings.length],
+  ['videos', 'Video Interviews', interviews.length + conversations.length],
+  ['photos', 'Photos & Events', photos.length],
+  ['news', 'News & Publications', press.length + musiWalk.cuttings.length],
 ]
 
 export default function Media() {
   return (
     <>
-      <PageHead title={t('Media')}>
-        {t('Photos from TSAA exhibitions, heritage walks and events, interviews with artists, and news coverage.')}
-      </PageHead>
+      <PageHead title="Stories of Art. Voices of Artists. Moments of Heritage." text={[
+        'Art is experienced through the works we create, the conversations we share and the moments that bring creative communities together.',
+        'The TSAA Media section documents the association’s exhibitions, events, heritage initiatives and interactions with artists. Through interviews, photographs, videos and media coverage, it offers a window into the people, ideas and activities shaping the artistic community.',
+        'Explore the stories, revisit important moments and hear directly from artists and cultural practitioners.',
+      ]} />
+
+      <section className="wrap media-intro" aria-labelledby="explore">
+        <h2 id="explore">{t('Explore Our Media')}</h2>
+        <Lead text={['Discover TSAA’s creative journey through interviews, event photographs and published stories.']} />
+      </section>
 
       <fieldset className="media-filter">
         <legend className="sr-only">{t('Show')}</legend>
@@ -33,20 +38,33 @@ export default function Media() {
 
       <section className="section wrap flush" aria-labelledby="interviews" data-media="videos">
         <h2 id="interviews">{t('Voice of Indian Art')}</h2>
-        <p className="lead interviews-intro">
-          <Rich text="Interviews with artists from across India, filmed at India Art Festival 2026 by our partner, <a>Art Community</a>." links={[partner.instagram]} />
-        </p>
+        <Lead text={[
+          'Every artist has a unique journey, shaped by personal experiences, creative influences and a distinctive way of seeing the world.',
+          'Voice of Indian Art is an interview series featuring artists from across India. Recorded at India Art Festival 2026, the series brings forward individual perspectives on artistic practice, creative journeys and the ideas that inspire their work.',
+          'Through these conversations, audiences can discover the people behind the artworks and gain a deeper understanding of the diversity of Indian art.',
+        ]} />
         <Interviews items={interviews} />
+        <Out className="button" href={partner.instagram}>{t('Watch All Interviews')}</Out>
       </section>
 
       <section className="section wrap flush" aria-labelledby="conversations" data-media="videos">
         <h2 id="conversations">{t('Canvas Conversations')}</h2>
+        <Lead text={[
+          'Canvas Conversations brings artists and creative practitioners into thoughtful dialogue about art, ideas, experiences and contemporary concerns.',
+          'From the emotional dimensions of art to ecology, social change, traditional practices and abstract expression, these conversations explore the many ways artists interpret and respond to the world around them.',
+          'Each interview offers an opportunity to listen, learn and discover different perspectives on creative practice.',
+        ]} />
         <Conversations items={conversations} />
         <Player />
+        <Out className="button" href="https://www.youtube.com/@DesignWithTejj">{t('Watch Canvas Conversations')}</Out>
       </section>
 
       <section className="section wrap flush" aria-labelledby="photos" data-media="photos">
-        <h2 id="photos">{t('Photos')}</h2>
+        <h2 id="photos">{t('Moments from the Artistic Community')}</h2>
+        <Lead text={[
+          'Photographs preserve the people, ideas and experiences that shape an artistic journey.',
+          'Explore moments from TSAA exhibitions, art events, cultural programmes, heritage walks and interactions with artists. This visual archive celebrates the participation of artists, institutions, cultural practitioners and audiences.',
+        ]} />
         <ul className="photos">
           {photos.map((p) => (
             <li key={p.file}>
@@ -71,33 +89,40 @@ export default function Media() {
       </section>
 
       <section className="section wrap split flush" aria-labelledby="press" data-media="news">
-        <h2 id="press">{t('In the news')}</h2>
+        <div>
+          <h2 id="press">{t('TSAA in the News')}</h2>
+          <Lead text={[
+            'Discover media coverage, articles and published stories featuring TSAA, its artists, exhibitions and cultural initiatives.',
+            'This section brings together external media references and publications that document the association’s work and its engagement with the wider art and heritage community.',
+          ]} />
+        </div>
         <ul className="press">
           {press.map((a) => (
             <li key={a.url}>
-              <h3><a href={a.url}>{a.title}</a></h3>
+              <h3>{a.title}</h3>
               <p className="quiet">{a.source}, <time dateTime={a.date}>{t(a.day)}</time></p>
               {a.text && <p>{t(a.text)}</p>}
-              {a.clipping && (
-                <a className="clipping" href={a.url}>
-                  <img src={a.clipping.src} alt={t(a.clipping.alt)} width={a.clipping.w} height={a.clipping.h} loading="lazy" decoding="async" />
-                  <span>{t('Read the full page')}</span>
-                </a>
-              )}
+              {a.clipping && <img className="clipping" src={a.clipping.src} alt={t(a.clipping.alt)} width={a.clipping.w} height={a.clipping.h} loading="lazy" decoding="async" />}
+              <Out className="link" href={a.url}>{t('Read the Article')}<span className="sr-only">: {a.title}</span></Out>
             </li>
           ))}
         </ul>
       </section>
 
       <section className="section wrap flush" aria-labelledby="musi" data-media="news">
-        <h2 id="musi">{t(musiWalk.name)}</h2>
-        <p className="lead interviews-intro">{t(musiWalk.text)}</p>
+        <h2 id="musi">{t('Documenting Heritage. Connecting Communities.')}</h2>
+        <Lead text={[
+          'TSAA’s engagement with heritage extends beyond the exhibition space. Through walks, discussions and public initiatives, the association encourages a closer relationship between artistic practice, historic places and cultural memory.',
+          'Explore documentation of heritage initiatives, including the Musi River and Heritage Interface Walk, and discover how artists and communities engage with the cultural landscape of Hyderabad.',
+        ]} />
+        <h3 className="cuttings-title">{t(musiWalk.name)}</h3>
+        <p>{t(musiWalk.text)}</p>
         <ul className="cuttings">
           {musiWalk.cuttings.map((c) => (
             <li key={c.image}>
               <a href={c.image} target="_blank" rel="noopener">
                 <img src={c.image} alt="" width={c.w} height={c.h} loading="lazy" decoding="async" />
-                <h3 lang={c.meaning ? 'te' : 'en'}>{c.title}</h3>
+                <h4 lang={c.meaning ? 'te' : 'en'}>{c.title}</h4>
                 <span className="sr-only"> {t('(opens in a new tab)')}</span>
               </a>
               {c.meaning && lang !== 'te' && <p>{t(c.meaning)}</p>}
@@ -105,16 +130,6 @@ export default function Media() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="accent" aria-labelledby="video" data-media="videos">
-        <div className="wrap split">
-          <h2 id="video">{t('More videos')}</h2>
-          <div>
-            <p className="lead">{t('See more from TSAA on our YouTube channel.')}</p>
-            <p className="actions"><Out className="button" href={youtube.url}>{t('Open YouTube')}</Out></p>
-          </div>
-        </div>
       </section>
     </>
   )

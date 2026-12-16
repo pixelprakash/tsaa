@@ -1,6 +1,6 @@
 import { plain, t, to } from './i18n.js'
 import { Bar, Reader } from './Reader.jsx'
-import { calendar, ecosystem, nav, partner, reel, site, video, videoEmbed } from './site.js'
+import { ecosystem, nav, partner, reel, site, video, videoEmbed } from './site.js'
 
 // Link to a social page or Art Community. Opens in a new tab, and tells screen readers so.
 export function Out({ href, children, ...rest }) {
@@ -56,7 +56,10 @@ export function Layout({ path: address, children }) {
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="footer">
         <div className="wrap footer-grid">
-          <p className="footer-name">{t(site.name)}</p>
+          <div>
+            <p className="footer-name">{t(site.name)}</p>
+            <p className="footer-about">{t('A collective platform for artists, sculptors and creative practitioners—celebrating art, empowering artists and inspiring generations.')}</p>
+          </div>
           <nav aria-label={t('Footer')}>
             <NavLinks path={path} />
             <a href={to('/contact/')}>{t('Contact')}</a>
@@ -64,7 +67,7 @@ export function Layout({ path: address, children }) {
             {site.socials.map((s) => <Social key={s.url} {...s} />)}
           </nav>
           <p className="footer-note">
-            <Rich text="Founded in {year}. Artist portfolios are hosted by our partner, <a>Art Community</a>." values={{ year: site.founded }} links={[partner.url]} />
+            {t('Founded in 2017.')} <Rich text="Artist portfolios are hosted through our partner, <a>Art Community</a>." links={[partner.url]} />
           </p>
         </div>
       </footer>
@@ -79,11 +82,17 @@ function NavLinks({ path }) {
   ))
 }
 
-export function PageHead({ title, children }) {
+// Paragraphs, the first one larger
+export function Lead({ text }) {
+  return text.map((p, i) => <p key={p} className={i === 0 ? 'lead' : undefined}>{t(p)}</p>)
+}
+
+export function PageHead({ title, subtitle, text }) {
   return (
     <div className="page-head wrap">
-      <h1>{title}</h1>
-      <p className="lead">{children}</p>
+      <h1>{t(title)}</h1>
+      {subtitle && <p className="subtitle">{t(subtitle)}</p>}
+      <Lead text={text} />
     </div>
   )
 }
@@ -102,7 +111,7 @@ export function ArtistRow({ artist, level: Heading = 'h3' }) {
         {artist.bio && <p>{t(artist.bio)}</p>}
         {artist.portfolio && (
           <Out className="link" href={artist.portfolio}>
-            {t('View portfolio on Art Community')}<span className="sr-only">: {artist.name}</span>
+            {t('View Artist Portfolio')}<span className="sr-only">: {artist.name}</span>
           </Out>
         )}
       </div>
@@ -117,33 +126,12 @@ function logoWidth({ w, h }) {
   return Math.min(0.46 * Math.sqrt(ratio), 0.84, 0.44 * ratio).toFixed(3)
 }
 
-// What TSAA puts on through the year, for the home and exhibitions pages. `children` are extra cards.
-export function Calendar({ children }) {
-  return (
-    <section className="calendar" aria-labelledby="calendar">
-      <div className="wrap">
-        <h2 id="calendar">{t('A vibrant calendar of art and public engagement')}</h2>
-        <p className="lead">{t('Annual events, curated exhibitions, walks and panel discussions that bring people into the creative life of Telangana.')}</p>
-        <ul className="calendar-cards">
-          {calendar.map((c) => (
-            <li key={c.name}>
-              <img src={c.image} alt={t(c.alt)} width={c.w} height={c.h} loading="lazy" decoding="async" />
-              <h3>{t(c.name)}</h3>
-              <p>{t(c.text)}</p>
-              <a className="button button-small button-light" href={to(c.href)}>{t(c.link)}</a>
-            </li>
-          ))}
-          {children}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
-export function Partners() {
+export function Partners({ title, text, children }) {
   return (
     <section className="section wrap" aria-labelledby="ecosystem">
-      <h2 id="ecosystem">{t('Ecosystem')}</h2>
+      <h2 id="ecosystem">{t(title)}</h2>
+      <Lead text={text} />
+      {children}
       <ul className="partners">
         {ecosystem.map((p) => (
           <li key={p.name}>

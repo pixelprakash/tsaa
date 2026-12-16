@@ -1,17 +1,15 @@
-// Runs after the client and server builds. Writes one HTML file and one
-// Markdown file per page, plus sitemap.xml, robots.txt and llms.txt. While both versions
-// are shown, version B (b/) gets HTML only and is hidden from search engines, since it
-// repeats version A. While A is switched off (versions.js), B takes over all of this.
+// Runs after the client and server builds. Writes one HTML file per page of each version,
+// plus sitemap.xml, robots.txt, llms.txt and a Markdown file for each English page. These
+// come from version A. Version B has HTML only and is hidden from search engines, since it
+// covers the same ground.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { showVersionA } from '../versions.js'
+import { showVersionB } from '../versions.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
 const load = (file) => import(pathToFileURL(join(root, 'dist-ssr', file)))
-const a = await load('entry-server.js')
-const b = await load('b/entry-server.js')
 
 async function write(file, text) {
   const target = join(dist, file)
@@ -75,52 +73,42 @@ function html({ template, scripts }, page, body, head) {
     .replace('</body>', () => `${speculation}\n  </body>`)
 }
 
-const templateB = await loadTemplate('b/index.html')
-
-if (showVersionA) {
-  const templateA = await loadTemplate('index.html')
-  for (const page of a.pages) {
-    const body = a.render(page)
-    await write(`${page.path}index.html`, html(templateA, page, body, a.head(page)))
-    await write(`${page.path}index.md`, `${markdown(body)}\n`)
+async function writeVersion(folder, isMain) {
+  const site = await load(`${folder}/entry-server.js`)
+  const blank = await loadTemplate(`${folder}/index.html`)
+  // Vite leaves the empty template here. For B, its home page then takes its place.
+  await rm(join(dist, folder), { recursive: true })
+  const all = []
+  for (const { code, html: tag } of site.languages) {
+    const home = site.to('/', code)
+    const template = { ...blank, template: blank.template.replace('<html lang="en-IN">', `<html lang="${tag}">`) }
+    for (const page of site.pagesIn(code)) {
+      const body = site.render(page)
+      // Links must stay in the same version and language. Only the language switcher crosses over.
+      const stray = [...body.matchAll(/<a [^>]*?href="(\/[^"]*)"[^>]*>/g)]
+        .filter(([tag, href]) => !tag.includes('hrefLang') && !tag.includes('hreflang') && /\/(#.*)?$/.test(href))
+        .find(([, href]) => !href.startsWith(home) || site.langOf(href) !== code || (isMain && href.startsWith('/b/')))
+      if (stray) throw new Error(`${page.path} links to ${stray[1]}, which is in another version or language`)
+      await write(`${page.path}index.html`, html(template, page, body, site.head({ ...page, noindex: !isMain })))
+      if (isMain && code === 'en') await write(`${page.path}index.md`, `${markdown(body)}\n`)
+      all.push(page)
+    }
   }
-  await write('404.html', html(templateA, a.notFound, a.render(a.notFound), a.head(a.notFound)))
-}
-
-const pagesInB = []
-for (const { code, html: tag } of b.languages) {
-  const home = b.to('/', code)
-  const template = { ...templateB, template: templateB.template.replace('<html lang="en-IN">', `<html lang="${tag}">`) }
-  for (const page of b.pagesIn(code)) {
-    const body = b.render(page)
-    // Links must stay in version B and in the same language. Only the language switcher crosses over.
-    const stray = [...body.matchAll(/<a [^>]*?href="(\/[^"]*)"[^>]*>/g)]
-      .filter(([tag, href]) => !tag.includes('hrefLang') && !tag.includes('hreflang') && /\/(#.*)?$/.test(href))
-      .find(([, href]) => !href.startsWith(home) || b.langOf(href) !== code)
-    if (stray) throw new Error(`${page.path} links to ${stray[1]}, which is outside ${home} or in another language`)
-    await write(`${page.path}index.html`, html(template, page, body, b.head({ ...page, noindex: showVersionA })))
-    if (!showVersionA && code === 'en') await write(`${page.path}index.md`, `${markdown(body)}\n`)
-    pagesInB.push(page)
+  if (site.missing.size) {
+    await writeFile(join(root, 'missing-translations.json'), JSON.stringify([...site.missing], null, 1))
+    throw new Error(`${site.missing.size} phrases have no translation. See missing-translations.json, then add them to ${folder}/src/translations.js`)
   }
-}
-if (b.missing.size) {
-  await writeFile(join(root, 'missing-translations.json'), JSON.stringify([...b.missing], null, 1))
-  throw new Error(`${b.missing.size} phrases have no translation. See missing-translations.json, then add them to b/src/translations.js`)
+  if (isMain) {
+    const english = site.pagesIn('en')
+    await write('404.html', html(blank, site.notFound, site.render(site.notFound), site.head(site.notFound)))
+    await write('sitemap.xml', site.sitemap(all))
+    await write('llms.txt', site.llms(english))
+    await write('robots.txt', site.robots())
+  }
+  console.log(`Prerendered ${all.length} pages of version ${folder.toUpperCase()}`)
 }
 
-if (showVersionA) {
-  await write('sitemap.xml', a.sitemap())
-  await write('llms.txt', a.llms())
-  await write('robots.txt', a.robots())
-} else {
-  // Vite leaves B's empty template here; its pages are at the top level
-  await rm(join(dist, 'b'), { recursive: true })
-  const english = b.pagesIn('en')
-  await write('404.html', html(templateB, b.notFound, b.render(b.notFound), b.head(b.notFound)))
-  await write('sitemap.xml', b.sitemap(pagesInB))
-  await write('llms.txt', b.llms(english))
-  await write('robots.txt', b.robots())
-}
+await writeVersion('a', true)
+if (showVersionB) await writeVersion('b', false)
 await rm(join(root, 'dist-ssr'), { recursive: true })
-for (const file of usedCss) await rm(join(dist, file))
-console.log(`Prerendered ${showVersionA ? a.pages.length : 'no'} pages of version A and ${pagesInB.length} of version B`)
+for (const file of usedCss) await rm(join(dist, file), { force: true })

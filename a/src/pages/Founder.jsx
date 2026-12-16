@@ -1,0 +1,88 @@
+import { Out } from '../components.jsx'
+import { founders, profilePath } from '../founders.js'
+import { lang, t, to } from '../i18n.js'
+import { titleOf, works } from '../museum.js'
+
+export default function Founder({ founder }) {
+  const shown = works.filter((w) => w.artist === founder.museumName)
+  const others = founders.filter((f) => f !== founder)
+  const { portrait } = founder
+
+  return (
+    <article>
+      <header className="profile-head wrap">
+        <div>
+          <nav className="crumbs" aria-label={t('Breadcrumb')}>
+            <a href={to('/about/')}>{t('About')}</a>
+          </nav>
+          <h1>{founder.name}</h1>
+          <p className="lead">{t(founder.office)}, TSAA<br />{t(founder.craft)}</p>
+          {founder.website && <p><Out className="button" href={founder.website}>{t('Professional website')}</Out></p>}
+        </div>
+        <img src={`/founders/${founder.id}.webp`} alt={t(portrait.alt)} width={portrait.w} height={portrait.h} fetchPriority="high" />
+      </header>
+
+      <div className="section wrap split profile-about">
+        <h2>{lang === 'en' ? 'About' : t('Profile')}</h2>
+        <div>{founder.about.map((p) => <p className="lead" key={p}>{t(p)}</p>)}</div>
+      </div>
+
+      {founder.quote && (
+        <div className="accent">
+          <figure className="wrap quote">
+            <blockquote><p>“{t(founder.quote)}”</p></blockquote>
+            <figcaption>{founder.name}</figcaption>
+          </figure>
+        </div>
+      )}
+
+      <section className="section wrap" aria-labelledby="works">
+        <h2 id="works">{t('In the TSAA Gallery')}</h2>
+        <ul className="profile-works">
+          {shown.map((w) => (
+            <li key={w.id}>
+              <img src={`/museum/${w.id}-sm.webp`} alt={t(w.alt)} width={w.w} height={w.h} loading="lazy" decoding="async" />
+              <p>{titleOf(w)}{w.medium && `, ${t(w.medium).toLowerCase()}`}</p>
+            </li>
+          ))}
+        </ul>
+        {shown.some((w) => w.id.startsWith('gannu')) && <p className="quiet">{t(shown[0].note)}</p>}
+        <a className="link" href={to('/museum/')}>{t('Enter the TSAA Gallery')}</a>
+      </section>
+
+      <div className="wrap records">
+        {founder.sections.map((s) => (
+          <section key={s.title} className="split" aria-label={t(s.title)}>
+            <h2>{t(s.title)}</h2>
+            <ul>
+              {s.records.map(([year, text]) => (
+                <li key={year + text} className={s.records.some(([y]) => y) ? 'dated' : undefined}>
+                  {year ? <span className="year">{year} </span> : null}
+                  <span className="entry">{t(text)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      {founder.sameAs.length > 0 && (
+        <p className="wrap"><Out className="link" href={founder.sameAs[0]}>{t('View portfolio on Art Community')}</Out></p>
+      )}
+
+      <nav className="section wrap" aria-labelledby="others">
+        <h2 id="others">{t('Other co-founders')}</h2>
+        <ul className="others">
+          {others.map((f) => (
+            <li key={f.id}>
+              <a href={to(profilePath(f.id))}>
+                <img src={`/founders/${f.id}.webp`} alt="" width={f.portrait.w} height={f.portrait.h} loading="lazy" decoding="async" />
+                <span>{f.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </article>
+  )
+}
