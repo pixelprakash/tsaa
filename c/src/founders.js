@@ -15,7 +15,7 @@ export const founders = [
     voice: 'Art must connect with people and nature. By creating platforms for artists to share their stories, processes, and ideas, we can strengthen public awareness and appreciation of Indian art.',
     craft: 'Sculptor',
     portrait: { w: 480, h: 609, alt: 'Portrait of Kota Partha Saradhi with his sculpture Yodha behind him.' },
-    summary: 'Sculptor with 25 years of experience, known for “Yodha” and the series “Our Tribes”.',
+    summary: 'Sculptor, activist and nature explorer, recognised for his works “Yodha” and the series “Our Tribes”.',
     about: [
       'Kota Partha Saradhi is a sculptor with 25 years of experience.',
       'His work “Yodha” portrays humanity as warriors, reflecting life’s battles and the resilience to overcome them. His series “Our Tribes” celebrates the traditions and heritage of indigenous communities.',
@@ -136,7 +136,7 @@ export const founders = [
     voice: 'TSAA’s collective vision is rooted in creating a strong platform for artists, encouraging creative exchange and strengthening the professional art community.',
     craft: 'Sculptor, designer and researcher, also known as ? Gannu',
     portrait: { w: 480, h: 609, alt: 'Portrait of Ganesh Kumar Malthurkar in a cream shirt, looking to one side.' },
-    summary: 'Sculptor, designer and PhD researcher at IIT Hyderabad who combines wood with steel, bronze and iron.',
+    summary: 'Sculptor, innovator and PhD researcher in Art and Design Education at IIT Hyderabad.',
     about: [
       'Ganesh Kumar Malthurkar is a sculptor, a user experience consultant with over 15 years in industry, and a PhD researcher in design education at IIT Hyderabad.',
       'He models clay and terracotta, carves wood and stone, and casts fibre and metal. He specialises in combining wood with steel, bronze and iron to create installations, and is bringing augmented reality, virtual reality and artificial intelligence into sculpture.',
