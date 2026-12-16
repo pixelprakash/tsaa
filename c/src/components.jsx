@@ -1,4 +1,4 @@
-import { plain, t, to } from './i18n.js'
+import { lang, plain, t, to } from './i18n.js'
 import { Bar, Reader } from './Reader.jsx'
 import { ecosystem, nav, partner, reel, site, video, videoEmbed } from './site.js'
 
@@ -56,10 +56,7 @@ export function Layout({ path: address, children }) {
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="footer">
         <div className="wrap footer-grid">
-          <div>
-            <p className="footer-name">{t(site.name)}</p>
-            <p className="footer-about">{t('A collective platform for artists, sculptors and creative practitioners—celebrating art, empowering artists and inspiring generations.')}</p>
-          </div>
+          <p className="footer-name">{t(site.name)}</p>
           <nav aria-label={t('Footer')}>
             <NavLinks path={path} />
             <a href={to('/contact/')}>{t('Contact')}</a>
@@ -67,7 +64,7 @@ export function Layout({ path: address, children }) {
             {site.socials.map((s) => <Social key={s.url} {...s} />)}
           </nav>
           <p className="footer-note">
-            {t('Founded in 2017.')} <Rich text="Artist portfolios are hosted through our partner, <a>Art Community</a>." links={[partner.url]} />
+            <Rich text="Founded in {year}. Artist portfolios are hosted by our partner, <a>Art Community</a>." values={{ year: site.founded }} links={[partner.url]} />
           </p>
           <p className="footer-note footer-credit">
             <Rich text="Powered by <a>InnoMission</a>" links={['https://www.innomission.in']} />
@@ -112,10 +109,10 @@ export function ArtistRow({ artist, level: Heading = 'h3' }) {
       </div>
       <div>
         {artist.bio && <p>{t(artist.bio)}</p>}
-        {artist.portfolio && (
-          <Out className="link" href={artist.portfolio}>
-            {t('View Artist Portfolio')}<span className="sr-only">: {artist.name}</span>
-          </Out>
+        {artist.profile && (
+          <a className="link" href={to(artist.profile)}>
+            {t('View profile')}<span className="sr-only">: {artist.name}</span>
+          </a>
         )}
       </div>
     </li>
@@ -205,5 +202,24 @@ export function Player() {
         <button className="menu-button" type="button" data-close-player="">{t('Close')}</button>
       </div>
     </dialog>
+  )
+}
+
+// Newspaper cuttings, each opening the whole cutting. `Heading` depends on what the list sits under.
+export function Cuttings({ items, Heading = 'h4' }) {
+  return (
+    <ul className="cuttings">
+      {items.map((c) => (
+        <li key={c.image}>
+          <a href={c.image} target="_blank" rel="noopener">
+            <img src={c.image} alt="" width={c.w} height={c.h} loading="lazy" decoding="async" />
+            <Heading lang={c.meaning ? 'te' : 'en'}>{c.title}</Heading>
+            <span className="sr-only"> {t('(opens in a new tab)')}</span>
+          </a>
+          {c.meaning && lang !== 'te' && <p>{t(c.meaning)}</p>}
+          <p className="quiet">{c.source}, <time dateTime={c.date}>{t(c.day)}</time>{c.page && <>, {t('page {page}', c)}</>}</p>
+        </li>
+      ))}
+    </ul>
   )
 }

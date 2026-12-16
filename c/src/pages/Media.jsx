@@ -1,5 +1,5 @@
-import { Conversations, Interviews, Lead, Out, PageHead, Player } from '../components.jsx'
-import { lang, t } from '../i18n.js'
+import { Cuttings, Conversations, Interviews, Lead, Out, PageHead, Player } from '../components.jsx'
+import { t } from '../i18n.js'
 import { conversations, interviews, musiWalk, partner, photos, press } from '../site.js'
 
 // Each section below is marked with one of these; the rules in index.css hide the others
@@ -118,19 +118,7 @@ export default function Media() {
         ]} />
         <h3 className="cuttings-title">{t(musiWalk.name)}</h3>
         <p>{t(musiWalk.text)}</p>
-        <ul className="cuttings">
-          {musiWalk.cuttings.map((c) => (
-            <li key={c.image}>
-              <a href={c.image} target="_blank" rel="noopener">
-                <img src={c.image} alt="" width={c.w} height={c.h} loading="lazy" decoding="async" />
-                <h4 lang={c.meaning ? 'te' : 'en'}>{c.title}</h4>
-                <span className="sr-only"> {t('(opens in a new tab)')}</span>
-              </a>
-              {c.meaning && lang !== 'te' && <p>{t(c.meaning)}</p>}
-              <p className="quiet">{c.source}, <time dateTime={c.date}>{t(c.day)}</time>, {t('page {page}', c)}</p>
-            </li>
-          ))}
-        </ul>
+        <Cuttings items={musiWalk.cuttings} />
       </section>
     </>
   )

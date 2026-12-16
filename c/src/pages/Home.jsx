@@ -75,7 +75,7 @@ export default function Home() {
             <img key={w.id} src={`/museum/${w.id}-sm.webp`} alt={`${t('{title} by {artist}', w)}. ${t(w.alt)}`} width={w.w} height={w.h} loading="lazy" decoding="async" />
           ))}
         </div>
-        <p>{t('Explore Heritage Horizons: A Celebration of Artistic Expressions, featuring 33 works by 31 artists from the TSAA Art Group Show at Salar Jung Museum, Hyderabad.')}</p>
+        <p>{t('Explore Heritage Horizons: A Celebration of Artistic Expressions. 300+ artists benefited through TSAA art exhibitions and curated shows.')}</p>
         <a className="button" href={to('/museum/')}>{t('Explore the TSAA Gallery')}</a>
       </section>
 
@@ -92,18 +92,18 @@ export default function Home() {
 
       <section className="voices" aria-labelledby="voices">
         <div className="wrap">
-          <div className="voices-intro">
-            <h2 id="voices">{t('Voices That Inspire the Artistic Community')}</h2>
-            <p>{t('The growth of an artistic community is shaped by the experience, vision and commitment of its artists and cultural leaders. TSAA brings together respected voices from the art world and its founding leadership to encourage creative exchange, recognise artistic contributions and strengthen the future of the arts.')}</p>
-          </div>
+          <h2 id="voices">{t('Voices of TSAA: community and leadership')}</h2>
           <ul>
             {voices.map((v) => (
               <li key={v.id}>
-                <div className="voice-person">
-                  <img src={v.face} alt="" width="256" height="256" loading="lazy" decoding="async" />
-                  <div><h3><VoiceName {...v} /></h3><p>{t(v.role)}{v.tsaa && ', TSAA'}</p></div>
-                </div>
-                <p className="voice-text">{t(v.about)}</p>
+                <figure>
+                  <h3>{t(v.kind)}</h3>
+                  <figcaption>
+                    <img src={v.face} alt="" width="256" height="256" loading="lazy" decoding="async" />
+                    <span><strong><VoiceName {...v} /></strong><br />{t(v.role)}{v.tsaa && ', TSAA'}</span>
+                  </figcaption>
+                  {v.about ? <p className="voice-text">{t(v.about)}</p> : <blockquote><p className="voice-text">“{t(v.quote)}”</p></blockquote>}
+                </figure>
               </li>
             ))}
           </ul>

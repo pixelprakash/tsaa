@@ -24,6 +24,7 @@ export const founders = [
     sections: [
       {
         title: 'Solo exhibition',
+        photo: { src: '/press/basava-visitors-2026.webp', w: 1280, h: 720, alt: 'A group of visitors looking at a tall dark metal sculpture of a bull while one of them points to its details.', caption: 'Visitors at the Basava exhibition, State Gallery of Art, Madhapur' },
         records: [['2026', 'Basava, Chitramayee State Gallery of Art, Madhapur, Hyderabad, 25 to 30 July']],
       },
       {

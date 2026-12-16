@@ -140,6 +140,38 @@ export const press = [
   },
 ]
 
+// Cuttings about a co-founder's work, shown on their profile. The Vaartha date is the one its report
+// is filed under; the Andhra Prabha cutting shows no date, only that it covers the opening.
+export const founderCuttings = {
+  'hothi-baswaraj': [
+    {
+      title: '‘బసవ’ కళా ప్రదర్శన', meaning: '‘Basava’ art exhibition',
+      source: 'Telugu Prabha', date: '2026-07-31', day: '31 July 2026', page: 11,
+      image: '/press/basava-telugu-prabha.webp', w: 984, h: 572,
+    },
+    {
+      title: 'స్టేట్ ఆర్ట్ గ్యాలరీలో శిల్పకళా ప్రదర్శన', meaning: 'Sculpture exhibition at the State Art Gallery',
+      source: 'Vaartha', date: '2026-07-28', day: '28 July 2026',
+      image: '/press/basava-vaartha.webp', w: 895, h: 1030,
+    },
+    {
+      title: 'Artist shows Basava’s cultural role',
+      source: 'Deccan Chronicle', date: '2026-07-26', day: '26 July 2026',
+      image: '/press/basava-deccan-chronicle.webp', w: 704, h: 428,
+    },
+    {
+      title: 'సమాజానికి కళలే ప్రేరణ', meaning: 'The arts inspire society',
+      source: 'Andhra Prabha', date: '2026-07', day: 'July 2026',
+      image: '/press/basava-andhra-prabha.webp', w: 520, h: 1065,
+    },
+    {
+      title: 'Events Today: Basava, a solo show by sculptor Dr Hothi Baswaraj',
+      source: 'Deccan Chronicle', date: '2026-07-25', day: '25 July 2026',
+      image: '/press/basava-deccan-chronicle-events.webp', w: 386, h: 356,
+    },
+  ],
+}
+
 // Newspaper cuttings about one event. `meaning` translates a Telugu headline; dates and pages are as
 // printed on the cuttings. They name the artists but don't mention TSAA, so the text doesn't either.
 export const musiWalk = {
@@ -318,22 +350,21 @@ export const calendar = [
   },
 ]
 
-// "Voices of TSAA": a short introduction to each person. Their quotes, shown in version A, are left
-// out here until each person has approved the wording.
+// "Voices of TSAA": planned as three co-founders, then three leaders. Real, sourced words only.
+// A co-founder appears once their profile in founders.js has a `quote`. Add leaders to the list as
+// { id, kind: 'From our leaders', quote, name, role }, and take B P Sarathy out once all six are in.
+// A co-founder's `voice` is their words about TSAA, approved by them. Without one, the quote from their profile is used.
+const cofounders = ['kota-partha-saradhi', 'ganesh-kumar-malthurkar', 'hothi-baswaraj'].map((id) => founders.find((f) => f.id === id)).map((f) => ({
+  id: f.id, kind: 'Co-founder’s thought', quote: f.voice ?? f.quote, name: f.name, role: f.office, tsaa: true, face: `/founders/${f.id}-face.webp`,
+}))
+
+// `about` describes the person in our words, so it is shown without quotation marks.
 // `face` is a small square photo, 256 pixels wide.
-const about = {
-  'kota-partha-saradhi': 'A sculptor committed to artistic expression, cultural identity and building meaningful platforms for artists.',
-  'ganesh-kumar-malthurkar': 'A sculptor, designer and researcher whose practice explores materials, form and contemporary creative expression.',
-  'hothi-baswaraj': 'A sculptor and painter whose creative practice reflects an engagement with form, material and artistic traditions.',
-}
 export const voices = [
-  // Padma awards may not be used as a title before a name, so the award is given with the role
-  { id: 'yadagiri-rao', name: 'Aekka Yadagiri Rao', role: 'Eminent sculptor, Padma Shri 2017', face: '/voices/aekka-yadagiri-rao.webp', url: 'https://www.aekkayadagirirao.com/', about: 'A distinguished sculptor whose contribution to Indian sculpture and artistic practice continues to inspire generations of artists.' },
-  { id: 'sivanagi-reddy', name: 'Dr. E. Sivanagi Reddy', role: 'Eminent art historian', face: '/voices/sivanagi-reddy.webp', url: 'https://www.linkedin.com/in/dr-emani-sivanagi-reddy-a5087622b/', about: 'An important voice in the understanding and preservation of art, architecture and cultural heritage, with a deep engagement in the history of the Deccan.' },
-  ...Object.keys(about).map((id) => {
-    const f = founders.find((x) => x.id === id)
-    return { id, name: f.name, role: f.office, tsaa: true, face: `/founders/${id}-face.webp`, about: about[id] }
-  }),
+  // Name and award as in the 2017 Padma awards. The award is not part of the name.
+  { id: 'yadagiri-rao', kind: 'Leaders in the arts', about: 'A respected voice whose experience and contribution to the arts offer inspiration to the wider artistic community.', name: 'Aekka Yadagiri Rao', face: '/voices/aekka-yadagiri-rao.webp', url: 'https://www.aekkayadagirirao.com/', role: 'Eminent sculptor, Padma Shri 2017' },
+  { id: 'sivanagi-reddy', kind: 'Leaders in the arts', about: 'A distinguished perspective on the importance of art history, heritage conservation, and the relationship between artistic practice and cultural identity.', name: 'Dr. E. Sivanagi Reddy', face: '/voices/sivanagi-reddy.webp', url: 'https://www.linkedin.com/in/dr-emani-sivanagi-reddy-a5087622b/', role: 'Eminent art historian' },
+  ...cofounders,
 ]
 
 // What people can write to us about. `id` is the address of its box beside the contact form, as in
