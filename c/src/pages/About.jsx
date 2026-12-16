@@ -5,12 +5,14 @@ import { artists, mentorship, objectives, partner } from '../site.js'
 export default function About() {
   return (
     <>
-      <PageHead title="A Collective Voice for Art, Artists and Heritage" text={[
-        'The Telangana Sculptors and Artists Association (TSAA) was founded in 2017 with a shared vision: to bring artists together, strengthen the creative community and celebrate the artistic and cultural heritage of Telangana.',
-        'TSAA provides a common platform for sculptors, painters, printmakers, photographers, visual artists and designers to connect, exchange ideas and present their work. The association recognises the importance of both traditional artistic knowledge and contemporary creative practices, encouraging dialogue between generations, disciplines and communities.',
-        'At its heart, TSAA believes that artists play an essential role in shaping cultural identity, enriching society and inspiring future generations.',
+      <PageHead title="Our vision, mentorship and leadership" text={[
+        'TSAA was founded in 2017 as a shared platform for Telangana’s artists: a place to meet, exchange ideas and raise the profile of the state’s cultural heritage.',
       ]} />
-      <section className="section wrap" aria-labelledby="vision">
+      <section className="section wrap split flush" aria-labelledby="tsaa-vision">
+        <h2 id="tsaa-vision">{t('TSAA Vision')}</h2>
+        <p className="vision">{t('To create a thriving and collaborative artistic community where artists are empowered, creativity flourishes, and Telangana’s art and visual culture inspire generations.')}</p>
+      </section>
+      <section className="section wrap flush" aria-labelledby="vision">
         <h2 id="vision">{t('Our Vision in Action')}</h2>
         <Lead text={['Our work is guided by a commitment to building a connected, supportive and culturally engaged artistic community.']} />
         <Terms items={objectives} />

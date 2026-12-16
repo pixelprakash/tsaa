@@ -709,3 +709,5 @@ img.clipping { margin-top: 1.25rem; border: 1px solid var(--line); }
 .record-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .record-photo figcaption { margin-top: 0.75rem; }
 @media (max-width: 560px) { .records .cuttings { grid-template-columns: minmax(0, 1fr); } }
+.vision { font: clamp(1.5rem, 2.6vw, 2.25rem)/1.3 var(--serif); letter-spacing: -0.01em; color: var(--gunugu); text-wrap: pretty; }
+:is(html:lang(te), html:lang(hi)) .vision { letter-spacing: 0; line-height: 1.5; }
