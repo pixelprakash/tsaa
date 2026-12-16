@@ -8,7 +8,7 @@ const redirects = JSON.parse(readFileSync('vercel.json', 'utf8')).redirects.map(
   from: new RegExp(`^${source.replace(/:(\w+)(\([^)]*\))?/g, (_, name, pattern) => `(?<${name}>${pattern ?? '[^/]+'})`)}$`),
   destination,
 }))
-for (const v of ['b', 'c']) {
+for (const v of ['b', 'c', 'd']) {
   if (redirects.some((r) => r.from.test(`/${v}/`)) === extraVersions.includes(v)) throw new Error(`versions.js and vercel.json disagree about version ${v.toUpperCase()}. See versions.js.`)
 }
 
@@ -32,7 +32,7 @@ const versions = {
     server.middlewares.use(redirect)
   },
   // The dev server has no page files, so point every page at its version's index.html.
-  // Addresses with a dot are source files, including the ones in a/, b/ and c/
+  // Addresses with a dot are source files, including the ones in a/, b/, c/ and d/
   configureServer(server) {
     server.middlewares.use((req, res, next) => (req.url.split('?')[0].includes('.') ? next() : redirect(req, res, next)))
     server.middlewares.use((req, res, next) => {

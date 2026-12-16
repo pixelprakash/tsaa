@@ -76,7 +76,7 @@ function html({ template, scripts }, page, body, head) {
 async function writeVersion(folder, isMain) {
   const site = await load(`${folder}/entry-server.js`)
   const blank = await loadTemplate(`${folder}/index.html`)
-  // Vite leaves the empty template here. For B and C, the home page then takes its place.
+  // Vite leaves the empty template here. For the others, the home page then takes its place.
   await rm(join(dist, folder), { recursive: true })
   const all = []
   for (const { code, html: tag } of site.languages) {

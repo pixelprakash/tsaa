@@ -139,6 +139,56 @@
       "source": "/c/:one/:two/:three/",
       "destination": "/:one/:two/:three/",
       "permanent": false
+    },
+    {
+      "source": "/d/join",
+      "destination": "/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/d/join/",
+      "destination": "/contact/#join",
+      "permanent": false
+    },
+    {
+      "source": "/d",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/d/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/d/:one",
+      "destination": "/:one",
+      "permanent": false
+    },
+    {
+      "source": "/d/:one/",
+      "destination": "/:one/",
+      "permanent": false
+    },
+    {
+      "source": "/d/:one/:two",
+      "destination": "/:one/:two",
+      "permanent": false
+    },
+    {
+      "source": "/d/:one/:two/",
+      "destination": "/:one/:two/",
+      "permanent": false
+    },
+    {
+      "source": "/d/:one/:two/:three",
+      "destination": "/:one/:two/:three",
+      "permanent": false
+    },
+    {
+      "source": "/d/:one/:two/:three/",
+      "destination": "/:one/:two/:three/",
+      "permanent": false
     }
   ]
 }
