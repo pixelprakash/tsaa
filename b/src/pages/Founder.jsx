@@ -36,7 +36,7 @@ export default function Founder({ founder }) {
       )}
 
       <section className="section wrap" aria-labelledby="works">
-        <h2 id="works">{t('In our online museum')}</h2>
+        <h2 id="works">{t('In the TSAA Gallery')}</h2>
         <ul className="profile-works">
           {shown.map((w) => (
             <li key={w.id}>
@@ -46,7 +46,7 @@ export default function Founder({ founder }) {
           ))}
         </ul>
         {shown.some((w) => w.id.startsWith('gannu')) && <p className="quiet">{t(shown[0].note)}</p>}
-        <a className="link" href={to('/b/museum/')}>{t('Enter the museum')}</a>
+        <a className="link" href={to('/b/museum/')}>{t('Enter the TSAA Gallery')}</a>
       </section>
 
       <div className="wrap records">

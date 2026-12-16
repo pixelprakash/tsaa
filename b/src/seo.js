@@ -116,8 +116,8 @@ export const makePages = () => [
   ...founders.map(founderPage),
   {
     path: to('/b/museum/'),
-    name: 'Museum',
-    title: t('Online museum: Heritage Horizons | TSAA'),
+    name: 'TSAA Gallery',
+    title: t('TSAA Gallery: Heritage Horizons'),
     description: t('Walk along {works} paintings, prints, photographs and sculptures by {artists} artists from the TSAA show at Salar Jung Museum, Hyderabad, April 2024.', { works: works.length, artists: artistCount }),
     interactive: true,
     type: 'CollectionPage',

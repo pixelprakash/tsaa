@@ -181,7 +181,7 @@ export const ecosystem = [
 export const nav = [
   { href: '/b/about/', label: 'About' },
   { href: '/b/exhibitions/', label: 'Exhibitions & events' },
-  { href: '/b/museum/', label: 'Museum' },
+  { href: '/b/museum/', label: 'TSAA Gallery' },
   { href: '/b/media/', label: 'Media' },
 ]
 

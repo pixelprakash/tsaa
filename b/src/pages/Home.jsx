@@ -1,6 +1,6 @@
 import { Interviews, Out, Partners, Player, Print, Rich } from '../components.jsx'
 import { lang, t, to } from '../i18n.js'
-import { artistCount, works } from '../museum.js'
+import { works } from '../museum.js'
 import { calendar, disciplines, exhibition, interviews, isPast, partner, photos, voices } from '../site.js'
 
 const strip = ['cultural-fusion', 'bull', 'beauty-of-traditional', 'temple'].map((id) => works.find((w) => w.id === id))
@@ -89,16 +89,16 @@ export default function Home() {
       </section>
 
       <section className="section wrap" aria-labelledby="museum">
-        <h2 id="museum">{t('Walk through our online museum')}</h2>
+        <h2 id="museum">{t('Walk through the TSAA Gallery')}</h2>
         <div className="strip">
           {strip.map((w) => (
             <img key={w.id} src={`/museum/${w.id}-sm.webp`} alt={`${t('{title} by {artist}', w)}. ${t(w.alt)}`} width={w.w} height={w.h} loading="lazy" decoding="async" />
           ))}
         </div>
         <p className="lead">
-          {t('{works} works by {artists} artists, from our Art Group Show at Salar Jung Museum in April 2024.', { works: works.length, artists: artistCount })}
+          {t('300+ artists benefited through TSAA art exhibitions and curated shows')}
         </p>
-        <a className="link" href={to('/b/museum/')}>{t('Enter the museum')}</a>
+        <a className="link" href={to('/b/museum/')}>{t('Enter the TSAA Gallery')}</a>
       </section>
 
       <section className="section wrap" aria-labelledby="interviews">

@@ -104,8 +104,8 @@ export default function Museum() {
           <div className="wall" ref={wall}>
             {BLANK.map((i) => <div className="slot blank" aria-hidden="true" key={i} style={{ '--i': i }} />)}
             <div className="slot intro" style={{ '--i': 0 }}>
-              <h1>{show.name}</h1>
-              <p className="lead">{t(show.subtitle)}</p>
+              <h1>{t('TSAA Gallery')}</h1>
+              <p className="lead">{show.name}: {t(show.subtitle)}</p>
               <p>
                 {before}<time dateTime={show.start}>{t(show.dates)}</time>{after}
               </p>
@@ -138,7 +138,7 @@ export default function Museum() {
           </div>
           <div className="guide">
             <p aria-hidden="true">
-              <span className="guide-title" key={stop}>{here ? titleOf(here) : show.name}</span>
+              <span className="guide-title" key={stop}>{here ? titleOf(here) : t('TSAA Gallery')}</span>
               <span>{here ? `${here.artist}, ${t('{n} of {total}', { n: stop, total: LAST })}` : t('Scroll or drag to walk along the wall')}</span>
             </p>
             <div className="guide-buttons">
