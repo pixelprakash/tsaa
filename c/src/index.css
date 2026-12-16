@@ -893,3 +893,5 @@ p { line-height: 1.65; }
 .profile-contact dt { font-size: 0.9375rem; color: var(--slate); }
 .profile-contact dd { margin: 0; }
 .profile-contact a { display: inline-block; padding-block: 0.375rem; font-size: 1.125rem; overflow-wrap: anywhere; }
+/* A pale green behind the yellow interview covers on the home page */
+.tint { background: #e6efea; }

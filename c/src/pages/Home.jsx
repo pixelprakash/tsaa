@@ -79,15 +79,17 @@ export default function Home() {
         <a className="button" href={to('/museum/')}>{t('Explore the TSAA Gallery')}</a>
       </section>
 
-      <section className="section wrap flush" aria-labelledby="interviews">
-        <h2 id="interviews">{t('Voice of Indian Art')}</h2>
-        <Lead text={[
-          'Every artist has a story. Every creative practice carries a unique perspective.',
-          'Voice of Indian Art brings these stories into the public domain through conversations with artists from different regions and artistic backgrounds. Recorded at India Art Festival 2026, this interview series offers glimpses into artists’ journeys, inspirations, creative processes and approaches to art.',
-        ]} />
-        <Interviews items={interviews.slice(0, 4)} />
-        <Player />
-        <a className="button" href={to('/media/#interviews')}>{t('Watch Artist Interviews')}</a>
+      <section className="tint" aria-labelledby="interviews">
+        <div className="section wrap">
+          <h2 id="interviews">{t('Voice of Indian Art')}</h2>
+          <Lead text={[
+            'Every artist has a story. Every creative practice carries a unique perspective.',
+            'Voice of Indian Art brings these stories into the public domain through conversations with artists from different regions and artistic backgrounds. Recorded at India Art Festival 2026, this interview series offers glimpses into artists’ journeys, inspirations, creative processes and approaches to art.',
+          ]} />
+          <Interviews items={interviews.slice(0, 4)} />
+          <Player />
+          <a className="button" href={to('/media/#interviews')}>{t('Watch Artist Interviews')}</a>
+        </div>
       </section>
 
       <section className="voices" aria-labelledby="voices">
