@@ -321,10 +321,23 @@ export const calendar = [
   },
 ]
 
-// Real, sourced words only: the first is from the profile in founders.js, the second from the
-// artist's biography in museum.js.
-export const voices = [
-  { id: 'founder', kind: 'Co-founder’s thought', quote: founders[0].quote, name: founders[0].name, role: founders[0].office, tsaa: true },
+// "Voices of TSAA": planned as three co-founders, then three leaders. Real, sourced words only.
+// A co-founder appears once their profile in founders.js has a `quote`. Add leaders to the list as
+// { id, kind: 'From our leaders', quote, name, role }, and take B P Sarathy out once all six are in.
+const cofounders = founders.filter((f) => f.quote).map((f) => ({ id: f.id, kind: 'Co-founder’s thought', quote: f.quote, name: f.name, role: f.office, tsaa: true }))
+
+// Sample text that holds the empty places while the real quotes are collected. Not anyone's words, so it has
+// no names and shows only on the dev server, never in a build. Replace it, then delete this list.
+const samples = import.meta.env?.DEV ? [
+  { id: 's1', kind: 'Co-founder’s thought', quote: 'We started TSAA so that no artist in Telangana would have to work alone. A shared studio, a shared wall and an honest word from a senior can change a career.' },
+  { id: 's2', kind: 'From our leaders', quote: 'Our monuments were made by artists. When today’s artists walk through them, sketch them and talk about them, heritage becomes a living thing again.' },
+  { id: 's3', kind: 'From our leaders', quote: 'A museum comes alive when local artists feel it belongs to them. Working with TSAA brings new work, and new visitors, through the door.' },
+  { id: 's4', kind: 'From our leaders', quote: 'Young artists need more than talent. They need mentors, materials and a place to be seen, and TSAA is building all three.' },
+].map((v) => ({ ...v, name: 'Sample quote', role: 'Name and role to come' })) : []
+
+export const voices = samples.length ? [...cofounders, ...samples] : [
+  ...cofounders,
+  // From the artist's biography in museum.js
   {
     id: 'artist', kind: 'From an exhibiting artist',
     quote: 'Painting isn’t a work, it’s a meditation, a way of syncing with the universe. The more you do it, the better you harmonise with the universe.',

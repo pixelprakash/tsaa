@@ -484,4 +484,5 @@ export default [
   ["Offer your time at our exhibitions, walks and workshops.", "మా ప్రదర్శనలు, నడకలు, కార్యశాలల్లో సహాయం చేయండి.", "हमारी प्रदर्शनियों, यात्राओं और कार्यशालाओं में हाथ बँटाएँ।"],
   ["Collaborative programmes", "ఉమ్మడి కార్యక్రమాలు", "साझा कार्यक्रम"],
   ["Plan an exhibition, workshop or walk with us, as an institution or a group.", "సంస్థగా లేదా బృందంగా మాతో కలిసి ప్రదర్శన, కార్యశాల లేదా నడకను రూపొందించండి.", "संस्था या समूह के रूप में हमारे साथ प्रदर्शनी, कार्यशाला या यात्रा की योजना बनाएँ।"],
+  ["From our leaders", "మా నాయకుల మాట", "हमारे मार्गदर्शकों से"],
 ]
