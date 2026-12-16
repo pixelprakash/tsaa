@@ -60,6 +60,13 @@ export default function Viewer({ start, thumbOf, onTurn, onClosed }) {
     )
   }, [index])
 
+  // With the picture enlarged, the arrow keys move around it instead of changing work.
+  const pan = useCallback((x, y) => {
+    const at = image.current.style.transformOrigin.split(' ').map((n) => parseFloat(n))
+    const keep = (n) => Math.max(0, Math.min(100, n))
+    image.current.style.transformOrigin = `${keep((at[0] || 0) + x)}% ${keep((at[1] || 0) + y)}%`
+  }, [])
+
   const turn = useCallback((move) => {
     const next = index + move
     if (!works[next] || closing.current) return
@@ -92,14 +99,21 @@ export default function Viewer({ start, thumbOf, onTurn, onClosed }) {
 
   useEffect(() => {
     const onKey = (e) => {
+      if (e.altKey || e.metaKey || e.ctrlKey) return
+      const look = zoom && { ArrowRight: [12, 0], ArrowLeft: [-12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]
+      if (look) {
+        e.preventDefault()
+        pan(...look)
+        return
+      }
       const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
-      if (!move || e.altKey || e.metaKey || e.ctrlKey) return
+      if (!move) return
       e.preventDefault()
       turn(move)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [turn])
+  }, [turn, pan, zoom])
 
   // Swipe between works on touch screens.
   const swipe = useRef(null)
@@ -123,6 +137,11 @@ export default function Viewer({ start, thumbOf, onTurn, onClosed }) {
     image.current.style.transformOrigin = `${at[0]}% ${at[1]}%`
   }
 
+  // With a mouse, clicking beside the picture closes it. A tap does not, as it may end a swipe or a pinch.
+  const clickOutside = (e) => {
+    if (e.target === e.currentTarget && matchMedia('(hover: hover)').matches) close()
+  }
+
   const facts = factsOf(work)
 
   return (
@@ -132,7 +151,11 @@ export default function Viewer({ start, thumbOf, onTurn, onClosed }) {
       onClose={() => onClosed(index)}
     >
       <div className="closer-shade" data-fade="0" />
-      <div className="closer-image" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <button className="closer-close" type="button" data-fade="0" onClick={close}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" strokeWidth="2.25" /></svg>
+        {t('Close')}
+      </button>
+      <div className="closer-image" onClick={clickOutside} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <button
           key={work.id} className="closer-zoom" type="button" aria-pressed={zoom} aria-label={t('Enlarge the picture')}
           style={{ '--ratio': work.w / work.h }}
@@ -150,15 +173,15 @@ export default function Viewer({ start, thumbOf, onTurn, onClosed }) {
           <h2 id="closer-title">{titleOf(work)}</h2>
           <p className="lead">{work.artist}<br /><span className="quiet">{t(work.role)}</span></p>
           {facts && <p className="quiet">{facts}</p>}
+          <p className="sr-only">{t(work.alt)}</p>
           <p>{t(work.bio)}</p>
           {work.note && <p className="quiet">{t(work.note)}</p>}
         </div>
       </div>
       <div className="closer-bar" data-fade="120">
         <p aria-live="polite"><span className="sr-only">{t('{title} by {artist}', { title: titleOf(work), artist: work.artist })}, </span>{t('{n} of {total}', { n: index + 1, total: works.length })}</p>
-        <button type="button" aria-label={t('Previous work')} aria-disabled={index === 0} onClick={() => turn(-1)}><Arrow flip /></button>
-        <button type="button" aria-label={t('Next work')} aria-disabled={index === works.length - 1} onClick={() => turn(1)}><Arrow /></button>
-        <button className="closer-close" type="button" onClick={close}>{t('Close')}</button>
+        <button type="button" aria-label={t('Previous work')} aria-disabled={index === 0} onClick={() => turn(-1)}><Arrow flip /> {t('Previous')}</button>
+        <button type="button" aria-label={t('Next work')} aria-disabled={index === works.length - 1} onClick={() => turn(1)}>{t('Next')} <Arrow /></button>
       </div>
     </dialog>
   )

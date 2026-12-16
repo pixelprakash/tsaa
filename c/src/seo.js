@@ -1,7 +1,7 @@
 import { founders, profilePath } from './founders.js'
 import { languages, plain, t, to } from './i18n.js'
 import { artistCount, show, works } from './museum.js'
-import { artists, conversations, interviews, partner, photos, reel, site, video, videoEmbed } from './site.js'
+import { artists, conversations, interviews, mediaPhotos, partner, reel, site, video, videoEmbed } from './site.js'
 
 const abs = (path) => new URL(path, site.url).href
 // An English page, whichever language is being built
@@ -49,7 +49,7 @@ const founderPage = (f) => ({
       ...(f.alternateName && { alternateName: f.alternateName }),
       url: abs(profilePath(f.id)),
       image: abs(`/founders/${f.id}.webp`),
-      jobTitle: f.craft.split(', also')[0],
+      jobTitle: f.craft,
       description: f.summary,
       ...(f.born && { birthDate: f.born }),
       memberOf: { '@id': orgId },
@@ -117,7 +117,7 @@ export const makePages = () => [
     description: t('Photos from TSAA exhibitions, heritage walks and events in Hyderabad, video interviews with artists from across India, and news coverage.'),
     type: 'CollectionPage',
     graph: [
-      ...photos.map((p) => ({ '@type': 'ImageObject', contentUrl: abs(`/hero/${p.file}.webp`), caption: p.caption, description: p.alt, width: p.w, height: p.h })),
+      ...mediaPhotos.map((p) => ({ '@type': 'ImageObject', contentUrl: abs(`/hero/${p.file}.webp`), caption: p.caption, description: p.alt, width: p.w, height: p.h })),
       ...interviews.map((v) => ({
         '@type': 'VideoObject', name: `Voice of Indian Art: ${v.name}`, description: `Interview with ${v.name}, ${v.medium.toLowerCase()}, ${v.place}, filmed at India Art Festival 2026.`,
         thumbnailUrl: abs(`/interviews/${v.id}.webp`), uploadDate: v.date, url: reel(v.id), embedUrl: `${reel(v.id)}embed/`,

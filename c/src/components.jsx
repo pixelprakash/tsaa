@@ -58,10 +58,12 @@ export function Layout({ path: address, children }) {
         <div className="wrap footer-grid">
           <p className="footer-name">{t(site.name)}</p>
           <nav aria-label={t('Footer')}>
-            <NavLinks path={path} />
-            <a href={to('/contact/')}>{t('Contact')}</a>
-            <a href={to('/contact/#join')}>{t('Join TSAA')}</a>
-            {site.socials.map((s) => <Social key={s.url} {...s} />)}
+            <div>
+              <NavLinks path={path} />
+              <a href={to('/contact/')}>{t('Contact')}</a>
+              <a href={to('/contact/#join')}>{t('Join TSAA')}</a>
+            </div>
+            <div>{site.socials.map((s) => <Social key={s.url} {...s} />)}</div>
           </nav>
           <p className="footer-note">
             <Rich text="Founded in {year}. Artist portfolios are hosted by our partner, <a>Art Community</a>." values={{ year: site.founded }} links={[partner.url]} />

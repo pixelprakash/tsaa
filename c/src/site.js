@@ -33,7 +33,7 @@ export const partner = {
 // `focus` (0 top, 100 bottom) sets which part stays in view when the hero crops a tall photo.
 // `clip` marks a short silent video and gives its length in seconds: add <file>.mp4 and
 // <file>-sm.mp4 beside the still.
-// `mediaOnly` keeps an item on the Media page but out of the hero.
+// `mediaOnly` puts an item on the Media page instead of the hero, so no photo is shown in both.
 export const photos = [
   {
     file: 'telangana-art-show', w: 1920, h: 1442, focus: 85,
@@ -77,22 +77,23 @@ export const photos = [
     alt: 'A large group smiling for a photo in an exhibition hall, some standing and some sitting on the floor, with framed pictures on the walls behind them.',
   },
 ]
+export const mediaPhotos = photos.filter((p) => p.mediaOnly)
 
-// "Voice of Indian Art" interviews on Art Community's Instagram, newest first. `id` is the
+// "Voice of Indian Art" interviews on Art Community's Instagram, in TSAA's chosen order. `id` is the
 // last part of the reel's address; its cover goes in public/interviews/<id>.webp.
 export const interviews = [
-  { id: 'DgUXwfDIXC5', name: 'Kishore Korasala', medium: 'Painting', place: 'Hyderabad', date: '2026-11-29' },
-  { id: 'DaDMhl9BBbt', name: 'Anita Raj', medium: 'Painting', place: 'Rajasthan', date: '2026-06-26' },
-  { id: 'DZTpmtRBYvO', name: 'Sujith Kumar', medium: 'Painting', place: 'Karnataka', date: '2026-06-07' },
-  { id: 'DZPNa-9h7h0', name: 'Gautam Patole', medium: 'Painting', place: 'Mumbai', date: '2026-06-06' },
-  { id: 'DY6XiNyBIIJ', name: 'Pankaj Bawdekar', medium: 'Painting', place: 'Mumbai', date: '2026-05-28' },
-  { id: 'DYoYhMTBbtX', name: 'Praveena Parepalli', medium: 'Painting', place: 'Mumbai', date: '2026-05-21' },
-  { id: 'DYW1aBpBeh8', name: 'Ramdas Lobhi', medium: 'Painting', place: 'Maharashtra', date: '2026-05-15' },
-  { id: 'DYHUDh_hzVf', name: 'Ajit', medium: 'Painting', place: 'Chennai', date: '2026-05-09' },
   { id: 'DX1pfrZBMJ0', name: 'M. Narayan', medium: 'Painting', place: 'Maharashtra', date: '2026-05-02' },
-  { id: 'DX0qLrmBx76', name: 'Chaitanya Latha', medium: 'Painting', place: 'Hyderabad', date: '2026-05-01' },
   { id: 'DXqR4DsASL0', name: 'Shankar Paamarthy', medium: 'Cartoons', place: 'Hyderabad', date: '2026-04-27' },
+  { id: 'DYoYhMTBbtX', name: 'Praveena Parepalli', medium: 'Painting', place: 'Mumbai', date: '2026-05-21' },
   { id: 'DXleE10Eb_o', name: 'Arshiya Chawla', medium: 'Painting', place: 'New Delhi', date: '2026-04-25' },
+  { id: 'DY6XiNyBIIJ', name: 'Pankaj Bawdekar', medium: 'Painting', place: 'Mumbai', date: '2026-05-28' },
+  { id: 'DZPNa-9h7h0', name: 'Gautam Patole', medium: 'Painting', place: 'Mumbai', date: '2026-06-06' },
+  { id: 'DYW1aBpBeh8', name: 'Ramdas Lobhi', medium: 'Painting', place: 'Maharashtra', date: '2026-05-15' },
+  { id: 'DaDMhl9BBbt', name: 'Anita Raj', medium: 'Painting', place: 'Rajasthan', date: '2026-06-26' },
+  { id: 'DgUXwfDIXC5', name: 'Kishore Korasala', medium: 'Painting', place: 'Hyderabad', date: '2026-11-29' },
+  { id: 'DYHUDh_hzVf', name: 'Ajit', medium: 'Painting', place: 'Chennai', date: '2026-05-09' },
+  { id: 'DX0qLrmBx76', name: 'Chaitanya Latha', medium: 'Painting', place: 'Hyderabad', date: '2026-05-01' },
+  { id: 'DZTpmtRBYvO', name: 'Sujith Kumar', medium: 'Painting', place: 'Karnataka', date: '2026-06-07' },
 ]
 export const reel = (id) => `https://www.instagram.com/reel/${id}/`
 

@@ -134,13 +134,15 @@ export const founders = [
     museumName: 'Ganesh Kumar Malthurkar (? Gannu)',
     office: 'Co-founder and Vice President',
     voice: 'TSAA’s collective vision is rooted in creating a strong platform for artists, encouraging creative exchange and strengthening the professional art community.',
-    craft: 'Sculptor, designer and researcher, also known as ? Gannu',
+    signature: '(?Gannu)', // how he signs his work
+    tagline: 'Sculptor | Innovator | Design Researcher | Co-founder, TSAA',
+    craft: 'Sculptor, innovator and design researcher',
     portrait: { w: 480, h: 609, alt: 'Portrait of Ganesh Kumar Malthurkar in a cream shirt, looking to one side.' },
     summary: 'Sculptor, innovator and PhD researcher in Art and Design Education at IIT Hyderabad.',
     about: [
-      'Ganesh Kumar Malthurkar is a sculptor, a user experience consultant with over 15 years in industry, and a PhD researcher in design education at IIT Hyderabad.',
-      'He models clay and terracotta, carves wood and stone, and casts fibre and metal. He specialises in combining wood with steel, bronze and iron to create installations, and is bringing augmented reality, virtual reality and artificial intelligence into sculpture.',
-      'He holds three patents for design solutions and founded InnoMission, which brings academia, industry and government together on open innovation.',
+      'Ganesh Kumar Malthurkar is a multidisciplinary sculptor, innovator, and UX design professional with over 15 years of industry experience. He is a PhD Scholar in Art and Design Education at the Department of Design, IIT Hyderabad.',
+      'His sculptural practice spans clay, terracotta, wood, stone, metal and fibre, bringing traditional materials into dialogue with contemporary technologies. He explores augmented reality, virtual reality and artificial intelligence in sculptural and spatial experiences.',
+      'A holder of four utility patents and US grants for design solutions. He is also the founder of InnoMission, an initiative connecting academia, industry, and government through open innovation.',
     ],
     quote: 'Artist’s hands. Designer’s mind. Researcher’s curiosity.',
     sections: [

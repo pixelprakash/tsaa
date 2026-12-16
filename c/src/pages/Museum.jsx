@@ -1,30 +1,49 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Lead, Out, PageHead } from '../components.jsx'
+import { Lead, Out } from '../components.jsx'
 import { createGallery } from '../gallery.js'
 import { t } from '../i18n.js'
-import { factsOf, show, titleOf, works } from '../museum.js'
+import { factsOf, titleOf, works } from '../museum.js'
 import { partner } from '../site.js'
 import Viewer, { Arrow } from '../Viewer.jsx'
 
 const LAST = works.length // stop 0 is the introduction, then one stop per work
 const BLANK = [-3, -2, -1, LAST + 1, LAST + 2, LAST + 3] // bare wall at either end
 
-// Runs before first paint so the page doesn't flash from list to gallery.
-const pickView = `document.documentElement.dataset.view=matchMedia('(prefers-reduced-motion: reduce)').matches?'list':'gallery'`
+// Runs before first paint so the page doesn't flash from list to gallery. The last view chosen is kept.
+const pickView = `{let v;try{v=localStorage.getItem('gallery-view')}catch{}document.documentElement.dataset.view=v||(matchMedia('(prefers-reduced-motion: reduce)').matches?'list':'gallery')}`
 
 export default function Museum() {
   const [view, setView] = useState('list')
   const [stop, setStop] = useState(0)
   const [open, setOpen] = useState(null)
+  const [said, setSaid] = useState('') // read out by screen readers after the buttons or arrow keys
   const track = useRef(null)
   const wall = useRef(null)
   const gallery = useRef(null)
   const dragged = useRef(false)
+  const telling = useRef(false)
 
   const changeView = useCallback((next) => {
     document.documentElement.dataset.view = next
     setView(next)
+    try { localStorage.setItem('gallery-view', next) } catch { /* private browsing */ }
   }, [])
+
+  const walk = useCallback((move) => {
+    telling.current = true
+    gallery.current.step(move)
+  }, [])
+
+  // Waits until the walk ends, so works passed on the way are not read out.
+  useEffect(() => {
+    if (!telling.current) return
+    const work = works[stop - 1]
+    const wait = setTimeout(() => {
+      telling.current = false
+      setSaid(work ? `${t('{title} by {artist}', { title: titleOf(work), artist: work.artist })}, ${t('{n} of {total}', { n: stop, total: LAST })}` : t('TSAA Gallery'))
+    }, 500)
+    return () => clearTimeout(wait)
+  }, [stop])
 
   useEffect(() => {
     if (!document.documentElement.dataset.view) {
@@ -46,19 +65,26 @@ export default function Museum() {
   useEffect(() => {
     if (view !== 'gallery' || open !== null) return
     const onKey = (e) => {
-      if (e.altKey || e.metaKey || e.ctrlKey || e.target.type === 'radio') return
+      if (e.altKey || e.metaKey || e.ctrlKey || e.target.matches?.('input, select, textarea')) return
       const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
       if (!move) return
+      // Only while the wall fills the screen, not further down the page
+      const box = track.current.getBoundingClientRect()
+      if (box.top > innerHeight / 2 || box.bottom < innerHeight / 2) return
       e.preventDefault()
-      gallery.current.step(move)
+      // On a work, focus moves along with you, and focusing walks to it
+      const links = [...track.current.querySelectorAll('.work-image')]
+      const next = links[links.indexOf(document.activeElement) + move]
+      if (links.includes(document.activeElement) && next) next.focus({ preventScroll: true })
+      else walk(move)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [view, open])
+  }, [view, open, walk])
 
   const startDrag = (e) => {
     dragged.current = false
-    if (e.button !== 0 || e.target.closest('button')) return
+    if (e.button !== 0 || e.target.closest('.guide-tools')) return
     gallery.current?.drag(e, (active) => {
       // Cleared just after release, so the click that ends a drag opens nothing.
       if (active) dragged.current = true
@@ -89,30 +115,49 @@ export default function Museum() {
 
   return (
     <>
-      <PageHead title="TSAA Gallery" subtitle={`${show.name}: ${show.subtitle}`} text={[
-        'Art is a powerful expression of identity, memory, imagination and cultural experience.',
-        'Heritage Horizons: A Celebration of Artistic Expressions brings together 33 artworks by 31 artists from the TSAA Art Group Show at Salar Jung Museum, Hyderabad.',
-        'The collection presents a diverse range of artistic practices, including painting, sculpture, photography, printmaking and mixed-media expressions. Each work offers a distinctive perspective on culture, heritage, society, tradition and contemporary life.',
-        'Explore the collection, discover the artists and experience the many ways in which art gives form to ideas and stories.',
-      ]} />
       <div className="museum">
         <script dangerouslySetInnerHTML={{ __html: pickView }} />
-        <fieldset className="view-switch js-only">
-          <legend className="sr-only">{t('View')}</legend>
-          {['gallery', 'list'].map((v) => (
-            <label key={v} className="chip">
-              <input type="radio" name="view" value={v} checked={view === v} onChange={() => changeView(v)} />
-              <span>{t(v === 'gallery' ? 'Gallery' : 'List')}</span>
-            </label>
-          ))}
-        </fieldset>
+        <div className="gallery-top">
+          <a className="gallery-skip" href="#collection">{t('Leave the gallery')}</a>
+          <fieldset className="view-switch js-only">
+            <legend className="sr-only">{t('View')}</legend>
+            {['gallery', 'list'].map((v) => (
+              <label key={v} className="chip">
+                <input type="radio" name="view" value={v} checked={view === v} onChange={() => changeView(v)} />
+                <span>{t(v === 'gallery' ? 'Gallery' : 'List')}</span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
 
         <div className="track" ref={track}>
           <div className="stage" onPointerDown={startDrag}>
+            {/* Before the works, so a keyboard reaches these controls first */}
+            <div className="guide">
+              <p aria-hidden="true">
+                <span className="guide-title" key={stop}>{here ? titleOf(here) : t('TSAA Gallery')}</span>
+                <span>{here ? here.artist : t('Scroll, drag or use the arrow keys to walk along the wall')}</span>
+              </p>
+              <p className="sr-only" aria-live="polite">{said}</p>
+              <div className="guide-tools">
+                {here && <button type="button" className="guide-look" aria-haspopup="dialog" onClick={() => setOpen(stop - 1)}>{t('Look closer')}</button>}
+                <select aria-label={t('Choose a work')} value={stop} onChange={(e) => gallery.current.jumpTo(Number(e.target.value))}>
+                  <option value={0}>{t('Choose a work')}</option>
+                  {works.map((w, i) => <option key={w.id} value={i + 1}>{`${i + 1}. ${titleOf(w)}, ${w.artist}`}</option>)}
+                </select>
+                <button type="button" className="guide-step" aria-label={t('Previous work')} aria-disabled={stop === 0} onClick={() => walk(-1)}>
+                  <Arrow flip /> {t('Previous')}
+                </button>
+                <span className="guide-count" aria-hidden="true">{here ? t('{n} of {total}', { n: stop, total: LAST }) : t('33 artworks')}</span>
+                <button type="button" className="guide-step" aria-label={t('Next work')} aria-disabled={stop === LAST} onClick={() => walk(1)}>
+                  {t('Next')} <Arrow />
+                </button>
+              </div>
+            </div>
             <div className="wall" ref={wall}>
               {BLANK.map((i) => <div className="slot blank" aria-hidden="true" key={i} style={{ '--i': i }} />)}
               <div className="slot intro" style={{ '--i': 0 }}>
-                <h2>{t('Explore the Collection')}</h2>
+                <h1>{t('TSAA Gallery')}</h1>
                 <p className="lead">{t('Move through the collection to discover artworks, artistic approaches, materials and stories from participating artists.')}</p>
               </div>
               <ol className="works">
@@ -120,18 +165,20 @@ export default function Museum() {
                   <li className="slot work" key={work.id} id={work.id} style={{ '--i': i + 1 }} data-far={i > 2 ? '' : undefined}>
                     <a
                       className="work-image" href={`/museum/${work.id}.webp`} draggable="false" aria-haspopup="dialog"
+                      tabIndex={view === 'gallery' && i + 1 !== Math.max(1, stop) ? -1 : undefined}
+                      aria-describedby={`${work.id}-picture`}
                       aria-label={t('Look closer at {title} by {artist}', { title: titleOf(work), artist: work.artist })}
                       onClick={(e) => look(e, i)}
                       onPointerEnter={() => { new Image().src = `/museum/${work.id}.webp` }}
                       onFocus={(e) => view === 'gallery' && open === null && e.target.matches(':focus-visible') && gallery.current?.glideTo(i + 1)}
                     >
                       <img
-                        src={`/museum/${work.id}-sm.webp`} alt={t(work.alt)} width={work.w} height={work.h}
+                        id={`${work.id}-picture`} src={`/museum/${work.id}-sm.webp`} alt={t(work.alt)} width={work.w} height={work.h}
                         loading="lazy" decoding="async" draggable="false"
                       />
                     </a>
                     <div className="label">
-                      <h3>{titleOf(work)}</h3>
+                      <h2>{titleOf(work)}</h2>
                       <p>{work.artist}</p>
                       <Facts work={work} />
                     </div>
@@ -140,20 +187,6 @@ export default function Museum() {
                   </li>
                 ))}
               </ol>
-            </div>
-            <div className="guide">
-              <p aria-hidden="true">
-                <span className="guide-title" key={stop}>{here ? titleOf(here) : t('Explore the Collection')}</span>
-                <span>{here ? `${here.artist}, ${t('{n} of {total}', { n: stop, total: LAST })}` : t('Scroll or drag to walk along the wall')}</span>
-              </p>
-              <div className="guide-buttons">
-                <button type="button" aria-label={t('Previous work')} aria-disabled={stop === 0} onClick={() => gallery.current.step(-1)}>
-                  <Arrow flip />
-                </button>
-                <button type="button" aria-label={t('Next work')} aria-disabled={stop === LAST} onClick={() => gallery.current.step(1)}>
-                  <Arrow />
-                </button>
-              </div>
             </div>
           </div>
         </div>
