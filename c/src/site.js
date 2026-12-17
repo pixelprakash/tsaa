@@ -260,7 +260,7 @@ export const artists = [
   {
     id: 'hothi-baswaraj',
     name: 'Dr. Hothi Baswaraj',
-    role: 'Sculptor, painter and co-founder',
+    role: 'Sculptor, painter and founder',
     place: 'Hyderabad',
     disciplines: ['sculpture', 'painting'],
   },
@@ -274,7 +274,7 @@ export const artists = [
   },
 ].map((a) => {
   const profile = founders.find((f) => f.id === a.id)
-  return { ...a, office: profile?.office.replace('Co-founder and ', ''), bio: profile?.summary, profile: profile && profilePath(a.id) }
+  return { ...a, office: profile?.office.replace(/^(Co-f|F)ounder and /, ''), bio: profile?.summary, profile: profile && profilePath(a.id) }
 })
 
 export const exhibition = {
@@ -339,12 +339,12 @@ export const calendar = [
   },
 ]
 
-// "Voices of TSAA": planned as three co-founders, then three leaders. Real, sourced words only.
+// "Voices of TSAA": planned as the founder and two co-founders, then three leaders. Real, sourced words only.
 // A co-founder appears once their profile in founders.js has a `quote`. Add leaders to the list as
 // { id, kind: 'From our leaders', quote, name, role }, and take B P Sarathy out once all six are in.
 // A co-founder's `voice` is their words about TSAA, approved by them. Without one, the quote from their profile is used.
 const cofounders = ['kota-partha-saradhi', 'ganesh-kumar-malthurkar', 'hothi-baswaraj'].map((id) => founders.find((f) => f.id === id)).map((f) => ({
-  id: f.id, kind: 'Co-founder’s thought', quote: f.voice ?? f.quote, name: f.name, role: f.office, tsaa: true, face: `/founders/${f.id}-face.webp`,
+  id: f.id, kind: f.office.startsWith('Founder') ? 'Founder’s thought' : 'Co-founder’s thought', quote: f.voice ?? f.quote, name: f.name, role: f.office, tsaa: true, face: `/founders/${f.id}-face.webp`,
 }))
 
 // `about` describes the person in our words, so it is shown without quotation marks.

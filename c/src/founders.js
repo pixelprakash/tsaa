@@ -83,7 +83,7 @@ export const founders = [
     email: 'hbraj.nkl@gmail.com',
     name: 'Dr. Hothi Baswaraj',
     museumName: 'Dr. Hothi Baswaraj',
-    office: 'Co-founder and General Secretary',
+    office: 'Founder and General Secretary',
     craft: 'Sculptor, painter and creative artist',
     portrait: { w: 884, h: 1068, alt: 'Portrait of Dr. Hothi Baswaraj in a yellow kurta and patterned scarf.' },
     summary: 'Contemporary sculptor and painter from Telangana, known for monumental public statues.',

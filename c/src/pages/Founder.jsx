@@ -131,7 +131,7 @@ export default function Founder({ founder }) {
       )}
 
       <nav className="section wrap" aria-labelledby="others">
-        <h2 id="others">{t('Other co-founders')}</h2>
+        <h2 id="others">{t(founder.office.startsWith('Founder') ? 'Co-founders' : 'Other founders')}</h2>
         <ul className="others">
           {others.map((f) => (
             <li key={f.id}>

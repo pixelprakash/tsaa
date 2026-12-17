@@ -27,7 +27,7 @@ const organization = {
   description: site.description,
   foundingDate: site.founded,
   areaServed: { '@type': 'State', name: 'Telangana' },
-  founder: artists.filter((a) => a.role.includes('co-founder')).map(person),
+  founder: artists.filter((a) => a.role.includes('founder')).map(person),
   ...(site.email && { email: site.email }),
   ...(site.socials.length && { sameAs: site.socials.map((s) => s.url) }),
 }
@@ -133,7 +133,7 @@ export const makePages = () => [
   {
     path: to('/about/'),
     name: 'About',
-    title: t('About and co-founders | TSAA'),
+    title: t('About and founders | TSAA'),
     description: t('What the Telangana Sculptors and Artists Association works towards, and the artists who founded it in 2017.'),
     type: 'AboutPage',
   },
