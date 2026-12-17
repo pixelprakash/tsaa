@@ -253,28 +253,28 @@ export const artists = [
   {
     id: 'kota-partha-saradhi',
     name: 'Kota Parthasaradhi',
-    role: 'Sculptor and co-founder',
+    role: 'Sculptor',
     place: 'Telangana',
     disciplines: ['sculpture'],
   },
   {
     id: 'hothi-baswaraj',
     name: 'Dr. Hothi Baswaraj',
-    role: 'Sculptor, painter and founder',
+    role: 'Sculptor and painter',
     place: 'Hyderabad',
     disciplines: ['sculpture', 'painting'],
   },
   {
     id: 'ganesh-kumar-malthurkar',
     name: 'Ganesh Kumar Malthurkar',
-    role: 'Sculptor, researcher and co-founder',
+    role: 'Sculptor and researcher',
     place: 'Hyderabad',
     disciplines: ['sculpture', 'printmaking'],
     portfolio: 'https://artcommunity.in/artist-directory/gannu',
   },
 ].map((a) => {
   const profile = founders.find((f) => f.id === a.id)
-  return { ...a, office: profile?.office.replace(/^(Co-f|F)ounder and /, ''), bio: profile?.summary, profile: profile && profilePath(a.id) }
+  return { ...a, office: profile?.office, bio: profile?.summary, profile: profile && profilePath(a.id) }
 })
 
 export const exhibition = {

@@ -13,7 +13,7 @@ const person = (a) => ({
   '@id': english(a.profile ? `${a.profile}#person` : `/about/#${a.id}`),
   name: a.name,
   ...(a.profile && { url: english(a.profile) }),
-  jobTitle: a.role,
+  jobTitle: a.office,
   ...(a.portfolio && { sameAs: [a.portfolio] }),
 })
 
@@ -27,7 +27,7 @@ const organization = {
   description: site.description,
   foundingDate: site.founded,
   areaServed: { '@type': 'State', name: 'Telangana' },
-  founder: artists.filter((a) => a.role.includes('founder')).map(person),
+  founder: artists.map(person),
   ...(site.email && { email: site.email }),
   ...(site.socials.length && { sameAs: site.socials.map((s) => s.url) }),
 }
